@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPostIds } from "@/lib/wordpress";
+import { getPaginasWp } from "@/lib/paginas-wp";
 
 // Required by `output: "export"`: metadata routes must be resolved at build time.
 export const dynamic = "force-static";
@@ -74,5 +75,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Sitemap still works without a snapshot on disk
   }
 
-  return [...staticRoutes, ...blogRoutes];
+  // Páginas heredadas de WordPress, ya servidas por el sitio nuevo.
+  const paginasWp: MetadataRoute.Sitemap = getPaginasWp().map((p) => ({
+    url: `${siteUrl}${p.ruta}`,
+    lastModified: p.modificado ? new Date(`${p.modificado.replace(" ", "T")}Z`) : now,
+    changeFrequency: "monthly" as const,
+    priority: p.legal ? 0.3 : 0.7,
+  }));
+
+  return [...staticRoutes, ...paginasWp, ...blogRoutes];
 }
