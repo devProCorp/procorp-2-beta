@@ -1,0 +1,88 @@
+/**
+ * Datos estructurados de la entidad PRO CORP (schema.org), compartidos por el
+ * layout y los artículos del blog. Los `@id` son estables: los artículos
+ * apuntan a la organización por su `@id` en vez de repetirla.
+ *
+ * Todo lo que va aquí está a la vista en el sitio (oficinas de /contact/,
+ * redes del pie). No añadir datos que no se muestren: Google exige que el
+ * schema refleje el contenido visible.
+ */
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.pro-corp.net";
+
+export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
+export const WEBSITE_ID = `${SITE_URL}/#website`;
+
+export function organizationJsonLd() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "LegalService"],
+        "@id": ORGANIZATION_ID,
+        name: "PRO CORP",
+        alternateName: ["Pro Corp", "Pro Corp Corporate Development"],
+        url: `${SITE_URL}/`,
+        logo: `${SITE_URL}/brand/Logo_PCP_Business_Engineering.png`,
+        image: `${SITE_URL}/brand/Logo_PCP_Business_Engineering.png`,
+        description:
+          "Firma de ingeniería de negocios con oficinas en Houston, Bogotá y Madrid: soluciones legales (nacionalidad española por origen sefardí, extranjería y ciudadanía europea), automatización de procesos e inversión.",
+        foundingDate: "2008",
+        email: "extranjeria@pro-corp.net",
+        knowsAbout: [
+          "Nacionalidad española por origen sefardí",
+          "Ley 12/2015",
+          "Extranjería en España",
+          "Ciudadanía europea",
+          "Nacionalidad portuguesa",
+          "Automatización de procesos de negocio",
+        ],
+        areaServed: [
+          { "@type": "Country", name: "España" },
+          { "@type": "Country", name: "Colombia" },
+          { "@type": "Country", name: "Estados Unidos" },
+          { "@type": "Country", name: "Portugal" },
+        ],
+        address: [
+          {
+            "@type": "PostalAddress",
+            streetAddress: "Calle Jorge Juan 30, Piso 1",
+            postalCode: "28001",
+            addressLocality: "Madrid",
+            addressCountry: "ES",
+          },
+          {
+            "@type": "PostalAddress",
+            streetAddress: "Calle 127A #7-19, Oficina 301B, Centro Empresarial Acces",
+            addressLocality: "Bogotá",
+            addressCountry: "CO",
+          },
+          {
+            "@type": "PostalAddress",
+            streetAddress: "Neils Branch Dr",
+            postalCode: "77077",
+            addressLocality: "Houston",
+            addressRegion: "TX",
+            addressCountry: "US",
+          },
+        ],
+        sameAs: [
+          "https://www.linkedin.com/company/procorp-corporate-development",
+          "https://www.instagram.com/pro.corp",
+        ],
+      },
+      {
+        "@type": "WebSite",
+        "@id": WEBSITE_ID,
+        url: `${SITE_URL}/`,
+        name: "PRO CORP",
+        inLanguage: "es",
+        publisher: { "@id": ORGANIZATION_ID },
+      },
+    ],
+  };
+}
+
+/** Serializa JSON-LD para un <script>; `<` escapado para que nada cierre la etiqueta. */
+export function jsonLdScript(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}

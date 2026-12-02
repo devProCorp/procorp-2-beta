@@ -4,6 +4,7 @@ import ConsentimientoCookies from "@/components/legal/ConsentimientoCookies";
 import ClientProviders from "@/components/layout/ClientProviders";
 import MarcoSitio from "@/components/layout/MarcoSitio";
 import { OG_IMAGE_SIZE, ogImagePath } from "@/lib/og/paths";
+import { jsonLdScript, organizationJsonLd } from "@/lib/schema-organizacion";
 import "./globals.css";
 
 const inter = Inter({
@@ -24,23 +25,25 @@ const outfit = Outfit({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.pro-corp.net";
 
+const TITULO = "PRO CORP | Ingeniería de negocios: soluciones legales, automatización e inversión";
+const DESCRIPCION =
+  "Nacionalidad española por origen sefardí, extranjería y ciudadanía europea, automatización de procesos e inversión. Oficinas en Madrid, Bogotá y Houston desde 2008.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default:
-      "PRO CORP | Technology-Based Orchestration — BPA, Legal Solutions & Sustainable Growth",
+    default: TITULO,
     template: "%s | PRO CORP",
   },
-  description:
-    "PRO CORP redesigns operating models, automates execution, and integrates assets, capital, and expertise through a transparent exchange platform — amplified by intelligent marketing systems.",
+  description: DESCRIPCION,
   keywords: [
     "PRO CORP",
-    "BPA",
-    "Business Process Automation",
-    "Legal Solutions",
-    "Sustainable Growth",
-    "Technology Orchestration",
-    "Digital Transformation",
+    "nacionalidad española por origen sefardí",
+    "Ley 12/2015",
+    "extranjería",
+    "ciudadanía europea",
+    "automatización de procesos",
+    "inversión",
   ],
   authors: [{ name: "PRO CORP" }],
   creator: "PRO CORP",
@@ -58,35 +61,29 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    locale: "en_US",
-    alternateLocale: "es_ES",
+    locale: "es_ES",
     url: siteUrl,
     siteName: "PRO CORP",
-    title:
-      "PRO CORP | Technology-Based Orchestration — BPA, Legal Solutions & Sustainable Growth",
-    description:
-      "PRO CORP redesigns operating models, automates execution, and integrates assets, capital, and expertise through a transparent exchange platform — amplified by intelligent marketing systems.",
+    title: TITULO,
+    description: DESCRIPCION,
     images: [
       {
         url: ogImagePath("site"),
         ...OG_IMAGE_SIZE,
-        alt: "PRO CORP — Technology-Based Orchestration",
+        alt: "PRO CORP — Ingeniería de negocios",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PRO CORP | Technology-Based Orchestration",
-    description:
-      "PRO CORP redesigns operating models, automates execution, and integrates assets, capital, and expertise through a transparent exchange platform.",
+    title: TITULO,
+    description: DESCRIPCION,
     images: [ogImagePath("site")],
   },
+  // Sin `languages`: el sitio se posiciona solo en español. Los antiguos
+  // hreflang /es/ y /en/ no existían y WordPress los redirigía a artículos al azar.
   alternates: {
     canonical: siteUrl,
-    languages: {
-      "en-US": `${siteUrl}/en`,
-      "es-ES": `${siteUrl}/es`,
-    },
   },
   icons: {
     icon: "/favicon.ico",
@@ -106,6 +103,10 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0"
           rel="stylesheet"
         />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLdScript(organizationJsonLd()) }}
+        />
       </head>
       <body
         className={`${inter.variable} ${outfit.variable} ${barlow.variable} antialiased font-ui`}
@@ -113,7 +114,7 @@ export default function RootLayout({
       >
         <ClientProviders>
           <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-primary focus:text-white focus:rounded-lg focus:text-sm focus:font-bold">
-            Skip to content
+            Saltar al contenido
           </a>
           <MarcoSitio>
             <div id="main-content">{children}</div>
