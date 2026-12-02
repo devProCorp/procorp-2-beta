@@ -46,7 +46,7 @@ step()  { printf '\n→ %s\n' "$1"; }
 # WordPress-only data and drops anything published straight to Supabase.
 if (( SNAPSHOT )); then
   step "Capturando artículos de Supabase…"
-  node scripts/snapshot-supabase.mjs
+  node scripts/snapshot-supabase.mjs < /dev/null
   if ! git diff --quiet -- content/journal public/journal 2>/dev/null; then
     nuevos=$(git status --porcelain -- content/journal/posts | grep -c '^??' || true)
     echo "  El snapshot trae cambios${nuevos:+ ($nuevos artículos nuevos)}."
@@ -62,7 +62,9 @@ fi
 # No NEXT_PUBLIC_NOINDEX here: that variable belongs to beta, and shipping it to
 # production would hide the whole site from search engines.
 step "Compilando para producción…"
-NEXT_PUBLIC_SITE_URL="$SITE_URL" yarn build
+# < /dev/null: sin terminal, el build se comía la confirmación «publicar» que
+# llega por stdin y el script se cancelaba en el read (2026-12-02).
+NEXT_PUBLIC_SITE_URL="$SITE_URL" yarn build < /dev/null
 
 # ── 3. Guards ───────────────────────────────────────────────────────────────
 # Everything below is cheap and catches the mistakes that would be expensive.

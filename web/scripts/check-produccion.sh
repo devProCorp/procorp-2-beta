@@ -21,7 +21,7 @@ SSH_ALIAS="procorp-portal"
 ORIGIN_IP="160.153.72.70"
 HOST="www.pro-corp.net"
 # 166 artículos de WordPress + 5 de slugs renombrados (deploy/paginas-migradas.conf).
-EXPECTED_REDIRECTS=171
+EXPECTED_REDIRECTS=224  # 171 + 53 del apagado de WordPress (2026-12-02)
 
 fallos=0
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$1"; }
@@ -83,9 +83,11 @@ for ruta in /about/ /blog/ /projects/ /legal-solutions/ /sustainable-growth/ /co
 done
 
 echo "→ Servicios que no pueden caerse"
-c=$(code /login/);    [[ "$c" == "200" ]] && ok "/login/ (portal de clientes) responde 200" || fail "/login/ responde $c"
+# /login/ redirige al portal nuevo (portal2.pro-corp.net) desde 2026-11.
+c=$(code /login/);    [[ "$c" =~ ^(200|302)$ ]] && ok "/login/ (portal de clientes) responde $c" || fail "/login/ responde $c"
 c=$(code /wp-admin/); [[ "$c" =~ ^(200|302)$ ]] && ok "/wp-admin/ accesible ($c)" || fail "/wp-admin/ responde $c"
-c=$(final /nomada-digital/); [[ "$c" == "200" ]] && ok "landings de WordPress sirviendo" || fail "landing /nomada-digital/ responde $c"
+# /nomada-digital/ ya es del sitio nuevo; /registro/ sigue en WordPress (pendiente de decisión).
+c=$(final /registro/); [[ "$c" == "200" ]] && ok "landings de WordPress sirviendo" || fail "landing /registro/ responde $c"
 
 echo "→ Redirects del blog (muestra)"
 for slug in zona-schengen ccse vivir-en-portugal; do
