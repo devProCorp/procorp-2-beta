@@ -14,6 +14,7 @@ import {
 } from "@/lib/wordpress-presentation";
 import { articleJsonLd } from "@/lib/og/journal-cards";
 import { getAuthorDetails } from "@/lib/journal-authors";
+import { jsonLdScript } from "@/lib/schema-organizacion";
 
 /**
  * Article body, shared by the prebuilt /journal/[slug] page and the live
@@ -41,12 +42,10 @@ export default function ArticleView({
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          // Yoast schema when migrated; otherwise a BlogPosting built here.
-          // `<` escaped so article text can never close the script tag.
-          __html: JSON.stringify(post.seo_schema ?? articleJsonLd(post)).replace(
-            /</g,
-            "\\u003c",
-          ),
+          // Misma plantilla para todos los artículos: el schema heredado de
+          // Yoast (`seo_schema`) traía @id de las URL de WordPress y autores
+          // incoherentes con el sitio nuevo. `<` escapado en jsonLdScript.
+          __html: jsonLdScript(articleJsonLd(post)),
         }}
       />
       <article className="max-w-[42rem] mx-auto">
