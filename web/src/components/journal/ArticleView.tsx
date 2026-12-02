@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import RelatedArticles from "./RelatedArticles";
 import InvestCta from "./InvestCta";
+import LegalCta from "./LegalCta";
 import ArticleTracker from "./ArticleTracker";
 import { T, CategoryName, PostDate } from "./Txt";
 import {
@@ -15,6 +16,15 @@ import {
 import { articleJsonLd } from "@/lib/og/journal-cards";
 import { getAuthorDetails } from "@/lib/journal-authors";
 import { jsonLdScript } from "@/lib/schema-organizacion";
+
+// Categorías jurídicas: cierran con la consulta legal, no con la de inversión.
+const LEGAL_CATEGORIES = new Set([
+  "nacionalidad-espanola-por-origen-sefardi",
+  "ciudadania-europea",
+  "emigrar-a-espana",
+  "emigrar-a-portugal",
+  "vivir-en-europa",
+]);
 
 /**
  * Article body, shared by the prebuilt /journal/[slug] page and the live
@@ -36,6 +46,7 @@ export default function ArticleView({
   const categories = getPostCategories(post);
   const author = getPostAuthor(post);
   const authorDetails = author ? getAuthorDetails(author.name) : null;
+  const esArticuloLegal = categories.some((cat) => LEGAL_CATEGORIES.has(cat.slug));
 
   return (
     <main className="min-h-screen bg-background-dark pt-32 pb-20 px-6">
@@ -141,7 +152,7 @@ export default function ArticleView({
         <div id="fin-del-articulo" aria-hidden="true" />
         <ArticleTracker id={post.id} categories={post.categories} />
 
-        <InvestCta slug={post.slug} postId={post.id} />
+        {esArticuloLegal ? <LegalCta /> : <InvestCta slug={post.slug} postId={post.id} />}
       </article>
 
       <RelatedArticles post={post} pool={related} />
