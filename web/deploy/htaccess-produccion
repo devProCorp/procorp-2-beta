@@ -220,6 +220,17 @@ RewriteRule ^zona-schengen/?$ /blog/zona-schengen/ [R=301,L]
 <IfModule mod_rewrite.c>
 RewriteEngine On
 
+# ── Host canónico e idioma (informe SEO/GEO, 2026-12-02) ──
+# pro-corp.net sin www servía 200 con la canónica en www: dos hosts para el
+# mismo contenido. Solo GET/HEAD, para no romper envíos de formularios.
+RewriteCond %{HTTP_HOST} ^pro-corp\.net$ [NC]
+RewriteCond %{REQUEST_METHOD} ^(GET|HEAD)$
+RewriteRule ^(.*)$ https://www.pro-corp.net/$1 [R=301,L]
+# El sitio es solo en español y no tiene /es/ ni /en/. Sin estas reglas
+# WordPress «adivinaba» un artículo por el prefijo (/es/ → «escribir-una-carta…»,
+# /en/ → «endurecimiento-migratorio…»).
+RewriteRule ^(es|en)/?$ / [R=301,L]
+
 # ── Slugs coherentes con el menú (2026-10-19) ──
 # Cada página del menú vive en el slug de su nombre. Las URLs anteriores
 # responden con 301 a la nueva (están indexadas y enlazadas desde fuera).
