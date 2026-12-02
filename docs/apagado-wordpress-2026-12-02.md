@@ -93,3 +93,14 @@ Datos: registros de acceso del servidor del 31/10 al 02/12/2026 (no hay más ant
 5. **`.htaccess` en el repo:** quitar `--exclude=.htaccess` del despliegue y el `chmod 444` del README; desde entonces se publica con el sitio.
 6. **Tras 30 días sin incidencias:** retirar el código de WordPress y `/bck/` a `~/retirado-public_html/`.
 7. **Comprobar** con `check-produccion.sh` más las URL de este inventario y las 40 redirecciones.
+
+## 5. Estado de la migración (02/12/2026)
+
+Christian aprobó el reparto. Hecho en la rama `feature/seo-geo-espanol`, sin desplegar:
+
+- **18 páginas migradas** a `web/content/paginas-wp/` con `web/scripts/migrar-paginas-wp.py`, servidas en su URL original por `src/app/[...ruta]` con la plantilla `PaginaWp`. Los formularios son los mismos de JotForm (iframe oficial con ajuste de altura) y los términos genealógicos se muestran con el visor de PDF. Las 29 imágenes y PDF siguen en `/wp-content/uploads/` (comprobado en el servidor).
+- **Contratación estatal** estaba vacía en WordPress: 301 a su página hija, RUP.
+- **301 del reparto** en `deploy/paginas-migradas.conf`. **Redirecciones de los plugins** incluidas en `gen-htaccess.sh` (hacen falta ya: el sitio nuevo crea la carpeta `/pro-corp-sas/`, y sin la regla daría 403).
+- El contenido se migró 1:1 con lo que ve el visitante, incluido lo desactualizado: Portugal dice «Recibimos clientes hasta noviembre del 2023» y memoria democrática habla de un plazo ya vencido. Revisarlo con el área legal.
+
+**Pendiente:** las 7 páginas «Decidir» siguen en WordPress. Para publicar: desplegar el sitio e instalar el `.htaccess` generado **a la vez** (el `.htaccess` lleva los 301 y la regla de `/pro-corp-sas/`).
