@@ -1,0 +1,56 @@
+{
+  "id": 900000034,
+  "slug": "900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma",
+  "date": "2026-11-03T07:00:00+00:00",
+  "modified": "2026-11-03T16:22:51.213+00:00",
+  "title": {
+    "rendered": "Más de 900 cambios en el código, en siete meses: así construimos nuestra plataforma"
+  },
+  "excerpt": {
+    "rendered": "<p>923 cambios, 155 entregas revisadas y siete aplicaciones sobre una misma base: abrimos la serie sobre la tecnología que hemos construido desde marzo de 2026.</p>"
+  },
+  "content": {
+    "rendered": "<div class=\"procorp-audio-container-pcaudio_1792072166745\">\n<div class=\"procorp-blogcast-title-pcaudio_1792072166745\" style=\"color:#ffffff !important;-webkit-text-fill-color:#ffffff !important;\">PRO CORP — BLOGCAST</div>\n<div class=\"procorp-blogcast-subtitle-pcaudio_1792072166745\" style=\"color:rgba(255,255,255,0.75) !important;-webkit-text-fill-color:rgba(255,255,255,0.75) !important;\">▶ Dale click para escuchar este artículo</div>\n<audio class=\"procorp-audio-player-pcaudio_1792072166745\" controls=\"\" preload=\"metadata\" style=\"width:100% !important;min-width:100% !important;max-width:100% !important;display:block !important;\"><source src=\"https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma.mp4\" type=\"audio/mpeg\">Tu navegador no soporta el elemento de audio.</audio>\n</div>\n<p>Cuando un inversionista abre su portal privado, consulta un simulador o firma un contrato en línea, ve una pantalla limpia y una respuesta rápida. Lo que no ve es el trabajo que hay detrás. Desde marzo de 2026 hemos hecho 923 cambios en el código de nuestra plataforma, y cada uno tenía un propósito concreto.</p>\n<p>Con este artículo abrimos una serie de trece publicaciones. Cada martes contaremos uno de los desarrollos que hemos puesto en marcha: qué problema resolvía, cómo lo hicimos y qué ha cambiado desde entonces.</p>\n<figure class=\"wp-block-video\" style=\"margin:2.75em 0;padding:0\"><video controls=\"\" playsinline=\"\" preload=\"none\" poster=\"https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma-poster-resumen.jpg\" src=\"https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/video/900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma-resumen-v4.mp4\" style=\"display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:12px;border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px rgba(0,0,0,.45)\"></video><figcaption style=\"margin-top:.9em;font-size:.875rem;line-height:1.5;text-align:center;color:rgba(255,255,255,.6) !important\">Siete meses de desarrollo en 20 segundos.</figcaption></figure>\n<h2>Siete meses en cifras</h2>\n<ul style=\"list-style:disc;padding-left:1.5em;margin:1.25em 0 1.5em\">\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>923 cambios</strong> en el código desde el 22 de marzo de 2026.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>155 entregas revisadas</strong> antes de llegar a producción.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>7 aplicaciones</strong> que comparten una misma base.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>236 cambios en abril</strong>, el mes de mayor actividad.</li>\n</ul>\n<p>Las cifras no son un fin en sí mismas. Muestran un ritmo: mejoras pequeñas y frecuentes en lugar de grandes lanzamientos cada pocos años.</p>\n<h2>¿Por qué construir en lugar de comprar?</h2>\n<p>Trabajamos en sectores muy distintos: inversión, agroindustria, automoción, servicios legales y alimentación. Cada uno tiene sus propios procesos, sus normas y su forma de medir el éxito. Un software genérico nos habría obligado a adaptarnos a él. Una plataforma propia se adapta a nosotros.</p>\n<p>Tener una base común tiene otra ventaja: lo que construimos para un proyecto sirve para el siguiente. El acceso único, los permisos, el diseño adaptable o los asistentes de inteligencia artificial se desarrollan una vez y se reutilizan en todas las aplicaciones.</p>\n<h2>¿Qué hay dentro?</h2>\n<p>Nuestra plataforma reúne siete aplicaciones:</p>\n<ol style=\"list-style:decimal;padding-left:1.5em;margin:1.25em 0 1.5em\">\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>Inversiones.</strong> Portales privados para cada proyecto, con simuladores financieros disponibles en español, inglés y portugués.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>Firma digital.</strong> Contratos que se revisan y se firman en línea.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>Intranet.</strong> El centro de operaciones interno: informes, automatizaciones y un buscador que cruza todas nuestras fuentes de información.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>Predios.</strong> Gestión de predios con la recopilación de la documentación pertinente y el seguimiento de sus pagos.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>Trazabilidad cárnica.</strong> Seguimiento de cada pieza desde que entra hasta que sale, conforme a la normativa europea.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\"><strong>Dos servicios de soporte</strong> que dan apoyo al resto, por ejemplo a los asistentes de inteligencia artificial.</li>\n</ol>\n<p>Todas comparten un único acceso: quien entra una vez puede moverse entre ellas y ve solo lo que le corresponde.</p>\n<figure class=\"wp-block-video\" style=\"margin:2.75em 0;padding:0\"><video controls=\"\" playsinline=\"\" preload=\"none\" poster=\"https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma-poster-codigo.jpg\" src=\"https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/video/900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma-del-codigo-al-resultado-v3.mp4\" style=\"display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000;border-radius:12px;border:1px solid rgba(255,255,255,.1);box-shadow:0 20px 50px rgba(0,0,0,.45)\"></video><figcaption style=\"margin-top:.9em;font-size:.875rem;line-height:1.5;text-align:center;color:rgba(255,255,255,.6) !important\">Del código al resultado: la portada de inversion.pro-corp.net.</figcaption></figure>\n<h2>Conectada con lo que ya usamos</h2>\n<p>Una plataforma útil no vive aislada. La nuestra se conecta con las herramientas del día a día: Microsoft 365 y el correo, el CRM, la contabilidad y la tienda online. Así, la información se introduce una sola vez y llega a donde hace falta sin copiarla a mano.</p>\n<p>Sobre esa base hemos añadido inteligencia artificial donde aporta valor de verdad: asistentes que responden por voz con datos reales de cada proyecto, actas de reunión que se redactan solas o la lectura automática de documentos en papel.</p>\n<h2>Rapidez sin romper lo que funciona</h2>\n<p>Hacer cientos de cambios en pocos meses solo es posible con disciplina. Cada cambio pasa una revisión automática de calidad antes de publicarse: si algo falla, no llega a producción. Las 155 entregas revisadas de este periodo pasaron por ese filtro.</p>\n<p>También documentamos lo que aprendemos. Cada incidente resuelto queda registrado con su causa y su solución, para que el equipo no tropiece dos veces con la misma piedra.</p>\n<h2>Lo que viene en esta serie</h2>\n<p>Durante las próximas semanas iremos pieza a pieza:</p>\n<ul style=\"list-style:disc;padding-left:1.5em;margin:1.25em 0 1.5em\">\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\">Asistentes de voz que responden con datos reales del proyecto.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\">Simuladores financieros que sustituyen al Excel sin perder una cifra.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\">Trazabilidad alimentaria de la balanza a la etiqueta.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\">Procesos legales que se consultan solos.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\">Un buscador para todas nuestras fuentes de información.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\">Reuniones que se documentan solas.</li>\n<li style=\"margin:.5em 0;padding-left:.35em;line-height:1.7\">Y cómo medimos y controlamos el coste de la inteligencia artificial.</li>\n</ul>\n<p>Si hay un tema que te interese especialmente, escríbenos y lo adelantamos.</p>"
+  },
+  "featured_media": 900000034,
+  "categories": [
+    157
+  ],
+  "tags": [],
+  "author": 0,
+  "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma.mp4",
+  "seo_title": "Más de 900 cambios en siete meses | Pro Corp",
+  "seo_description": "923 cambios, 155 entregas revisadas y 7 aplicaciones: así construimos la plataforma tecnológica de Pro Corp desde marzo de 2026.",
+  "_embedded": {
+    "author": [
+      {
+        "id": 0,
+        "name": "Equipo PRO CORP",
+        "description": "",
+        "slug": "",
+        "avatar_urls": {}
+      }
+    ],
+    "wp:featuredmedia": [
+      {
+        "id": 900000034,
+        "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma.jpg",
+        "alt_text": "",
+        "media_details": {
+          "width": 0,
+          "height": 0,
+          "sizes": {}
+        }
+      }
+    ],
+    "wp:term": [
+      [
+        {
+          "id": 157,
+          "name": "Ingeniería de Negocios",
+          "slug": "ingenieria-de-negocios"
+        }
+      ]
+    ]
+  }
+}

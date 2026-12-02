@@ -1,5 +1,557 @@
 [
   {
+    "id": 900000060,
+    "slug": "espana-tras-las-elecciones-de-2026-nuevo-escenario-politico",
+    "date": "2026-11-30T22:39:57.235+00:00",
+    "modified": "2026-11-30T23:12:26.034+00:00",
+    "title": {
+      "rendered": "Elecciones en España: La derecha gana y Pedro Sánchez dimite"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000060,
+    "categories": [
+      159
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/espana-tras-las-elecciones-de-2026-nuevo-escenario-politico.mp4",
+    "seo_title": "España tras las elecciones de 2026: Nuevo escenario político",
+    "seo_description": "Descripción SEO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000060,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/espana-tras-las-elecciones-de-2026-nuevo-escenario-politico.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 159,
+            "name": "Actualidad internacional",
+            "slug": "actualidad-internacional"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000059,
+    "slug": "elecciones-en-espana-impacto-en-inversion-extranjera",
+    "date": "2026-11-24T21:05:54.185+00:00",
+    "modified": "2026-11-24T21:13:58.957+00:00",
+    "title": {
+      "rendered": "Elecciones en España: Cuatro modelos económicos y el futuro de la inversión"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000059,
+    "categories": [
+      158
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/elecciones-en-espana-impacto-en-inversion-extranjera.mp4",
+    "seo_title": "Elecciones en España: Impacto en Inversión Extranjera",
+    "seo_description": "Descripción SEO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000059,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/elecciones-en-espana-impacto-en-inversion-extranjera.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 158,
+            "name": "Inversiones",
+            "slug": "inversiones"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000058,
+    "slug": "ia-en-control-migratorio-europeo-oportunidades-y-desafios",
+    "date": "2026-11-24T10:10:01.214+00:00",
+    "modified": "2026-11-24T12:46:14.915+00:00",
+    "title": {
+      "rendered": "Fronteras inteligentes: Cómo la IA transformará la inmigración en Europa"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000058,
+    "categories": [
+      59,
+      157
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/ia-en-control-migratorio-europeo-oportunidades-y-desafios.mp4",
+    "seo_title": "IA en control migratorio europeo: oportunidades y desafíos",
+    "seo_description": "Descripción SEO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000058,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/ia-en-control-migratorio-europeo-oportunidades-y-desafios.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          },
+          {
+            "id": 157,
+            "name": "Ingeniería de Negocios",
+            "slug": "ingenieria-de-negocios"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000057,
+    "slug": "debate-sobre-inmigracion-en-elecciones-generales-espana-2023",
+    "date": "2026-11-17T00:30:08.602+00:00",
+    "modified": "2026-11-17T00:32:34.07+00:00",
+    "title": {
+      "rendered": "Elecciones en España: Qué propone cada candidato sobre inmigración"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000057,
+    "categories": [
+      57,
+      159
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/debate-sobre-inmigracion-en-elecciones-generales-espana-2023.mp4",
+    "seo_title": "Elecciones del 29-N: qué proponen sobre inmigración",
+    "seo_description": "Humberto Calderón, abogado de PRO CORP, analiza qué proponen Sánchez, Feijóo, Abascal y Colau sobre inmigración, extranjería y nacionalidad ante el 29-N.",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000057,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/debate-sobre-inmigracion-en-elecciones-generales-espana-2023.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          },
+          {
+            "id": 159,
+            "name": "Actualidad internacional",
+            "slug": "actualidad-internacional"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000056,
+    "slug": "impacto-inmigracion-mercado-vivienda-espana",
+    "date": "2026-11-11T22:38:14.543+00:00",
+    "modified": "2026-11-11T22:47:45.386+00:00",
+    "title": {
+      "rendered": "Inmigración y vivienda en España: El precio de la escasez"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000056,
+    "categories": [
+      158,
+      57
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/impacto-inmigracion-mercado-vivienda-espana.mp4",
+    "seo_title": "Impacto de la inmigración en el mercado de vivienda en España",
+    "seo_description": "Descripción SEO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000056,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/impacto-inmigracion-mercado-vivienda-espana.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 158,
+            "name": "Inversiones",
+            "slug": "inversiones"
+          },
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000055,
+    "slug": "elecciones-2026-cambio-en-voto-latino-eeuu",
+    "date": "2026-11-05T11:04:06.736+00:00",
+    "modified": "2026-11-05T15:38:44.467+00:00",
+    "title": {
+      "rendered": "La inmigración redefine el voto latino en Estados Unidos"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000055,
+    "categories": [
+      159
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/elecciones-2026-cambio-en-voto-latino-eeuu.mp4",
+    "seo_title": "Elecciones 2026: Cambio en el voto latino en EE.UU.",
+    "seo_description": "Descripción SEO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000055,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/elecciones-2026-cambio-en-voto-latino-eeuu.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 159,
+            "name": "Actualidad internacional",
+            "slug": "actualidad-internacional"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000054,
+    "slug": "controversia-judicial-de-la-ley-de-nietos-en-espana",
+    "date": "2026-11-04T23:33:05.654+00:00",
+    "modified": "2026-11-05T11:00:48.168+00:00",
+    "title": {
+      "rendered": "La Ley de Nietos continúa bajo presión judicial"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000054,
+    "categories": [
+      56
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/controversia-judicial-de-la-ley-de-nietos-en-espana.mp4",
+    "seo_title": "Controversia Judicial de la Ley de Nietos en España",
+    "seo_description": "Descripción SEO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000054,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/controversia-judicial-de-la-ley-de-nietos-en-espana.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000034,
+    "slug": "900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma",
+    "date": "2026-11-03T07:00:00+00:00",
+    "modified": "2026-11-03T16:22:51.213+00:00",
+    "title": {
+      "rendered": "Más de 900 cambios en el código, en siete meses: así construimos nuestra plataforma"
+    },
+    "excerpt": {
+      "rendered": "<p>923 cambios, 155 entregas revisadas y siete aplicaciones sobre una misma base: abrimos la serie sobre la tecnología que hemos construido desde marzo de 2026.</p>"
+    },
+    "featured_media": 900000034,
+    "categories": [
+      157
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma.mp4",
+    "seo_title": "Más de 900 cambios en siete meses | Pro Corp",
+    "seo_description": "923 cambios, 155 entregas revisadas y 7 aplicaciones: así construimos la plataforma tecnológica de Pro Corp desde marzo de 2026.",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000034,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/900-cambios-en-siete-meses-asi-construimos-nuestra-plataforma.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 157,
+            "name": "Ingeniería de Negocios",
+            "slug": "ingenieria-de-negocios"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000047,
+    "slug": "una-burger-cinco-puertas-y-una-sola-cocina-sistema-de-ventas-el-as-de-las-burgers",
+    "date": "2026-10-27T07:00:00+00:00",
+    "modified": "2026-11-11T19:44:48.769+00:00",
+    "title": {
+      "rendered": "Una burger, cinco puertas y una sola cocina: así construimos el sistema de ventas de El As de las Burgers"
+    },
+    "excerpt": {
+      "rendered": "<p>En cinco meses construimos web, app móvil, kiosko, caja y Uber Eats sobre una misma cocina en tiempo real, con el servidor como única fuente de verdad.</p>"
+    },
+    "featured_media": 900000047,
+    "categories": [
+      157
+    ],
+    "tags": [],
+    "author": 0,
+    "seo_title": "El As de las Burgers: así es su sistema de ventas",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000047,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/una-burger-cinco-puertas-y-una-sola-cocina-sistema-de-ventas-el-as-de-las-burgers.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 157,
+            "name": "Ingeniería de Negocios",
+            "slug": "ingenieria-de-negocios"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000053,
+    "slug": "nacionalizacion-espanola-ley-de-nietos-vs-ley-sefardi",
+    "date": "2026-10-20T13:15:18.564+00:00",
+    "modified": "2026-10-20T16:48:34.94+00:00",
+    "title": {
+      "rendered": "Ley de Nietos y Ley Sefardí: ¿por qué se reclama el derecho al voto mientras miles de solicitudes de nacionalidad siguen esperando una respuesta?"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000053,
+    "categories": [
+      156,
+      56
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/nacionalizacion-espanola-ley-de-nietos-vs-ley-sefardi.mp4",
+    "seo_title": "Nacionalización Española: Ley de Nietos vs Ley Sefardí",
+    "seo_description": "Descripción SEO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000053,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/nacionalizacion-espanola-ley-de-nietos-vs-ley-sefardi.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 156,
+            "name": "Nacionalidad española por origen sefardí",
+            "slug": "nacionalidad-espanola-por-origen-sefardi"
+          },
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
     "id": 900000048,
     "slug": "europa-enfrenta-tensiones-por-politicas-migratorias-divergentes",
     "date": "2026-10-19T14:06:54.709+00:00",
@@ -76,7 +628,7 @@
     "tags": [],
     "author": 0,
     "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/innovacion-empresarial-con-inteligencia-artificial-y-automatizacion.mp4",
-    "seo_title": "Innovación Empresarial con Inteligencia Artificial y Automatización",
+    "seo_title": "IA para reducir costes y hacer crecer tu negocio",
     "seo_description": "Descripción SEO",
     "_embedded": {
       "author": [
@@ -471,13 +1023,13 @@
     "tags": [],
     "author": 0,
     "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/paralisis-en-resoluciones-de-nacionalidad-espanola-por-ley-sefardi.mp4",
-    "seo_title": "Nacionalidad sefardí en 2026: la vía ordinaria sigue sin dar señales reales de reactivación",
+    "seo_title": "Nacionalidad sefardí en 2026: la vía sigue parada",
     "seo_description": "Descripción SEO",
     "_embedded": {
       "author": [
         {
           "id": 0,
-          "name": "Pro Corp",
+          "name": "Equipo PRO CORP",
           "description": "",
           "slug": "",
           "avatar_urls": {}
@@ -501,6 +1053,57 @@
             "id": 156,
             "name": "Nacionalidad española por origen sefardí",
             "slug": "nacionalidad-espanola-por-origen-sefardi"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000003,
+    "slug": "relacion-compleja-entre-espana-y-marruecos",
+    "date": "2026-08-25T16:21:44.112+00:00",
+    "modified": "2026-08-25T16:21:46.731+00:00",
+    "title": {
+      "rendered": "Relación compleja entre España y Marruecos"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000003,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/relacion-compleja-entre-espana-y-marruecos.mp4",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "0",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000003,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/relacion-compleja-entre-espana-y-marruecos.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
           }
         ]
       ]
@@ -2124,7 +2727,7 @@
     "tags": [],
     "author": 1778,
     "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/Nacionalidad_espayola_en_solo_dos_ayos.mp4",
-    "seo_title": "España Ofrece Oportunidades Migratorias Atractivas con la Residencia No Lucrativa - Pro Corp Corporate Development",
+    "seo_title": "Residencia no lucrativa: oportunidad para emigrar",
     "seo_description": "PRO CORP &mdash; BLOGCAST &#9654; Dale click para escuchar este art&iacute;culo Tu navegador no soporta el elemento de audio. En un momento en el que gran",
     "seo_canonical": "https://www.pro-corp.net/espana-ofrece-oportunidades-migratorias-atractivas/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/2026-06-16_1781648225631-scaled.jpeg",
@@ -7117,7 +7720,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Residencia no lucrativa en España: requisitos y camino a la nacionalidad - Pro Corp Corporate Development",
+    "seo_title": "Residencia no lucrativa: puerta a la nacionalidad",
     "seo_description": "Descubre qué es la residencia no lucrativa en España, sus requisitos, ventajas y cómo puede ser el primer paso para obtener la nacionalidad española por residencia.",
     "seo_canonical": "https://www.pro-corp.net/residencia-no-lucrativa-espana-nacionalidad/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_blog.jpg",
@@ -7322,7 +7925,7 @@
     ],
     "tags": [],
     "author": 1780,
-    "seo_title": "¿Por qué desde este año (2026) habrá más demoras en los procedimientos judiciales y qué significa el nuevo modelo de plazas tras la aplicación de la llamada “Ley Bolaños”? - Pro Corp Corporate Development",
+    "seo_title": "Ley Bolaños: por qué habrá más demoras judiciales",
     "seo_description": "Tu navegador no soporta audio HTML5. En PRO CORP consideramos necesario explicar, con transparencia, qué está ocurriendo en los tribunales en este inicio",
     "seo_canonical": "https://www.pro-corp.net/por-que-desde-este-ano-2026-habra-mas-demoras-en-los-procedimientos-judiciales-y-que-significa-el-nuevo-modelo-de-plazas-tras-la-aplicacion-de-la-llamada-ley-bolanos/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/5eab796a-7882-4502-8790-cd6a59aa653a-md.jpg",
@@ -7526,7 +8129,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "España anuncia un proceso de regularización extraordinaria para más de 500.000 extranjeros - Pro Corp Corporate Development",
+    "seo_title": "España regularizará a más de 500.000 extranjeros",
     "seo_description": "Tu navegador no soporta el elemento de audio. El día de ayer, lunes 26 de enero de 2026, el gobierno de España anunció una medida de regularización",
     "seo_canonical": "https://www.pro-corp.net/espana-anuncia-un-proceso-de-regularizacion-extraordinaria-para-mas-de-500-000-extranjeros/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_blog-1.jpg",
@@ -8510,7 +9113,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Impactos de la Caída de un Servidor Global como AWS en el Sector Bancario - Pro Corp Corporate Development",
+    "seo_title": "Caída de AWS: impactos en el sector bancario",
     "seo_description": "https://www.pro-corp.net/wp-content/uploads/2024/05/Meloncash-Intro.m4a Impactos de la Caída de un Servidor Global como AWS en el Sector",
     "seo_canonical": "https://www.pro-corp.net/impactos-de-la-caida-de-aws-en-el-sector-bancario-en-2025/",
     "seo_schema": {
@@ -9065,7 +9668,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Invertir en vivienda en España: una oportunidad real en un mercado en expansión - Pro Corp Corporate Development",
+    "seo_title": "Invertir en vivienda en España: oportunidad real",
     "seo_description": "El mercado inmobiliario español atraviesa un momento de solidez que lo posiciona como una de las opciones más atractivas para invertir en Europa. La",
     "seo_canonical": "https://www.pro-corp.net/mercado-inmobiliario-espanol-inversion-rentable/",
     "seo_schema": {
@@ -9859,7 +10462,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Embargo y veto: el alcance de las sanciones de España contra Israel - Pro Corp Corporate Development",
+    "seo_title": "España sanciona a Israel: nueva crisis diplomática",
     "seo_description": "De embargo de armas a vetos en puertos y cielos: así son las sanciones de España a Israel. Evaluamos consecuencias diplomáticas y legales.",
     "seo_canonical": "https://www.pro-corp.net/embargo-veto-sanciones-espana-contra-israel/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_secundaria-7.jpg",
@@ -10059,7 +10662,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Cómo cambia Europa ante la inmigración irregular Pro Corp Corporate Development",
+    "seo_title": "Europa, frente común contra la inmigración irregular",
     "seo_description": "Europa endurece el control migratorio: sanidad en Francia, ID digital en Reino Unido y asilo en Portugal. Evita riesgos y asesórate con Pro Corp.",
     "seo_canonical": "https://www.pro-corp.net/como-cambia-europa-ante-la-inmigracion-irregular/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/Copia-de-imagen_principal-2-_1_.jpeg",
@@ -10259,7 +10862,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Avances en IA: Innovaciones, Regulación y su Impacto Global Reciente - Pro Corp Corporate Development",
+    "seo_title": "Avances en IA: innovación, regulación e impacto",
     "seo_description": "Avances Recientes en Inteligencia Artificial: Innovaciones y Noticias de la Última Semana La última semana ha sido testigo de emocionantes avances en el",
     "seo_canonical": "https://www.pro-corp.net/avances-en-ia-innovaciones-regulacion-y-su-impacto-global-reciente/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/portada_1758142360530.png",
@@ -10456,7 +11059,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Invertir en España: El mercado inmobiliario como oportunidad estratégica para iberoamericanos - Pro Corp Corporate Development",
+    "seo_title": "Invertir en inmuebles en España desde Iberoamérica",
     "seo_description": "Descubre por qué invertir en el mercado inmobiliario español es la mejor opción para iberoamericanos: euríbor bajo, alta rentabilidad y seguridad jurídica.",
     "seo_canonical": "https://www.pro-corp.net/invertir-mercado-inmobiliario-espana/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_PRINCIPAL-_6_.jpeg",
@@ -10654,7 +11257,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Visado Nómada Digital: Vive legalmente en España, y trabaja para el mundo - Pro Corp Corporate Development",
+    "seo_title": "Visado nómada digital: vive en España legalmente",
     "seo_description": "Obtén el visado de nómada digital en España y trabaja para el mundo. Vive legalmente, disfruta ventajas fiscales y consigue la nacionalidad en 2 años.",
     "seo_canonical": "https://www.pro-corp.net/visado-nomada-digital-espana/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_principal-_4_-1.jpeg",
@@ -10854,7 +11457,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "El Gobierno de Portugal plantea derogar la nacionalidad para descendientes de sefardíes - Pro Corp Corporate Development",
+    "seo_title": "Portugal plantea derogar la nacionalidad sefardí",
     "seo_description": "Portugal planea derogar la ley que concede la nacionalidad a descendientes sefardíes; analizamos motivos, impacto y plazos clave para solicitantes iberoamericanos.",
     "seo_canonical": "https://www.pro-corp.net/derogacion-nacionalidad-sefardi-portugal/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_principal-_5_.jpeg",
@@ -11257,7 +11860,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "La Ley de Memoria Democrática en España: una oportunidad histórica que expira en octubre de 2025 - Pro Corp Corporate Development",
+    "seo_title": "Ley de Memoria Democrática: plazo hasta octubre 2025",
     "seo_description": "La Ley de Memoria Democrática permite a descendientes de exiliados obtener la nacionalidad española sin residencia previa. El plazo expira en octubre de 2025. Conozca cómo acceder a este derecho histórico con respaldo legal especializado.",
     "seo_canonical": "https://www.pro-corp.net/nacionalidad-espanola-ley-memoria-democratica-2025/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_principal-_3_.jpeg",
@@ -11463,7 +12066,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Portugal intensifica el control documental en procesos por origen sefardí tras detectar irregularidades en certificados - Pro Corp Corporate Development",
+    "seo_title": "Portugal refuerza el control documental sefardí",
     "seo_description": "Portugal refuerza el control documental en procesos de nacionalidad por origen sefardí tras detectar irregularidades en certificados emitidos por la Comunidad Israelita de Lisboa. Conozca cómo afecta a los solicitantes y por qué es clave contar con asesoría legal especializada.",
     "seo_canonical": "https://www.pro-corp.net/portugal-intensifica-el-control-documental-en-procesos-por-origen-sefardi-tras-detectar-irregularidades-en-certificados/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/Imagen_principal-_2_.jpeg",
@@ -11870,7 +12473,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Récord histórico de nacionalizaciones en España: Marruecos, Venezuela y Colombia lideran el ranking - Pro Corp Corporate Development",
+    "seo_title": "Récord histórico de nacionalizaciones en España",
     "seo_description": "Récord de 252.476 nacionalizaciones en España en 2024. Marruecos, Venezuela y Colombia lideran. Descubre cifras, perfiles y claves legales.",
     "seo_canonical": "https://www.pro-corp.net/record-nacionalizaciones-espana-venezuela-colombia-marruecos/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/ChatGPT-Image-10-jun-2025_-05_33_09-p.m.jpeg",
@@ -12278,7 +12881,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Europa endurece sus fronteras: el giro migratorio y la excepción española - Pro Corp Corporate Development",
+    "seo_title": "Europa endurece fronteras: la excepción española",
     "seo_description": "Europa endurece su política migratoria con leyes más restrictivas impulsadas por la derecha. Sin embargo, España se mantiene como una excepción, apostando por la integración y la regularización. Descubre por qué y qué significa esto para los migrantes iberoamericanos.",
     "seo_canonical": "https://www.pro-corp.net/giro-migratorio-europa-politica-migratoria-espana/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_principal-_1_.jpeg",
@@ -12484,7 +13087,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Portugal votó: La derecha arrasa y se redefine la política migratoriaPortugal votó: La derecha arrasa y se redefine la política migratoria - Pro Corp Corporate Development",
+    "seo_title": "Portugal votó: giro en la política migratoria",
     "seo_description": "Portugal redefine su política migratoria tras el avance de la derecha en las elecciones 2025. Descubre qué cambia para los migrantes iberoamericanos.",
     "seo_canonical": "https://www.pro-corp.net/portugal-elecciones-2025-politica-migratoria-cambio/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_principal-1.jpeg",
@@ -12689,7 +13292,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Comprar vivienda en España siendo extranjero: todo lo que necesitas saber - Pro Corp Corporate Development",
+    "seo_title": "Comprar vivienda en España siendo extranjero",
     "seo_description": "Comprar vivienda en España siendo extranjero: todo lo que necesitas saber Pro Corp | Tiempo de lectura: 6 min | Humberto Calderón España se ha consolidado",
     "seo_canonical": "https://www.pro-corp.net/comprar-vivienda-en-espana-siendo-extranjero-todo-lo-que-necesitas-saber/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_principal.jpeg",
@@ -12894,7 +13497,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Europa vuelve a seducir al capital: oportunidad histórica ante la caída del dólar - Pro Corp Corporate Development",
+    "seo_title": "Europa atrae capital ante la caída del dólar",
     "seo_description": "Europa vuelve a seducir al capital: oportunidad histórica ante la caída del dólar Publicado por Pro Corp · 2025 · Humberto Calderón En el contexto",
     "seo_canonical": "https://www.pro-corp.net/inversion-inmobiliaria-espana-2025-oportunidad-euro-dolar/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/Blog_1.jpeg",
@@ -13083,7 +13686,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "La nacionalidad más exclusiva del mundo: claves sobre la ciudadanía vaticana. La nacionalidad más exclusiva del mundo: claves sobre la ciudadanía vaticana. - Pro Corp Corporate Development",
+    "seo_title": "Ciudadanía vaticana: la nacionalidad más exclusiva",
     "seo_description": "Descubre las claves sobre la ciudadanía vaticana, una de las más exclusivas del mundo. Conoce cómo se otorga, quién puede obtenerla y por qué es única en el derecho internacional.",
     "seo_canonical": "https://www.pro-corp.net/ciudadania-vaticana-nacionalidad-mas-exclusiva/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/ChatGPT-Image-29-abr-2025_-04_19_15-p.m.jpeg",
@@ -13865,7 +14468,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "TPS para venezolanos en EE.UU.: Entre la incertidumbre y la esperanza - Pro Corp Corporate Development",
+    "seo_title": "TPS para venezolanos en EE. UU.: incertidumbre",
     "seo_description": "El fin del TPS para venezolanos en EE. UU. deja a miles en incertidumbre. Conoce las alternativas legales para migrar a España y cómo prepararte ante este nuevo escenario migratorio.",
     "seo_canonical": "https://www.pro-corp.net/fin-tps-venezolanos-eeuu-opciones-migrar-espana/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/ChatGPT-Image-7-abr-2025_-06_23_54-p.m.jpeg",
@@ -14063,7 +14666,7 @@
     ],
     "tags": [],
     "author": 1780,
-    "seo_title": "Realizar la conservación de nacionalidad española para menoresde edad que la adquieren a través de la opción en el extranjero,¿es necesaria?- Pro Corp Corporate Development",
+    "seo_title": "Conservar la nacionalidad española de menores",
     "seo_description": "Los menores que obtienen la nacionalidad española por opción en el extranjero, hijos de sefardíes nacionalizados, ¿deben conservarla al cumplir 18 años? Te explicamos qué dice el Código Civil y en qué casos aplica.",
     "seo_canonical": "https://www.pro-corp.net/conservacion-nacionalidad-espanola-menores-opcion-extranjero/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/ChatGPT-Image-8-abr-2025_-03_24_22-p.m.jpeg",
@@ -14266,7 +14869,7 @@
     ],
     "tags": [],
     "author": 1780,
-    "seo_title": "La nacionalidad por origen sefardí sigue siendo viable ante lostribunales: Uno de muchos casos con sentencia favorable emitida- Pro Corp Corporate Development",
+    "seo_title": "Nacionalidad sefardí: viable ante los tribunales",
     "seo_description": "Descubre cómo nuestro cliente obtuvo la nacionalidad española por origen sefardí sin el certificado de la FCJE. Un fallo judicial que marca precedente y refuerza la validez de otras pruebas según la Ley 12/2015.",
     "seo_canonical": "https://www.pro-corp.net/nacionalidad-sefardi-sin-certificado-fcje-sentencia-favorable/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/ChatGPT-Image-8-abr-2025_-03_31_06-p.m.jpeg",
@@ -14663,7 +15266,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Elecciones anticipadas en Portugal: ¿cómo podría afectar a la inmigración y residencia para extranjeros?- Pro Corp Corporate Development",
+    "seo_title": "Elecciones en Portugal: efecto en la inmigración",
     "seo_description": "Las elecciones anticipadas en Portugal podrían cambiar las políticas de inmigración. Descubre cómo afectarán a extranjeros y residentes iberoamericanos.",
     "seo_canonical": "https://www.pro-corp.net/elecciones-anticipadas-portugal-impacto-inmigracion-extranjeros/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/IMG_221B4E72ED8C-1.jpeg",
@@ -14865,7 +15468,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "La UE endurece su política migratoria con nuevos centros de detención- Pro Corp Corporate Development",
+    "seo_title": "La UE endurece su política migratoria",
     "seo_description": "La Unión Europea endurece su política migratoria con controles más estrictos y centros de detención fuera de su territorio. Descubre cómo estos cambios afectan a los inmigrantes y la importancia de un plan estratégico para regularizarse en Europa.",
     "seo_canonical": "https://www.pro-corp.net/la-ue-endurece-su-politica-migratoria-con-nuevos-centros-de-detencion/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/IMG_F6DBC1BFC7E2-1.jpeg",
@@ -15460,7 +16063,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Portugal restringe la sanidad pública a inmigrantes sin residencia legal - Pro Corp Corporate Development",
+    "seo_title": "Portugal limita derechos a inmigrantes irregulares",
     "seo_description": "Portugal ha anunciado nuevas restricciones en el acceso a la sanidad pública para inmigrantes sin residencia legal. Descubre cómo afecta esta medida y qué alternativas existen para regularizar tu situación migratoria en Europa.",
     "seo_canonical": "https://www.pro-corp.net/portugal-restringe-sanidad-inmigrantes-sin-residencia/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/IMG_29A262218818-1-1.jpeg",
@@ -15657,7 +16260,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "España alcanza los 49 millones de habitantes en 2025 gracias a la inmigración - Pro Corp Corporate Development",
+    "seo_title": "Récord de población en España por la inmigración",
     "seo_description": "España supera los 49 millones de habitantes en 2025, impulsada por la inmigración. Descubre cómo el crecimiento poblacional afecta la economía y el mercado laboral.",
     "seo_canonical": "https://www.pro-corp.net/crecimiento-demografico-espana-2025/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/IMG_678BA4121A8A-1.jpeg",
@@ -15854,7 +16457,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Nacionalidad española por origen Sefardí: ¿Esperar o actuar? Análisis de la drástica caída en resoluciones - Pro Corp Corporate Development",
+    "seo_title": "Nacionalidad sefardí: ¿esperar o actuar?",
     "seo_description": "En los últimos meses, la concesión de la nacionalidad española por origen sefardí ha experimentado una paralización alarmante. Si usted tiene un",
     "seo_canonical": "https://www.pro-corp.net/nacionalidad-espanola-por-origen-sefardi-esperar-o-actuar-analisis-de-la-drastica-caida-en-resoluciones/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/Portada_EsperarActuar.png",
@@ -16051,7 +16654,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "España e Israel: Una relación en crisis tras Gaza y el reconocimiento de Palestina - Pro Corp Corporate Development",
+    "seo_title": "España e Israel: relación en crisis tras Gaza",
     "seo_description": "Las relaciones entre España e Israel han alcanzado un punto crítico tras el reconocimiento del Estado palestino en 2024. Analizamos las tensiones diplomáticas, la postura de España y el impacto en el contexto internacional.",
     "seo_canonical": "https://www.pro-corp.net/crisis-diplomatica-espana-israel-reconocimiento-palestina/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/imagen_blog_espana_israel.jpeg",
@@ -16445,7 +17048,7 @@
     ],
     "tags": [],
     "author": 1778,
-    "seo_title": "Reforma de Extranjería 2025 en España: Cambios, Beneficios y Oportunidades para Migrantes",
+    "seo_title": "Reforma de Extranjería 2025 para iberoamericanos",
     "seo_description": "🔎 A partir del 20 de mayo de 2025, la Reforma de Extranjería en España traerá cambios clave para los migrantes iberoamericanos. Descubre cómo obtener tu permiso de residencia y trabajo con menos burocracia y más oportunidades. 📞 ¡Contáctanos para asesoría experta!",
     "seo_canonical": "https://www.pro-corp.net/reforma-extranjeria-espana-2025/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/Reforma-de-Extranjeria-2025-en-Espana-Cambios-Beneficios-y-Oportunidades-para-Migrantes.jpeg",
@@ -16855,7 +17458,7 @@
           },
           "author": {
             "@id": "https://www.pro-corp.net/#/schema/person/d6eda375fcca981cadf1e8f102bb8966",
-            "name": "Christian Andres"
+            "name": "Equipo PRO CORP"
           },
           "headline": "España: La Mejor Economía Desarrollada de 2024 Según The Economist",
           "isPartOf": {
@@ -16976,13 +17579,13 @@
         },
         {
           "@id": "https://www.pro-corp.net/#/schema/person/d6eda375fcca981cadf1e8f102bb8966",
-          "name": "Christian Andres",
+          "name": "Equipo PRO CORP",
           "@type": "Person",
           "image": {
             "@id": "https://www.pro-corp.net/#/schema/person/image/",
             "url": "https://secure.gravatar.com/avatar/44c649c955acb993b09db5b4f7c355564af91a9be4f98878e7fe373cc745f526?s=96&d=mm&r=g",
             "@type": "ImageObject",
-            "caption": "Christian Andres",
+            "caption": "Equipo PRO CORP",
             "contentUrl": "https://secure.gravatar.com/avatar/44c649c955acb993b09db5b4f7c355564af91a9be4f98878e7fe373cc745f526?s=96&d=mm&r=g",
             "inLanguage": "es"
           }
@@ -16994,7 +17597,7 @@
       "author": [
         {
           "id": 1656,
-          "name": "Christian Andres",
+          "name": "Equipo PRO CORP",
           "description": "",
           "slug": "1656",
           "avatar_urls": {}
@@ -17040,7 +17643,7 @@
     ],
     "tags": [],
     "author": 1776,
-    "seo_title": "¿Eres hijo/a mayor de edad de alguien que está tramitando la nacionalidad española por la Ley de Memoria Democrática? - Pro Corp Corporate Development",
+    "seo_title": "Hijos mayores de edad y Ley de Memoria Democrática",
     "seo_description": "&nbsp;¡Tenemos buenas noticias! Puedes iniciar tu propio trámite de nacionalidad sin esperar a que el proceso de tus padres finalice. En la práctica hay",
     "seo_canonical": "https://www.pro-corp.net/eres-hijo-a-mayor-de-edad-de-alguien-que-esta-tramitando-la-nacionalidad-espanola-por-la-ley-de-memoria-democratica/",
     "seo_og_image_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/pexels-mikhail-nilov-7731323-scaled.jpg",
@@ -17214,6 +17817,4354 @@
             "id": 56,
             "name": "Ciudadanía europea",
             "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 11180,
+    "slug": "fallo-estimatorio-nacionalidad-sefardi",
+    "date": "2024-01-24T16:10:00+00:00",
+    "modified": "2025-02-26T16:17:14+00:00",
+    "title": {
+      "rendered": "ProLey recibe la primera y única resolución de demanda a favor de la nacionalidad por origen sefardí"
+    },
+    "excerpt": {
+      "rendered": "<p>El 14 de diciembre de 2022 recibimos el primer fallo estimatorio, dando validez al cumplimiento de las pruebas de vínculo sefardí aportadas en el expediente. *En este artículo hablaremos del caso de uno de nuestros clientes al que llamaremos Alberto por temas de confidencialidad. En el 2021 Alberto recibió la resolución expresa de la denegación [&hellip;]</p>\n"
+    },
+    "featured_media": 0,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 1778,
+    "seo_title": "Primera resolución favorable en nacionalidad sefardí",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1778,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "1778",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 10216,
+    "slug": "panorama-elecciones-espana",
+    "date": "2023-08-25T05:38:58+00:00",
+    "modified": "2023-08-25T05:46:27+00:00",
+    "title": {
+      "rendered": "El intrincado camino hacia la investidura: Análisis del panorama post electoral para formar gobierno en España"
+    },
+    "excerpt": {
+      "rendered": "<p>Tras la ronda de consultas con representantes de siete agrupaciones políticas, el pasado 22 de agosto el Rey Felipe VI propuso a Alberto Núñez Feijóo, Presidente del Partido Popular (PP), como candidato a la investidura para Presidente del Gobierno de España.&nbsp; Según el comunicado enviado por la Casa Real, el PP ha sido «el grupo [&hellip;]</p>\n"
+    },
+    "featured_media": 0,
+    "categories": [
+      57,
+      59
+    ],
+    "tags": [
+      170
+    ],
+    "author": 884,
+    "seo_title": "Investidura en España: panorama tras las elecciones",
+    "_embedded": {
+      "author": [
+        {
+          "id": 884,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "884",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          },
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 10181,
+    "slug": "tu-nacionalidad-espanola-en-pocos-meses-con-la-ley-de-memoria-democratica",
+    "date": "2023-08-09T05:25:16+00:00",
+    "modified": "2023-08-10T03:54:52+00:00",
+    "title": {
+      "rendered": "Obtén tu nacionalidad española en pocos meses con la Ley de Memoria Democrática"
+    },
+    "excerpt": {
+      "rendered": "<p>El sueño de la nacionalidad española ahora es posible en pocos meses gracias a la Ley de Memoria Democrática. En este artículo, te contamos más acerca de esta Ley, una alternativa muy atractiva. Es sabido que Europa es un destino soñado para muchas personas que buscan nuevas oportunidades. Un pasaporte europeo la entrada a más [&hellip;]</p>\n"
+    },
+    "featured_media": 0,
+    "categories": [
+      56,
+      57,
+      59
+    ],
+    "tags": [
+      97,
+      169,
+      168,
+      70,
+      153
+    ],
+    "author": 884,
+    "seo_title": "Nacionalidad española con la Ley de Memoria",
+    "_embedded": {
+      "author": [
+        {
+          "id": 884,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "884",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          },
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          },
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 9997,
+    "slug": "nacionalidad-espanola-a-traves-de-apellidos",
+    "date": "2023-06-13T11:32:20+00:00",
+    "modified": "2026-10-20T16:23:35.419+00:00",
+    "title": {
+      "rendered": "¿Es realmente posible obtener la nacionalidad española a través de ciertos apellidos? Pro Corp te lo explica"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Es posible obtener la nacionalidad española por aparecer en una lista de apellidos? Explicamos la Ley 12/2015, la Carta de Naturaleza y sus límites.</p>"
+    },
+    "featured_media": 0,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 884,
+    "seo_title": "¿Nacionalidad española por tus apellidos?",
+    "_embedded": {
+      "author": [
+        {
+          "id": 884,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "884",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 9978,
+    "slug": "opciones-obtener-tu-nacionalidad-espanola",
+    "date": "2023-06-13T10:27:14+00:00",
+    "modified": "2023-07-31T06:15:33+00:00",
+    "title": {
+      "rendered": "Descubre las claves para obtener tu nacionalidad española: conoce y evalúa tus opciones"
+    },
+    "excerpt": {
+      "rendered": "<p>Descubre las claves para obtener tu nacionalidad española: conoce y evalúa tus opciones En Pro Corp, entendemos el creciente interés que los latinoamericanos tienen en Europa, ya sea para obtener pasaporte europeo o para realizar inversiones en euros. En este artículo, te comentaremos algunas de las opciones que tienes para conseguir tu nacionalidad o residencia [&hellip;]</p>\n"
+    },
+    "featured_media": 0,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 884,
+    "seo_title": "Claves para obtener la nacionalidad española",
+    "_embedded": {
+      "author": [
+        {
+          "id": 884,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "884",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 8316,
+    "slug": "decreto-18-de-marzo-2022",
+    "date": "2022-03-18T11:25:28+00:00",
+    "modified": "2023-07-31T06:16:30+00:00",
+    "title": {
+      "rendered": "Decreto 18 de marzo 2022"
+    },
+    "excerpt": {
+      "rendered": "<p>Debido a los cambios introducidos por el Decreto-Ley 26-2022 del Gobierno de Portugal, al enviar el pago correspondiente a la radicación de mi expediente ante el Ministerio de Justicia de Portugal, acepto y declaro que es mi voluntad y consentimiento, por razones de conveniencia para mi proceso dados los cambios normativos, que mi solicitud sea [&hellip;]</p>\n"
+    },
+    "featured_media": 0,
+    "categories": [
+      58
+    ],
+    "tags": [],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 8284,
+    "slug": "noticia-16-marzo",
+    "date": "2022-03-16T21:18:45+00:00",
+    "modified": "2022-03-17T07:55:49+00:00",
+    "title": {
+      "rendered": "PREGUNTAS SOBRE NOTICIA DEL 16 DE MARZO – POSIBLE MODIFICACIÓN EN PORTUGAL A LA LEY DE NATURALIZACIÓN POR ORIGEN SEFARDÍ"
+    },
+    "excerpt": {
+      "rendered": "<p>1. ¿Cómo sé en qué estado está mi proceso y si estos cambios me afectan? En su portal privado usted encuentra la información actualizada sobre su proceso. Cuando las nuevas medidas se conozcan, le comunicaremos a la brevedad por estos mismos canales si dichas medidas afectan o no su proceso. 2. ¿Cómo Pro Corp va [&hellip;]</p>\n"
+    },
+    "featured_media": 8284,
+    "categories": [
+      56,
+      58
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Portugal y la ley sefardí: noticia del 16 de marzo",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 8284,
+          "source_url": "/journal/media/2022/03/portada.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          },
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 8134,
+    "slug": "espana-levanta-restricciones-a-viajeros",
+    "date": "2022-01-29T08:30:49+00:00",
+    "modified": "2023-07-31T06:17:17+00:00",
+    "title": {
+      "rendered": "España levanta restricciones a viajeros provenientes de Colombia"
+    },
+    "excerpt": {
+      "rendered": "<p>Si eres uno de esos viajeros provenientes de Colombia que han venido planeando su visita a España, pero no la han podido consolidar debido a las últimas restricciones por pandemia del COVID-19 en este país, la siguiente información seguramente te alegrará y te motivará a llevarla a cabo. A partir del pasado jueves 27 de [&hellip;]</p>\n"
+    },
+    "featured_media": 8134,
+    "categories": [
+      57
+    ],
+    "tags": [
+      160,
+      159,
+      158
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 8134,
+          "source_url": "/journal/media/2022/01/pexels-mikhail-nilov-8430374-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7529,
+    "slug": "acuerdos-entre-colombia-y-espana",
+    "date": "2021-10-02T10:56:32+00:00",
+    "modified": "2021-10-25T15:22:06+00:00",
+    "title": {
+      "rendered": "Nuevos acuerdos entre Colombia y España durante la visita del presidente Duque"
+    },
+    "excerpt": {
+      "rendered": "<p>Durante la visita oficial del presidente Duque a España se firmaron cuatro acuerdos importantes de cooperación internacional junto con el presidente del Gobierno español Pedro Sánchez. El objetivo de estos acuerdos busca reafirmar el fortalecimiento de las relaciones diplomáticas entre ambas naciones las cuales datan de 140 años atrás. Los jefes de estado de ambos [&hellip;]</p>\n"
+    },
+    "featured_media": 7529,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Nuevos acuerdos entre Colombia y España",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7529,
+          "source_url": "/journal/media/2021/09/Acuerdos-scaled.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7426,
+    "slug": "espana-y-portugal-modelo-justo-de-la-economia-social",
+    "date": "2021-09-15T04:00:00+00:00",
+    "modified": "2021-10-25T15:20:09+00:00",
+    "title": {
+      "rendered": "España y Portugal buscan cooperar reforzando el modelo justo de la Economía Social"
+    },
+    "excerpt": {
+      "rendered": "<p>A través de un memorando de Entendimiento y Cooperación los gobiernos de España y Portugal buscan afianzar su compromiso con la Economía Social. La propuesta busca centrarse en las personas, más aún bajo el contexto de recuperación tras la grave crisis sanitaria, social y económica del Covid-19. Detrás de este acuerdo se encuentra la ministra [&hellip;]</p>\n"
+    },
+    "featured_media": 7426,
+    "categories": [
+      59
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "España y Portugal cooperan en economía social",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7426,
+          "source_url": "/journal/media/2021/09/Economia-scaled.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7299,
+    "slug": "que-debo-saber-sobre-el-tramite-de-nacionalidad-sefardi-por-portugal",
+    "date": "2021-09-08T17:23:26+00:00",
+    "modified": "2021-10-25T15:32:48+00:00",
+    "title": {
+      "rendered": "¿Qué debo saber sobre el trámite de nacionalidad sefardí por Portugal?"
+    },
+    "excerpt": {
+      "rendered": "<p>Cuando inicias tu solicitud de nacionalidad por Portugal es muy importante tener en cuenta que existe una diferencia muy importante entre la comunidad judía de España y la Comunidad judía de Portugal. Para entender esto de una mejor forma, cada comunidad judía es independiente, esto quiere decir que cada una cuenta con sus propios criterios [&hellip;]</p>\n"
+    },
+    "featured_media": 7299,
+    "categories": [
+      58
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Trámite de nacionalidad sefardí por Portugal",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7299,
+          "source_url": "/journal/media/2021/09/tramite-scaled.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7280,
+    "slug": "el-eje-del-paseo-del-prado-recoletos",
+    "date": "2021-08-11T04:00:00+00:00",
+    "modified": "2021-10-25T15:15:44+00:00",
+    "title": {
+      "rendered": "El eje del paseo del Prado-Recoletos en Madrid es declarado patrimonio de la humanidad por la UNESCO"
+    },
+    "excerpt": {
+      "rendered": "<p>Fecha de publicación: 11 de agosto de 2021 Uno de los recorridos culturales mas importantes de Madrid es el eje del paseo del Prado-Recoletos, el cual tiene un extremo en Plaza del Emperador Carlos V (Glorieta de atocha) y recorre el Paseo del Prado atravesando las Plazas de Neptuno y Cibeles y continúa por el [&hellip;]</p>\n"
+    },
+    "featured_media": 7280,
+    "categories": [
+      57,
+      59
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "El Paseo del Prado, patrimonio de la UNESCO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7280,
+          "source_url": "/journal/media/2021/08/Paseo_del_Prado_Madrid_01.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          },
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7277,
+    "slug": "espana-extiende-la-cuarentena-obligatoria-para-viajeros-procedente-de-colombia-argentina-bolivia-y-brasil",
+    "date": "2021-08-10T04:00:00+00:00",
+    "modified": "2021-10-25T15:05:10+00:00",
+    "title": {
+      "rendered": "España extiende la cuarentena obligatoria para viajeros procedente de Colombia, Argentina, Bolivia y Brasil."
+    },
+    "excerpt": {
+      "rendered": "<p>Fecha de publicación: 10 de agosto 2021 El gobierno español decidió extender hasta el próximo del 23 de agosto la cuarentena obligatoria de diez días para todas las personas procedentes de países de alto riesgo epidemiológico. El Boletín Oficial del Estado español publicó este sábado una orden que extiende la cuarentena vigente desde el pasado [&hellip;]</p>\n"
+    },
+    "featured_media": 7277,
+    "categories": [
+      57,
+      156
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "España extiende la cuarentena a viajeros de Colombia",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7277,
+          "source_url": "/journal/media/2021/08/pexels-anna-shvets-4167541-scaled.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          },
+          {
+            "id": 156,
+            "name": "Nacionalidad española por origen sefardí",
+            "slug": "nacionalidad-espanola-por-origen-sefardi"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7265,
+    "slug": "concesiones-de-nacionalidad-espanola",
+    "date": "2021-07-30T12:27:02+00:00",
+    "modified": "2021-08-12T14:38:32+00:00",
+    "title": {
+      "rendered": "Últimos datos sobre concesiones de nacionalidad española"
+    },
+    "excerpt": {
+      "rendered": "<p>Recientemente se emitió un boletín informativo con los nuevos datos sobre las concesiones de nacionalidad española. En nuestra firma, Pro-Corp, realizamos un pequeño resumen con gráficos explicativos para que nuestros clientes conozcan el avance por parte del Ministerio de Justicia de España para el primer semestre del 2021 en lo que respecta a este tema.</p>\n"
+    },
+    "featured_media": 7265,
+    "categories": [
+      57,
+      156
+    ],
+    "tags": [],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7265,
+          "source_url": "/journal/media/2021/07/Estado-aplicaciones.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          },
+          {
+            "id": 156,
+            "name": "Nacionalidad española por origen sefardí",
+            "slug": "nacionalidad-espanola-por-origen-sefardi"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7229,
+    "slug": "comunicado-pro-corp-viajes-a-espana",
+    "date": "2021-07-29T10:33:23+00:00",
+    "modified": "2021-10-14T09:53:43+00:00",
+    "title": {
+      "rendered": "Comunicado Pro-corp: Nueva restricción para ingresar a España"
+    },
+    "excerpt": {
+      "rendered": "<p>Comunicado</p>\n"
+    },
+    "featured_media": 7229,
+    "categories": [
+      57,
+      156
+    ],
+    "tags": [],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7229,
+          "source_url": "/journal/media/2021/07/pexels-anna-shvets-3943885-scaled.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          },
+          {
+            "id": 156,
+            "name": "Nacionalidad española por origen sefardí",
+            "slug": "nacionalidad-espanola-por-origen-sefardi"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7197,
+    "slug": "colombianos-viajando-a-espana",
+    "date": "2021-07-24T17:48:50+00:00",
+    "modified": "2021-07-24T17:48:53+00:00",
+    "title": {
+      "rendered": "IMPORTANTE: EL REINO DE ESPAÑA IMPONE UNA NUEVA CUARENTENA A LOS VIAJEROS DE COLOMBIA (Y OTROS TERCEROS PAÍSES FUERA DE LA UE)."
+    },
+    "excerpt": {
+      "rendered": "<p>De acuerdo con las dos órdenes emitidas por el Gobierno Español a través del Boletín Oficial de Estado (BOE) que se expidieron el día de hoy 24 de julio de 2021 (Ministerio del Interior y de Sanidad), queremos comunicarles que las personas que quieran viajar a España desde de Colombia (también incluidos otro número de [&hellip;]</p>\n"
+    },
+    "featured_media": 7197,
+    "categories": [
+      57
+    ],
+    "tags": [
+      124,
+      97,
+      154,
+      155,
+      82
+    ],
+    "author": 1656,
+    "seo_title": "España impone nueva cuarentena a viajeros de Colombia",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7197,
+          "source_url": "/journal/media/2021/07/pexels-anna-shvets-3943882-scaled.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7223,
+    "slug": "comunicado-solicitudes-nacionalidad-espanola",
+    "date": "2021-07-19T04:00:00+00:00",
+    "modified": "2021-10-25T14:43:19+00:00",
+    "title": {
+      "rendered": "¿Qué dice el comunicado emitido el 12 de julio con respecto a las solicitudes de nacionalidad española por origen sefardí?"
+    },
+    "excerpt": {
+      "rendered": "<p>Para todas aquellas personas que actualmente están en el proceso para la obtención de la nacionalidad española por origen sefardí, es importante tener en cuenta la siguiente información con respecto a la mas reciente circular por parte de la comisión permanente del consejo general del notariado, de 12 de julio. En Pro-Corp realizamos un pequeño [&hellip;]</p>\n"
+    },
+    "featured_media": 7223,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Comunicado del 12 de julio sobre nacionalidad sefardí",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7223,
+          "source_url": "/journal/media/2021/07/pexels-nappy-1058959-scaled.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 597,
+    "slug": "pro-corp-en-el-world-law-congress",
+    "date": "2021-07-11T04:00:00+00:00",
+    "modified": "2021-11-19T08:24:58+00:00",
+    "title": {
+      "rendered": "Pro Corp presente en el World Law Congress 2021 en Madrid"
+    },
+    "excerpt": {
+      "rendered": "<p>El pasado 5 y 6 de julio se celebro en Madrid una nueva edición del World Law Congress con la participación de la firma Colombiana Pro Corp, representada por su presidente, el abogado Javier Jaramillo. El evento contó con la participación del Rey Felipe VI de España quien resaltó la importancia de recordar que “el [&hellip;]</p>\n"
+    },
+    "featured_media": 597,
+    "categories": [
+      156
+    ],
+    "tags": [],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 597,
+          "source_url": "/journal/media/2021/07/Blog-WLC-scaled.jpeg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 156,
+            "name": "Nacionalidad española por origen sefardí",
+            "slug": "nacionalidad-espanola-por-origen-sefardi"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7057,
+    "slug": "cultura-judia",
+    "date": "2021-06-23T04:00:00+00:00",
+    "modified": "2023-07-31T06:45:00+00:00",
+    "title": {
+      "rendered": "Aprende sobre la cultura judía y sus costumbres"
+    },
+    "excerpt": {
+      "rendered": "<p>Si vas a solicitar la ciudadanía española por tus apellidos sefardíes, seguro estás indagando sobre la cultura judía, los distintos tipos de árbol genealógico, etc. Aquí te presentamos, de forma sencilla, algunas costumbres del pueblo judío para que después puedas profundizar en ellas. Aviso importante: en este momento no estamos recibiendo nuevos clientes para el [&hellip;]</p>\n"
+    },
+    "featured_media": 7057,
+    "categories": [
+      56
+    ],
+    "tags": [
+      124,
+      97,
+      82,
+      150,
+      151
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7057,
+          "source_url": "/journal/media/2021/06/7.-May-Animate-a-aprender-mas-de-la-cultura-judia-desde-gastronomia-hasta-vestimenta-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7052,
+    "slug": "cv-europass",
+    "date": "2021-06-16T04:00:00+00:00",
+    "modified": "2021-09-27T10:02:35+00:00",
+    "title": {
+      "rendered": "Cómo crear tu CV Europass y aplicar a una oferta laboral en Europa"
+    },
+    "excerpt": {
+      "rendered": "<p>Si quieres trabajar en Europa y tener éxito en tu búsqueda laboral, uno de los pasos que tienes que seguir es crear un CV Europass. A continuación, te contamos de qué se trata y cómo puedes hacerlo. Qué es un CV Europass El CV Europass es el formato de currículum que propone la Unión Europea [&hellip;]</p>\n"
+    },
+    "featured_media": 7052,
+    "categories": [
+      59
+    ],
+    "tags": [
+      119,
+      133,
+      103,
+      108,
+      102,
+      149
+    ],
+    "author": 1656,
+    "seo_title": "Cómo crear tu CV Europass y aplicar en Europa",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7052,
+          "source_url": "/journal/media/2021/05/5.Abr-Guia-para-crear-tu-CV-europass-y-tener-exito-al-aplicar-a-una-oferta-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7085,
+    "slug": "plazo-para-aporte-documental",
+    "date": "2021-06-12T13:57:43+00:00",
+    "modified": "2021-10-25T15:08:30+00:00",
+    "title": {
+      "rendered": "Urgente: el 1 de septiembre vence el plazo del Ministerio de Justicia de España para el aporte documental"
+    },
+    "excerpt": {
+      "rendered": "<p>Como el Ministerio de Justicia de España y nosotros hemos hecho público en varias ocasiones, la fecha de cierre definitiva de la plataforma para la carga documental será el 1 de septiembre de 2021. Desde Pro Corp queremos hacer un último llamado a todos nuestros clientes para que aporten la documentación faltante. Por lo tanto, [&hellip;]</p>\n"
+    },
+    "featured_media": 7085,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "1 de septiembre: vence el plazo de aporte documental",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7085,
+          "source_url": "/journal/media/2021/06/2018-09-19-documents.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7048,
+    "slug": "economia-de-portugal",
+    "date": "2021-06-10T04:00:00+00:00",
+    "modified": "2021-09-27T10:02:27+00:00",
+    "title": {
+      "rendered": "La economía de Portugal y su papel en la Unión Europea"
+    },
+    "excerpt": {
+      "rendered": "<p>En los últimos años, Portugal ha pasado por transformaciones bastante importantes. Pasó de pedir un rescate, a gozar de un superávit. Así, hoy en día la economía de Portugal es una de las más fuertes de Europa. Si estás interesado en realizar viajes en Portugal o trabajar allí, necesitas saber que este es el tercer [&hellip;]</p>\n"
+    },
+    "featured_media": 7048,
+    "categories": [
+      58
+    ],
+    "tags": [
+      147,
+      69,
+      148,
+      131,
+      146
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7048,
+          "source_url": "/journal/media/2021/05/10.-May-Panorama-de-la-economia-de-Portugal-evolucion-datos-importantes-y-sectores-mas-activos-de-los-ultimos-anos-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7076,
+    "slug": "firma-acta-de-notoriedad-si-cuento-con-la-vacuna-contra-el-covid-19",
+    "date": "2021-06-08T14:25:27+00:00",
+    "modified": "2021-06-08T14:25:29+00:00",
+    "title": {
+      "rendered": "¿Podré viajar a España a firmar mi acta de notoriedad si ya cuento con la vacuna contra el COVID-19?"
+    },
+    "excerpt": {
+      "rendered": "<p>De acuerdo con la Orden INT/552/2021, de 04 de junio, por la que se modifica la Orden INT/657/2020, de 17 de julio; y con la Resolución de 04 de junio de 2021, emitidas por el Gobierno Español a través del Boletín Oficial del Estado (BOE) el 05 de junio de 2021, queremos comunicarles que los [&hellip;]</p>\n"
+    },
+    "featured_media": 7076,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Viajar a firmar el acta de notoriedad con la vacuna",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7076,
+          "source_url": "/journal/media/2021/06/Imagen-covid-19.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7045,
+    "slug": "ofertas-de-empleo-en-espana",
+    "date": "2021-06-05T04:00:00+00:00",
+    "modified": "2021-09-27T10:02:20+00:00",
+    "title": {
+      "rendered": "Crea el perfil indicado para las ofertas de empleo en España y Portugal"
+    },
+    "excerpt": {
+      "rendered": "<p>A pesar del impacto a la economía en Europa a raíz de la pandemia, puedes encontrar cientos de ofertas de empleo en España y Portugal. La crisis afectó a todos los continentes, por lo que puede que sea complejo y te tome tiempo encontrar trabajo. Sin embargo, ¡puedes hacerlo! ¿Quieres trabajar en Europa? Para lograrlo, [&hellip;]</p>\n"
+    },
+    "featured_media": 7045,
+    "categories": [
+      59
+    ],
+    "tags": [
+      145,
+      119,
+      133,
+      103,
+      144,
+      102
+    ],
+    "author": 1656,
+    "seo_title": "Tu perfil para empleos en España y Portugal",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7045,
+          "source_url": "/journal/media/2021/05/1.-May-Ofertas-de-empleo-en-Espana-y-Portugal-encuentra-la-que-se-adapte-a-tu-perfil-y-a-tus-intereses-profesionales-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7037,
+    "slug": "pasaporte-europeo",
+    "date": "2021-06-04T04:00:00+00:00",
+    "modified": "2021-09-27T10:01:42+00:00",
+    "title": {
+      "rendered": "Las ventajas del pasaporte europeo al viajar, estudiar y trabajar"
+    },
+    "excerpt": {
+      "rendered": "<p>Tener un pasaporte europeo te ofrece muchas ventajas al viajar por Europa (incluso por la Zona Schengen). O al trasladarte allí para trabajar y estudiar. Aquí te describimos algunos de estos beneficios que disfrutarás al adquirir una doble nacionalidad con algún país europeo. ¿Qué es la Unión Europea y qué significa tener un pasaporte europeo? [&hellip;]</p>\n"
+    },
+    "featured_media": 7037,
+    "categories": [
+      56
+    ],
+    "tags": [
+      134,
+      104,
+      106,
+      142,
+      135,
+      127
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7037,
+          "source_url": "/journal/media/2021/05/1.Abr-Ventajas-de-tener-un-pasaporte-europeo-para-viajar-trabajar-y-estudiar-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7041,
+    "slug": "impuestos-en-espana",
+    "date": "2021-05-31T04:00:00+00:00",
+    "modified": "2021-06-21T12:08:22+00:00",
+    "title": {
+      "rendered": "Conoce todo sobre los impuestos en España"
+    },
+    "excerpt": {
+      "rendered": "<p>Si tu interés es estudiar, trabajar o jubilarte en Europa, seguro te interesará conocer más sobre los impuestos en España. Como en todos los países, parte de tu salario estará destinado a la tributación. En España, la entidad que recauda los impuestos es la Agencia Tributaria. Dicha entidad es clave en la economía de España, [&hellip;]</p>\n"
+    },
+    "featured_media": 7041,
+    "categories": [
+      57
+    ],
+    "tags": [
+      140,
+      98,
+      130,
+      116,
+      143,
+      95
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7041,
+          "source_url": "/journal/media/2021/05/12.May-Pago-de-impuestos-en-Espana-cuales-son-y-que-parte-de-tu-salario-debes-destinar-para-ello-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 7026,
+    "slug": "firma-de-acta-de-notoriedad",
+    "date": "2021-05-29T08:58:24+00:00",
+    "modified": "2021-10-25T15:26:22+00:00",
+    "title": {
+      "rendered": "¿Podré viajar a España a firmar mi acta de notoriedad en junio de 2021?"
+    },
+    "excerpt": {
+      "rendered": "<p>De acuerdo con el último boletín del gobierno español queremos comunicarles que las restricciones para viajeros continúan hasta el 30 de junio del 2021. Esta es una restricción temporal de viajes no imprescindibles desde terceros países a la Unión Europea y países asociados Schengen por razones de salud y orden público con motivo de la [&hellip;]</p>\n"
+    },
+    "featured_media": 7026,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Firmar el acta de notoriedad en junio de 2021",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 7026,
+          "source_url": "/journal/media/2021/04/10.-Dic-¿Que-es-el-empadronamiento-y-por-que-es-importante-si-decides-vivir-en-Espana-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6976,
+    "slug": "carta-de-motivacion-para-una-beca",
+    "date": "2021-05-28T04:00:00+00:00",
+    "modified": "2021-09-27T09:57:04+00:00",
+    "title": {
+      "rendered": "Guía para redactar tu carta de motivación para una beca y no morir en el intento"
+    },
+    "excerpt": {
+      "rendered": "<p>Contar con una carta de motivación para una beca bien redactada será fundamental a la hora de hacer tu postulación. Esta será tu puerta de entrada si logras diferenciarte y exponer por qué eres el indicado. Se trata de una gran oportunidad porque te permite ampliar tu curriculum y demostrar tus habilidades a un comité [&hellip;]</p>\n"
+    },
+    "featured_media": 6976,
+    "categories": [
+      59
+    ],
+    "tags": [
+      136,
+      101,
+      112,
+      141,
+      100
+    ],
+    "author": 1656,
+    "seo_title": "Cómo redactar tu carta de motivación para una beca",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6976,
+          "source_url": "/journal/media/2021/05/8.Abr-Lo-que-debes-tener-en-cuenta-al-redactar-una-carta-de-motivacion-para-una-beca-y-tener-exito-en-el-proceso-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6947,
+    "slug": "turismo-en-portugal",
+    "date": "2021-05-23T04:00:00+00:00",
+    "modified": "2021-09-27T09:56:55+00:00",
+    "title": {
+      "rendered": "7 lugares bellísimos para hacer turismo en Portugal"
+    },
+    "excerpt": {
+      "rendered": "<p>Muchos latinoamericanos hacen turismo en Portugal. Por un lado, les resulta fascinante su cultura. Por otro, los viajes en Portugal requieren poco dinero y tiempo de desplazamiento (bastan 8 horas para cruzar el país por carretera). Además, los portugueses son muy hospitalarios con quienes hacen turismo en Portugal. Como si fuera poco, su gastronomía es [&hellip;]</p>\n"
+    },
+    "featured_media": 6947,
+    "categories": [
+      58
+    ],
+    "tags": [],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6947,
+          "source_url": "/journal/media/2021/05/4.Abr-Turismo-en-Portugal-monumentos-y-centros-culturales-imperdibles-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6878,
+    "slug": "seguridad-social-en-espana",
+    "date": "2021-05-18T04:00:00+00:00",
+    "modified": "2021-06-21T12:02:26+00:00",
+    "title": {
+      "rendered": "Conoce cómo funciona el sistema de seguridad social en España"
+    },
+    "excerpt": {
+      "rendered": "<p>La seguridad social en España es la forma en que puedes asegurar tu estado de bienestar en el país. Al ser ciudadano español, tendrás garantías y cubiertas todas tus necesidades básicas. Si no conoces cómo funciona, aquí te mostraremos lo esencial. ¿Qué es la seguridad social? Si llegas a España y logras obtener la ciudadanía [&hellip;]</p>\n"
+    },
+    "featured_media": 6878,
+    "categories": [
+      57
+    ],
+    "tags": [
+      140,
+      98,
+      130,
+      116
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6878,
+          "source_url": "/journal/media/2021/05/10.Abr-Beneficios-del-sistema-de-seguridad-social-en-Espana-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6888,
+    "slug": "consulado-firma-del-acta-notarial",
+    "date": "2021-05-11T21:17:43+00:00",
+    "modified": "2021-05-21T14:26:07+00:00",
+    "title": {
+      "rendered": "Consulado autorizará viajar a España a la firma del acta notarial"
+    },
+    "excerpt": {
+      "rendered": "<p>Nos permitimos informar que el gobierno español ha decidido tramitar autorizaciones para viajar a España en tiempos de restricciones gubernamentales con motivo de la crisis sanitaria ocasionada por el COVID-19. Este permiso será expedido a los solicitantes de la nacionalidad española por Ley Sefardí para, así, cumplir con su cita ante el Notario español y [&hellip;]</p>\n"
+    },
+    "featured_media": 6888,
+    "categories": [
+      56
+    ],
+    "tags": [],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6888,
+          "source_url": "/journal/media/2021/05/pexels-andrea-piacquadio-3760067-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6875,
+    "slug": "ccse",
+    "date": "2021-05-04T04:00:00+00:00",
+    "modified": "2021-06-21T11:51:25+00:00",
+    "title": {
+      "rendered": "Qué es la prueba CCSE y consejos para aprobarla"
+    },
+    "excerpt": {
+      "rendered": "<p>Si dentro de tus proyectos para el futuro está vivir, estudiar o trabajar en España, debes conocer qué es la prueba de conocimientos constitucionales y socioculturales de este país, también conocida como CCSE. La prueba es elaborada por el Instituto Cervantes y está dirigida a la comunidad sefardí originaria de España. También a todas aquellas [&hellip;]</p>\n"
+    },
+    "featured_media": 6875,
+    "categories": [
+      57
+    ],
+    "tags": [
+      138,
+      124,
+      97,
+      82,
+      139
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6875,
+          "source_url": "/journal/media/2021/05/12.Abr-Los-mejores-tips-para-prepararse-y-aprobar-la-prueba-CCSE-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6816,
+    "slug": "tipos-de-nacionalidad",
+    "date": "2021-04-29T04:00:00+00:00",
+    "modified": "2021-09-27T09:56:43+00:00",
+    "title": {
+      "rendered": "Tipos de nacionalidad, variantes y funcionamiento"
+    },
+    "excerpt": {
+      "rendered": "<p>España y Portugal cuentan con distintos tipos de nacionalidad dependiendo del país de donde provienen sus habitantes extranjeros. Todos son rápidamente aceptados y ofrecen múltiples beneficios tanto para la permanencia como para viajar por Europa. Las crisis económicas y los cambios de tendencias hacen imprescindible la presencia de inmigrantes, como también su naturalización. Múltiples oportunidades [&hellip;]</p>\n"
+    },
+    "featured_media": 6816,
+    "categories": [
+      59
+    ],
+    "tags": [
+      134,
+      104,
+      106,
+      107,
+      135
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6816,
+          "source_url": "/journal/media/2021/04/7.-Mar-Tipos-de-nacionalidad-caracteristicas-y-funcionamiento-en-Portugal-y-Espana-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6813,
+    "slug": "trabajar-en-portugal",
+    "date": "2021-04-26T04:00:00+00:00",
+    "modified": "2021-09-27T09:56:36+00:00",
+    "title": {
+      "rendered": "Trabajar en Portugal: la puerta de entrada al continente europeo"
+    },
+    "excerpt": {
+      "rendered": "<p>Portugal no solo es un destino con mucho encanto, también es un gran lugar para vivir y trabajar. ¿Tienes dudas? Te contamos los beneficios de trabajar en Portugal para que visualices tu futuro en este maravilloso país. Comencemos por establecer cuáles son las opciones si quieres continuar tu desarrollo profesional en Portugal. 7 formas de [&hellip;]</p>\n"
+    },
+    "featured_media": 6813,
+    "categories": [
+      58
+    ],
+    "tags": [
+      133,
+      103,
+      108,
+      102
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6813,
+          "source_url": "/journal/media/2021/04/10.-Mar-No-esperes-mas-para-trabajar-en-Portugal-Te-contamos-cuales-son-las-prestaciones-sociales-en-este-pais-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6849,
+    "slug": "novedades",
+    "date": "2021-04-23T19:54:25+00:00",
+    "modified": "2021-04-30T12:08:32+00:00",
+    "title": {
+      "rendered": "Buenas noticias para hoy viernes 23 de abril de 2021: ¡tal como te informamos en anteriores comunicaciones, no hay fecha límite para firmar el Acta de Notoriedad en España!"
+    },
+    "excerpt": {
+      "rendered": "<p>De acuerdo con la comunicación emitida hoy por el Ministerio de Justicia de España, no hay una fecha límite para firmar el acta notarial en ese país. El gobierno reiteró esta información por ser una consulta frecuente por parte de los solicitantes de la nacionalidad española.  Entendiendo la preocupación de algunos de nuestros clientes por [&hellip;]</p>\n"
+    },
+    "featured_media": 6849,
+    "categories": [
+      56
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Sin fecha límite para firmar el acta de notoriedad",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6849,
+          "source_url": "/journal/media/2021/04/Los-documentos-notariales.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6819,
+    "slug": "pruebas-de-admision",
+    "date": "2021-04-21T04:00:00+00:00",
+    "modified": "2021-09-27T09:55:32+00:00",
+    "title": {
+      "rendered": "Aspectos clave sobre las pruebas de admisión para estudiar en Europa"
+    },
+    "excerpt": {
+      "rendered": "<p>Las pruebas de admisión en Europa se refieren a aquellos exámenes y requisitos que exigen las universidades para considerar el ingreso de los alumnos. No existe como tal una prueba de admisión europea global. Sin embargo, te presentamos las más comunes y algunos aspectos clave. Tipos de pruebas de admisión&nbsp; Las pruebas de admisión dependen [&hellip;]</p>\n"
+    },
+    "featured_media": 6819,
+    "categories": [
+      59
+    ],
+    "tags": [
+      136,
+      112,
+      137,
+      100
+    ],
+    "author": 1656,
+    "seo_title": "Pruebas de admisión para estudiar en Europa",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6819,
+          "source_url": "/journal/media/2021/04/2.-Mar-Aspectos-clave-para-prepararse-para-las-pruebas-de-admision-de-universidades-europeas-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6805,
+    "slug": "novedades-ccse",
+    "date": "2021-04-20T16:59:09+00:00",
+    "modified": "2021-10-25T14:47:13+00:00",
+    "title": {
+      "rendered": "Recomendaciones acerca de la programación de la prueba de conocimientos constitucionales y socioculturales de España (CCSE)"
+    },
+    "excerpt": {
+      "rendered": "<p>Teniendo en cuenta la emergencia sanitaria ocasionada por la pandemia del COVID-19, el Instituto Cervantes ha decidido llevar a cabo las pruebas con las máximas garantías de seguridad e higiene, y con la certeza del cumplimiento de las normativas de aforo, cuarentenas y distanciamiento social marcadas por las autoridades alrededor del mundo. Esto ha obligado [&hellip;]</p>\n"
+    },
+    "featured_media": 6805,
+    "categories": [
+      56
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Cómo programar la prueba CCSE de España",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6805,
+          "source_url": "/journal/media/2021/04/unnamed.png",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6801,
+    "slug": "vivir-en-portugal",
+    "date": "2021-04-19T04:00:00+00:00",
+    "modified": "2021-09-27T10:23:34+00:00",
+    "title": {
+      "rendered": "Te contamos lo que necesitas saber para vivir en Portugal"
+    },
+    "excerpt": {
+      "rendered": "<p>Vivir en Portugal es algo que desean muchas personas gracias al progreso imparable, la seguridad y la afable acogida que ofrece este destino. Si este es tu caso y te encuentras planeando migrar al país luso, debes tener en cuenta ciertos aspectos relacionados a movilidad, costos, salud y vivienda. Lo que debes conocer si quieres [&hellip;]</p>\n"
+    },
+    "featured_media": 6801,
+    "categories": [
+      58
+    ],
+    "tags": [
+      109,
+      110,
+      132,
+      69,
+      131
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6801,
+          "source_url": "/journal/media/2021/04/9.-Mar-¡No-esperes-mas-para-trabajar-en-Portugal-Te-contamos-cuales-son-las-prestaciones-sociales-en-este-pais-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6798,
+    "slug": "costo-de-vida-en-espana",
+    "date": "2021-04-12T04:00:00+00:00",
+    "modified": "2021-04-23T15:19:03+00:00",
+    "title": {
+      "rendered": "Planifica tu viaje, conoce el costo de vida en España"
+    },
+    "excerpt": {
+      "rendered": "<p>Si dentro de tus sueños está trabajar o estudiar en España, lo mejor será planificar muy bien antes de partir. Lo primero que harás, seguro, es un presupuesto. ¿Conoces el costo de vida en España? Te ayudaremos con esa tarea. Salario mínimo en España Vivir en España, como en otros países europeos, te saldrá más [&hellip;]</p>\n"
+    },
+    "featured_media": 6798,
+    "categories": [
+      57
+    ],
+    "tags": [
+      98,
+      130,
+      116,
+      95
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6798,
+          "source_url": "/journal/media/2021/04/3.-Mar-Este-es-el-costo-de-vida-en-Espana-para-que-puedas-organizarte-y-ahorrar-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6795,
+    "slug": "visa-golden",
+    "date": "2021-04-08T10:44:36+00:00",
+    "modified": "2021-09-27T09:55:15+00:00",
+    "title": {
+      "rendered": "Visa Golden: conoce si puedes aplicar y cómo obtenerla"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Te has preguntado si es posible obtener la ciudadanía española o portuguesa siendo latinoamericano? La respuesta es sí y esto es gracias a la Visa Golden. Este es un programa de residencia a través de inversión, cuyo principal beneficio es que te permite vivir, trabajar y estudiar en España o Portugal. Al cabo de cinco [&hellip;]</p>\n"
+    },
+    "featured_media": 6795,
+    "categories": [
+      56
+    ],
+    "tags": [
+      125,
+      113,
+      97
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6795,
+          "source_url": "/journal/media/2021/04/6.-Mar-Quien-puede-aplicar-a-una-Visa-Golden-y-en-que-casos-es-necesaria-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6768,
+    "slug": "viajar-por-europa",
+    "date": "2021-03-29T04:00:00+00:00",
+    "modified": "2021-09-27T09:55:06+00:00",
+    "title": {
+      "rendered": "Conoce cuál pasaporte debes llevar al viajar por Europa"
+    },
+    "excerpt": {
+      "rendered": "<p>Si deseas viajar por Europa, posees doble nacionalidad, pero desconoces qué pasaporte usar, has llegado al lugar indicado. Supongamos que por naturalización cuentas con la ciudadanía y nacionalidad de un país de la Unión Europea (UE) como la española o la portuguesa y, a su vez, la de algún país de América Latina. Esto significa [&hellip;]</p>\n"
+    },
+    "featured_media": 6768,
+    "categories": [
+      56
+    ],
+    "tags": [
+      128,
+      107,
+      127
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6768,
+          "source_url": "/journal/media/2021/03/2.-Feb-Viajar-por-Europa-¿cual-pasaporte-es-mas-recomendable-usar-si-tienes-doble-nacionalidad-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6772,
+    "slug": "escribir-una-carta-de-presentacion",
+    "date": "2021-03-25T12:34:32+00:00",
+    "modified": "2021-09-27T09:54:56+00:00",
+    "title": {
+      "rendered": "Claves para escribir una carta de presentación laboral"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Quieres aprender a escribir una carta de presentación laboral? Aquí te explicamos en qué consiste esta herramienta imprescindible en tu búsqueda de empleo. Además, te hacemos varias sugerencias para redactarla correctamente. Si las tienes en cuenta, tu perfil despertará el interés de quien realiza el proceso de selección en el que participas. Qué es una [&hellip;]</p>\n"
+    },
+    "featured_media": 6772,
+    "categories": [
+      59
+    ],
+    "tags": [
+      119,
+      103,
+      129,
+      102
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6772,
+          "source_url": "/journal/media/2021/03/4.-Feb-Informacion-y-datos-relevantes-al-escribir-una-carta-de-presentacion-laboral-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6753,
+    "slug": "idiomas-europeos",
+    "date": "2021-03-19T11:41:02+00:00",
+    "modified": "2021-09-27T09:53:58+00:00",
+    "title": {
+      "rendered": "¿Qué países piden certificación en idiomas europeos?"
+    },
+    "excerpt": {
+      "rendered": "<p>Europa tiene una vasta historia y cultura. Así mismo posee una gran cantidad de países cuyas raíces y orígenes, a pesar de estar ligadas entre sí, tienen diferencias notables. Todos los idiomas europeos que existieron y que aún perduran en la modernidad, hacen parte de las muestras más claras. Historia de los idiomas europeos Todos [&hellip;]</p>\n"
+    },
+    "featured_media": 6753,
+    "categories": [
+      59
+    ],
+    "tags": [
+      101,
+      112,
+      122,
+      100
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6753,
+          "source_url": "/journal/media/2021/03/6.-Feb-Paises-que-exigen-certificacion-en-idiomas-europeos-para-estudiar-alli-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6712,
+    "slug": "historia-de-portugal",
+    "date": "2021-03-13T04:00:00+00:00",
+    "modified": "2021-09-27T09:53:51+00:00",
+    "title": {
+      "rendered": "7 datos curiosos de la historia de Portugal y de sus habitantes"
+    },
+    "excerpt": {
+      "rendered": "<p>La historia de Portugal y de sus habitantes es maravillosa. Ubicado al suroeste de Europa, este país de la península ibérica cuenta con una gran cultura y antiguas costumbres. De hecho, tiene una enorme tradición pesquera y de navíos. Esto se debe a que limita tanto al sur como al occidente con el océano Atlántico, [&hellip;]</p>\n"
+    },
+    "featured_media": 6712,
+    "categories": [
+      58
+    ],
+    "tags": [
+      109,
+      69,
+      114,
+      126
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6712,
+          "source_url": "/journal/media/2021/03/8.-Feb-7-datos-curiosos-de-la-historia-de-Portugal-y-de-sus-habitantes-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6743,
+    "slug": "plan-de-choque",
+    "date": "2021-03-11T15:45:44+00:00",
+    "modified": "2021-10-25T14:58:07+00:00",
+    "title": {
+      "rendered": "Plan de choque del Ministerio de Justicia de España para impulsar la resolución de expedientes de nacionalidad."
+    },
+    "excerpt": {
+      "rendered": "<p>El pasado 9 de marzo de 2021 la Subdirección General de Nacionalidad del Ministerio de Justicia de España emitió una nota de prensa en la cual comunica a la opinión pública la puesta en marcha del segundo plan de choque para impulsar la resolución de expedientes de nacionalidad. El plan incluye un conjunto de acciones [&hellip;]</p>\n"
+    },
+    "featured_media": 6743,
+    "categories": [
+      56
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Plan de choque para expedientes de nacionalidad",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6743,
+          "source_url": "/journal/media/2021/03/IMG_7535-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6709,
+    "slug": "lugares-para-visitar-en-espana",
+    "date": "2021-03-10T04:00:00+00:00",
+    "modified": "2021-10-20T16:45:40+00:00",
+    "title": {
+      "rendered": "Lugares para visitar en España: ideas para viajar en familia"
+    },
+    "excerpt": {
+      "rendered": "<p>Hay muchos lugares para visitar en España, ideales para escapadas en familia y con amigos. Si aún no te decides por alguno, te invitamos a descubrir esos rincones increíbles que te ofrece este país.&nbsp; Hablaremos de destinos que están llenos de cultura y tradición, por eso, debes conocerlos en tu próxima visita. Al ver los [&hellip;]</p>\n"
+    },
+    "featured_media": 6709,
+    "categories": [
+      57
+    ],
+    "tags": [
+      115,
+      95
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6709,
+          "source_url": "/journal/media/2021/10/10.-Feb-Lugares-para-visitar-en-Espana-arma-el-mejor-plan-con-tu-familia-y-amigos-scaled-1.webp",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6724,
+    "slug": "firma-acta-de-notoriedad",
+    "date": "2021-03-05T14:15:40+00:00",
+    "modified": "2021-10-25T15:18:02+00:00",
+    "title": {
+      "rendered": "¿Cuándo podré viajar a España a firmar mi acta de notoriedad?"
+    },
+    "excerpt": {
+      "rendered": "<p>De acuerdo con la normativa sobre el ingreso de viajeros a España, establecida por el gobierno español mensualmente a través de su Boletín Oficial de Estado (BOE), se mantiene la restricción temporal de viajeros desde otros países a España como consecuencia de la crisis sanitaria ocasionada por el COVID-19 hasta el 31 de mayo de [&hellip;]</p>\n"
+    },
+    "featured_media": 6724,
+    "categories": [
+      56
+    ],
+    "tags": [],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6724,
+          "source_url": "/journal/media/2021/01/Pasaporte.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6705,
+    "slug": "tipos-de-arbol-genealogico",
+    "date": "2021-03-04T04:00:00+00:00",
+    "modified": "2021-10-20T16:46:21+00:00",
+    "title": {
+      "rendered": "Tipos de árbol genealógico: ¿cuáles hay y cómo decidir cuál es el más conveniente según la información que tienes?"
+    },
+    "excerpt": {
+      "rendered": "<p>Cuando quieres o necesitas revisar ascendencia, conocer tus orígenes y de dónde provienes, siempre recurres a los tipos de árbol genealógico. Ellos, junto a las pruebas de ADN, son los métodos más eficaces para conocer tu pasado y el de tus ancestros. No obstante, los árboles genealógicos son los que te permiten detallar nombres, épocas [&hellip;]</p>\n"
+    },
+    "featured_media": 6705,
+    "categories": [
+      56
+    ],
+    "tags": [
+      125,
+      124,
+      97,
+      82
+    ],
+    "author": 1656,
+    "seo_title": "Tipos de árbol genealógico: cuál elegir",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6705,
+          "source_url": "/journal/media/2021/10/12.-Feb-Tipos-de-arbol-genealogico-¿cuales-hay-y-como-decidir-cual-es-el-mas-conveniente-segun-la-informacion-que-tienes-scaled-1.webp",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6497,
+    "slug": "becas-en-espana",
+    "date": "2021-02-28T04:00:00+00:00",
+    "modified": "2021-09-27T09:50:12+00:00",
+    "title": {
+      "rendered": "Becas en España y Portugal: 4 buenas opciones y cómo puedes aplicar"
+    },
+    "excerpt": {
+      "rendered": "<p>Estudiar en el extranjero es una de las alternativas más estimulantes y desafiantes que se presentan al terminar estudios secundarios. Por eso, optar por becas en España y Portugal no solo es una gran opción a nivel académico, sino a nivel profesional, pues se refleja como un valor añadido a tu perfil laboral. Las mejores [&hellip;]</p>\n"
+    },
+    "featured_media": 6497,
+    "categories": [
+      59
+    ],
+    "tags": [
+      112,
+      122,
+      100
+    ],
+    "author": 1656,
+    "seo_title": "Becas en España y Portugal: 4 opciones",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6497,
+          "source_url": "/journal/media/2021/02/2.-Ene-Estos-son-los-pasos-que-debes-seguir-para-aplicar-a-becas-en-Espana-y-Portugal-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6494,
+    "slug": "ciudadania-y-nacionalidad",
+    "date": "2021-02-25T04:00:00+00:00",
+    "modified": "2021-09-27T09:49:41+00:00",
+    "title": {
+      "rendered": "¿Conoces la diferencia entre ciudadanía y nacionalidad europea?"
+    },
+    "excerpt": {
+      "rendered": "<p>Cuando quieres residir en otro país o ser ciudadano de una nación diferente, piensas en las distintas opciones que puedes tener. En caso de que quieras adquirir estos documentos, debes tener en cuenta el concepto de ciudadanía y nacionalidad en dicho territorio. Para el caso de algún país de la Unión Europea, es muy importante [&hellip;]</p>\n"
+    },
+    "featured_media": 6494,
+    "categories": [
+      56
+    ],
+    "tags": [
+      104,
+      121,
+      107
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6494,
+          "source_url": "/journal/media/2021/02/10.-Ene-Ciudadania-y-nacionalidad-europea-¿sabes-cuales-son-sus-diferencias-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6499,
+    "slug": "estudia-en-europa",
+    "date": "2021-02-22T04:00:00+00:00",
+    "modified": "2021-10-20T16:49:19+00:00",
+    "title": {
+      "rendered": "Estudia en Europa y disfruta de su cultura"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Tienes ganas de recibir una formación de calidad y vivir una experiencia única? ¡Estudia en Europa! Es un continente lleno de belleza, riqueza histórica y cultural, y con uno de los mejores sistemas educativos del mundo. Estudia en Europa: ¿por qué? Estudia en Europa, en primer lugar, por su calidad formativa. Un dato significativo es [&hellip;]</p>\n"
+    },
+    "featured_media": 6499,
+    "categories": [
+      59
+    ],
+    "tags": [
+      101,
+      112,
+      123,
+      100
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6499,
+          "source_url": "/journal/media/2021/10/8.-Oct-¿Tienes-planes-de-estudiar-en-el-extranjero-Aprovecha-y-vive-lo-mejor-de-la-cultura-europea-scaled-1.webp",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6491,
+    "slug": "eures",
+    "date": "2021-02-18T04:00:00+00:00",
+    "modified": "2021-09-27T09:48:47+00:00",
+    "title": {
+      "rendered": "La red EURES te ayuda a encontrar empleo en Europa"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Quieres trabajar en Europa? La red EURES te puede ayudar con eso. Descubre aquí de qué se trata y anímate a probar este valiosísimo recurso para encontrar trabajo en cualquier país de la Unión Europea. ¿Qué es la red EURES? Se trata de una red de cooperación europea de servicios de empleo que pretende facilitar [&hellip;]</p>\n"
+    },
+    "featured_media": 6491,
+    "categories": [
+      56
+    ],
+    "tags": [
+      102,
+      120
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6491,
+          "source_url": "/journal/media/2021/02/6.-Oct-¿Que-es-la-red-EURES-y-como-puede-beneficiarte-en-la-busqueda-de-empleo-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6488,
+    "slug": "permiso-de-trabajo-en-espana",
+    "date": "2021-02-15T21:11:15+00:00",
+    "modified": "2021-02-25T10:02:50+00:00",
+    "title": {
+      "rendered": "¿Sabes cómo tramitar un permiso de trabajo en España? ¡Descúbrelo!"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Vivir en España y poder trabajar en este país es tu propósito para el 2021?  Para eso es muy importante que conozcas primero cómo obtener un permiso de trabajo en España. Aquí te contaremos todo lo que necesitas saber sobre el permiso de trabajo para extranjeros, los tipos de visados y procedimientos de solicitud, así como [&hellip;]</p>\n"
+    },
+    "featured_media": 6488,
+    "categories": [
+      57
+    ],
+    "tags": [
+      119,
+      108,
+      102
+    ],
+    "author": 1656,
+    "seo_title": "Cómo tramitar un permiso de trabajo en España",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6488,
+          "source_url": "/journal/media/2021/02/5.-Ene-¿Cuando-es-necesario-tener-un-permiso-de-trabajo-en-Espana-y-como-tramitarlo-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6360,
+    "slug": "antecedentes-penales-y-judiciales",
+    "date": "2021-02-12T04:00:00+00:00",
+    "modified": "2021-09-27T09:48:10+00:00",
+    "title": {
+      "rendered": "Diferencias entre antecedentes penales y judiciales y su importancia para tramitar la ciudadanía europea"
+    },
+    "excerpt": {
+      "rendered": "<p>Existen documentos que certifican si una persona registra antecedentes policiales o sentencias condenatorias (antecedentes penales). También, si ha estado recluida en un establecimiento penitenciario (antecedentes judiciales) (Consulado General del Perú en Sydney, s.f.). Veamos la diferencia entre antecedentes penales y judiciales. Además, su importancia para tramitar la residencia en Europa, principalmente en España y Portugal. [&hellip;]</p>\n"
+    },
+    "featured_media": 6360,
+    "categories": [
+      56
+    ],
+    "tags": [
+      117,
+      97
+    ],
+    "author": 1656,
+    "seo_title": "Antecedentes penales y judiciales: diferencias",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6360,
+          "source_url": "/journal/media/2021/02/11.-Ene-Diferencia-entre-antecedentes-penales-y-judiciales-y-por-que-son-importantes-si-quieres-tramitar-tu-nacionalidad-europea-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6357,
+    "slug": "educacion-en-espana",
+    "date": "2021-02-09T04:00:00+00:00",
+    "modified": "2021-02-08T15:11:12+00:00",
+    "title": {
+      "rendered": "Los mejores colegios y modelos educativos de la educación en España"
+    },
+    "excerpt": {
+      "rendered": "<p>La educación en España está financiada por el Estado y es obligatoria entre los 3 y 16 años. Para eso, hay escuelas públicas, privadas y concertadas. Al terminar la etapa obligatoria, se puede estudiar una formación profesional de grado medio, de grado superior o bachillerato. Con las dos últimas opciones se accede a la universidad [&hellip;]</p>\n"
+    },
+    "featured_media": 6357,
+    "categories": [
+      57
+    ],
+    "tags": [
+      115,
+      98,
+      116,
+      95
+    ],
+    "author": 1656,
+    "seo_title": "Colegios y modelos educativos en España",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6357,
+          "source_url": "/journal/media/2021/02/7.-Ene-Educacion-en-Espana-conoce-los-mejores-colegios-y-modelos-educativos-para-tus-hijos-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6354,
+    "slug": "viajes-en-portugal",
+    "date": "2021-02-06T04:00:00+00:00",
+    "modified": "2021-09-27T09:46:35+00:00",
+    "title": {
+      "rendered": "Los mejores viajes en Portugal para un viajero como tú"
+    },
+    "excerpt": {
+      "rendered": "<p>Viajar es la posibilidad de conocer a fondo una cultura. Conocer un país de cerca, hablar con su gente, explorar sus costumbres. Si viajaste a Portugal a estudiar o trabajar, te invitamos a conocer viajes en Portugal que no puedes perderte. Viajes en Portugal: conoce cuatro lugares imperdibles Sintra, historia y arquitectura A tan solo [&hellip;]</p>\n"
+    },
+    "featured_media": 6354,
+    "categories": [
+      58
+    ],
+    "tags": [
+      109,
+      110,
+      69,
+      114
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6354,
+          "source_url": "/journal/media/2021/02/3.-Ene-Facilidades-y-alternativas-para-hacer-viajes-en-Portugal-y-sus-alrededores-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6268,
+    "slug": "apellidos-sefardies",
+    "date": "2021-02-02T14:33:00+00:00",
+    "modified": "2023-07-31T06:57:36+00:00",
+    "title": {
+      "rendered": "¿Puedes obtener la nacionalidad portuguesa teniendo apellidos sefardíes?"
+    },
+    "excerpt": {
+      "rendered": "<p>Aviso importante: en este momento no estamos recibiendo nuevos clientes para el trámite de nacionalidad por origen sefardí, sin embargo, contamos con otras alternativas para que puedas residir de manera legal en Europa, como por ejemplo la Ley de Memoria Democrática, la Residencia no lucrativa, o la Golden Visa. Si lo deseas, puedes dejarnos tus [&hellip;]</p>\n"
+    },
+    "featured_media": 6268,
+    "categories": [
+      56
+    ],
+    "tags": [
+      113,
+      97,
+      82
+    ],
+    "author": 1656,
+    "seo_title": "¿Nacionalidad portuguesa por apellidos sefardíes?",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6268,
+          "source_url": "/journal/media/2021/02/12.-Dic-Mitos-y-verdades-sobre-los-apellidos-sefardies-y-la-posibilidad-de-obtener-la-nacionalidad-espanola-o-portuguesa-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6152,
+    "slug": "empresas-espanolas",
+    "date": "2021-01-30T04:00:00+00:00",
+    "modified": "2021-09-27T09:44:54+00:00",
+    "title": {
+      "rendered": "¿Cuáles son las mejores empresas españolas y portuguesas para trabajar y qué beneficios ofrecen?"
+    },
+    "excerpt": {
+      "rendered": "<p>Cada vez son más los latinoamericanos que eligen estudiar y trabajar en Europa para tener mejores oportunidades profesionales. Por eso, las empresas españolas y portuguesas apuestan por incluir talento latinoamericano. Ya que enriquecen su equipo de trabajo con otras formas de pensar y nuevas experiencias culturales. Existen empresas que destacan por ofrecer posibilidades de crecer [&hellip;]</p>\n"
+    },
+    "featured_media": 6152,
+    "categories": [
+      56
+    ],
+    "tags": [
+      103,
+      108,
+      102
+    ],
+    "author": 1656,
+    "seo_title": "Mejores empresas para trabajar en España y Portugal",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6152,
+          "source_url": "/journal/media/2021/01/2.-Dic-Estas-son-las-mejores-empresas-espanolas-y-portuguesas-para-trabajar-y-los-plus-que-ofrecen-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6168,
+    "slug": "residencias-estudiantiles",
+    "date": "2021-01-28T17:11:00+00:00",
+    "modified": "2021-09-27T09:44:13+00:00",
+    "title": {
+      "rendered": "Residencias estudiantiles: el mejor ambiente para estudiar y vivir"
+    },
+    "excerpt": {
+      "rendered": "<p>Estudiar en una universidad europea puede ser una experiencia única para muchos jóvenes que desean ampliar sus horizontes. Y qué mejor que hacerlo viviendo en residencias estudiantiles, espacios populares en Europa en los que encontrarás una comunidad afín a tus intereses. Acá te contamos todo lo que las residencias estudiantiles tienen para ofrecerte. Ventajas de [&hellip;]</p>\n"
+    },
+    "featured_media": 6168,
+    "categories": [
+      59
+    ],
+    "tags": [
+      101,
+      112,
+      100
+    ],
+    "author": 1656,
+    "seo_title": "Residencias estudiantiles: estudiar y vivir",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6168,
+          "source_url": "/journal/media/2021/01/5.-Dic-¿Por-que-las-residencias-estudiantiles-son-una-opcion-tan-popular-en-Europa-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6164,
+    "slug": "que-es-el-empadronamiento",
+    "date": "2021-01-21T04:00:00+00:00",
+    "modified": "2021-02-08T15:07:59+00:00",
+    "title": {
+      "rendered": "Qué es el empadronamiento y por qué se necesita para vivir en España"
+    },
+    "excerpt": {
+      "rendered": "<p>Si estás pensando en vivir en España, conviene que sepas qué es el empadronamiento. Un trámite necesario para residir en dicho país. Aquí te explicamos en qué consiste y qué implicaciones tiene, a nivel legal y fiscal. ¿Qué es el empadronamiento? Para explicar qué es el empadronamiento, conviene aclarar primero qué es el padrón municipal. [&hellip;]</p>\n"
+    },
+    "featured_media": 6164,
+    "categories": [
+      57
+    ],
+    "tags": [
+      111,
+      98,
+      95
+    ],
+    "author": 1656,
+    "seo_title": "Qué es el empadronamiento en España",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6164,
+          "source_url": "/journal/media/2021/01/9.-Dic-¿Que-es-el-empadronamiento-y-por-que-es-importante-si-decides-vivir-en-Espana-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6207,
+    "slug": "nacionalidades-espanolas",
+    "date": "2021-01-20T23:03:00+00:00",
+    "modified": "2021-10-25T15:24:53+00:00",
+    "title": {
+      "rendered": "Nacionalidades Españolas otorgadas desde 2015 hasta 2020 por origen sefardí"
+    },
+    "excerpt": {
+      "rendered": "<p>Cifras de interés: España ha concedido 21.233 nacionalidades españolas por esta ley, y solo se han negado 3 solicitudes desde que se entró en vigor en el 2015. Encabezando esta lista se encuentra México con 5.602 nacionalidades otorgadas, Venezuela con 4.194 y Colombia con 2.574. En los últimos 3 meses del año se concedieron 1547 [&hellip;]</p>\n"
+    },
+    "featured_media": 6207,
+    "categories": [
+      57
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Nacionalidades por origen sefardí de 2015 a 2020",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6207,
+          "source_url": "/journal/media/2021/01/Pasaporte.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6157,
+    "slug": "que-hacer-en-lisboa",
+    "date": "2021-01-18T04:00:00+00:00",
+    "modified": "2021-09-27T09:43:17+00:00",
+    "title": {
+      "rendered": "Visitas imperdibles si te preguntas qué hacer en Lisboa"
+    },
+    "excerpt": {
+      "rendered": "<p>Lisboa es sin duda una de las ciudades más interesantes de Europa. Si apenas acabas de llegar y no sabes qué hacer en Lisboa, te mostraremos los mejores planes. ¿Qué hacer en Lisboa? Planes imperdibles en esta mágica ciudad Miradores y atardeceres Los miradores en Lisboa atraen a propios y extraños. Tanto el Portas do [&hellip;]</p>\n"
+    },
+    "featured_media": 6157,
+    "categories": [
+      58
+    ],
+    "tags": [
+      109,
+      110
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6157,
+          "source_url": "/journal/media/2021/01/7.-Dic¿Que-hacer-en-Lisboa-si-recien-te-mudaste-a-la-ciudad-Te-damos-tips-que-simplificaran-tu-estancia-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6118,
+    "slug": "genealogia",
+    "date": "2021-01-15T12:24:20+00:00",
+    "modified": "2021-10-25T14:40:50+00:00",
+    "title": {
+      "rendered": "¿PORQUÉ ES NECESARIO DEMOSTRAR MI ASCENDENCIA JUDÍA SEFARDÍ PARA HACER EL PROCESO DE NACIONALIDAD PORTUGUESA Y ESPAÑOLA, Y CÓMO HACERLO?"
+    },
+    "excerpt": {
+      "rendered": "<p>Es necesario demostrar la ascendencia judía sefardí porque es lo que da el derecho a la nacionalidad por origen sefardí en España y Portugal.  De acuerdo con la ley, el único medio probatorio aceptado por las Comunidades Judías de estos dos países, para quienes no son judíos practicantes, es un Informe de Genealogía. Es por [&hellip;]</p>\n"
+    },
+    "featured_media": 6118,
+    "categories": [
+      56
+    ],
+    "tags": [],
+    "author": 1656,
+    "seo_title": "Cómo demostrar tu ascendencia judía sefardí",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6118,
+          "source_url": "/journal/media/2021/01/10.-Dic-¿Que-es-el-empadronamiento-y-por-que-es-importante-si-decides-vivir-en-Espana-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 6102,
+    "slug": "zona-schengen",
+    "date": "2021-01-15T09:26:10+00:00",
+    "modified": "2025-09-26T09:18:02+00:00",
+    "title": {
+      "rendered": "Doble nacionalidad y permiso ETIAS para acceder a la zona Schengen"
+    },
+    "excerpt": {
+      "rendered": "<p>Si eres latinoamericano y quieres viajar a Europa, te explicamos qué es el permiso ETIAS, necesario para visitar la zona Schengen. Y, en relación con este, qué implica tener doble nacionalidad española o portuguesa. ¿Qué es la zona Schengen? La zona Schengen es un área que comprende 26 países europeos, la cual fue creada en [&hellip;]</p>\n"
+    },
+    "featured_media": 6102,
+    "categories": [
+      59
+    ],
+    "tags": [
+      104,
+      107
+    ],
+    "author": 1656,
+    "seo_title": "Doble nacionalidad y ETIAS en la zona Schengen",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 6102,
+          "source_url": "/journal/media/2025/09/Generated-Image-September-26-2025-9_15AM.png",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5890,
+    "slug": "doble-tributracion",
+    "date": "2020-12-30T04:00:00+00:00",
+    "modified": "2021-09-27T09:39:52+00:00",
+    "title": {
+      "rendered": "¿Qué es la doble tributación, cómo funciona y quiénes están exentos?"
+    },
+    "excerpt": {
+      "rendered": "<p>En las últimas décadas, la apertura del mercado ha permitido que las personas puedan vivir en un país mientras reciben sus ingresos de otro. Pero esto puede provocar una duplicidad en el pago de los impuestos. Para ayudarte a evitarlo, te explicamos qué es la doble tributación y si hay algo que puedas hacer para [&hellip;]</p>\n"
+    },
+    "featured_media": 5890,
+    "categories": [
+      56
+    ],
+    "tags": [
+      106
+    ],
+    "author": 1656,
+    "seo_title": "Doble tributación: qué es y quién está exento",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5890,
+          "source_url": "/journal/media/2020/12/11.-Nov-¿Como-funciona-la-doble-tributacion-y-quienes-estan-exentos-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5886,
+    "slug": "naturalizacion",
+    "date": "2020-12-27T04:00:00+00:00",
+    "modified": "2021-09-27T09:39:05+00:00",
+    "title": {
+      "rendered": "Qué implican la naturalización y la doble nacionalidad en España y Portugal"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Quieres conseguir la naturalización en España o Portugal o tener la doble nacionalidad? Quizá temes que ambas opciones requieran trámites largos y complejos, pero no te desanimes. Aquí te contamos todo lo que tienes que saber. Desde cuál es la diferencia entre naturalización y doble nacionalidad, hasta quién puede calificar y su proceso. ¿Qué es [&hellip;]</p>\n"
+    },
+    "featured_media": 5886,
+    "categories": [
+      56
+    ],
+    "tags": [
+      104
+    ],
+    "author": 1656,
+    "seo_title": "Naturalización y doble nacionalidad: España y Portugal",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5886,
+          "source_url": "/journal/media/2020/12/4.-Oct-Diferencias-entre-naturalizacion-y-doble-nacionalidad-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5883,
+    "slug": "salario-minimo-en-europa",
+    "date": "2020-12-24T04:00:00+00:00",
+    "modified": "2021-09-27T09:38:21+00:00",
+    "title": {
+      "rendered": "Salario mínimo en Europa: España y Portugal"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Estás pensando en trabajar en Europa? ¿Quizá conseguiste empleo en España o Portugal, gracias a la red EURES? Aquí te contamos cuál es el salario mínimo en Europa (especialmente en esos dos países). Cómo se regula y quién lo recibe. Confiamos en que esta información te oriente, en la aventura que vas a emprender. Panorama [&hellip;]</p>\n"
+    },
+    "featured_media": 5883,
+    "categories": [
+      59
+    ],
+    "tags": [
+      103,
+      102
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5883,
+          "source_url": "/journal/media/2020/12/1.-Nov-Conoce-el-rango-del-salario-minimo-en-Europa-para-tomar-la-decision-mas-conveniente-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5880,
+    "slug": "estudiar-en-espana",
+    "date": "2020-12-20T04:00:00+00:00",
+    "modified": "2021-02-25T09:47:45+00:00",
+    "title": {
+      "rendered": "Estudiar en España y Portugal: costos de universidad, manutención y transporte"
+    },
+    "excerpt": {
+      "rendered": "<p>Si tienes ganas de estudiar en España o Portugal, necesitas conocer los gastos que tendrás. El pago de matrícula, tu alquiler mensual, el transporte, la comida. Aquí te aclaramos, en detalle, cada uno de estos aspectos. Ventajas de estudiar en España y Portugal Al estudiar en España, la calidad de enseñanza en las universidades europeas [&hellip;]</p>\n"
+    },
+    "featured_media": 5880,
+    "categories": [
+      59
+    ],
+    "tags": [
+      101,
+      100
+    ],
+    "author": 1656,
+    "seo_title": "Estudiar en España y Portugal: costos",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5880,
+          "source_url": "/journal/media/2020/12/10.-Nov-Todo-lo-que-debes-saber-para-estudiar-en-Espana-y-Portugal-costo-aproximado-de-universidades-manutencion-y-transporte-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5832,
+    "slug": "estudiar-portugues",
+    "date": "2020-12-17T04:00:00+00:00",
+    "modified": "2021-09-27T09:36:01+00:00",
+    "title": {
+      "rendered": "Estas son 5 razones por las cuales estudiar portugués es una buena idea"
+    },
+    "excerpt": {
+      "rendered": "<p>Aprender una nueva lengua siempre es una gran oportunidad para enriquecer tu cultura general. Pero también para ampliar tus oportunidades. Por eso, hacerlo es un tiempo muy bien invertido. ¿Alguna vez has pensado en estudiar portugués? Sigue leyendo y te darás cuenta de que esta es una gran idea. 5 razones por las cuales deberías [&hellip;]</p>\n"
+    },
+    "featured_media": 5832,
+    "categories": [
+      58
+    ],
+    "tags": [
+      99,
+      69
+    ],
+    "author": 1656,
+    "seo_title": "5 razones para estudiar portugués",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5832,
+          "source_url": "/journal/media/2020/12/3.-Nov-5-razones-por-las-que-deberias-estudiar-portugues-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5826,
+    "slug": "costumbres-y-tradiciones-de-espana",
+    "date": "2020-12-14T04:00:00+00:00",
+    "modified": "2021-09-24T17:57:57+00:00",
+    "title": {
+      "rendered": "Costumbres y tradiciones de España: descubre su riqueza cultural"
+    },
+    "excerpt": {
+      "rendered": "<p>Es importante que te familiarices con las costumbres y tradiciones de España si vas a viajar o decidiste mudarte a ese país. Eso te ayudará a adaptarte más rápido y a evitar situaciones incómodas. Aquí te contamos un poco sobre la cultura española y sus convenciones sociales. Costumbres La hora de la comida, es decir, [&hellip;]</p>\n"
+    },
+    "featured_media": 5826,
+    "categories": [
+      57
+    ],
+    "tags": [
+      98,
+      95
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5826,
+          "source_url": "/journal/media/2020/12/6.-Nov-Familiarizate-con-estas-costumbres-y-tradiciones-de-Espana-para-sentirte-como-en-casa-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5822,
+    "slug": "apostilla-de-la-haya",
+    "date": "2020-12-10T15:37:56+00:00",
+    "modified": "2021-09-27T09:35:34+00:00",
+    "title": {
+      "rendered": "Apostilla de La Haya: ¿en qué consiste y por qué es importante para tramitar la nacionalidad portuguesa?"
+    },
+    "excerpt": {
+      "rendered": "<p>Quizá alguna vez, al entregar documentación para un trámite, te solicitaron “apostillar” algunos certificados. Pero ¿qué es la apostilla de La Haya? ¿Para qué sirve? Y ¿por qué es importante para obtener la nacionalidad portuguesa? ¿Qué es la apostilla de La Haya? La apostilla de La Haya es un método de legalización de documentos que [&hellip;]</p>\n"
+    },
+    "featured_media": 5822,
+    "categories": [
+      56
+    ],
+    "tags": [
+      97,
+      82
+    ],
+    "author": 1656,
+    "seo_title": "Apostilla de La Haya y nacionalidad portuguesa",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5822,
+          "source_url": "/journal/media/2020/12/8.-Nov-¿En-que-consiste-la-apostilla-de-La-Haya-y-por-que-es-tan-importante-para-el-tramite-de-tu-nacionalidad-portuguesa.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5759,
+    "slug": "cultura-de-portugal",
+    "date": "2020-12-03T04:00:00+00:00",
+    "modified": "2021-09-27T09:27:56+00:00",
+    "title": {
+      "rendered": "Cultura de Portugal: normas de comportamiento y seguridad"
+    },
+    "excerpt": {
+      "rendered": "<p>La cultura de Portugal es fascinante. Si estás pensando en adquirir la nacionalidad portuguesa y vivir en Portugal, o viajar allí durante tus vacaciones, te ofrecemos algunos datos útiles. Descubre algunas de sus convenciones sociales y el nivel de seguridad que hay en sus ciudades. Seguridad en Portugal Es uno de los países más seguros [&hellip;]</p>\n"
+    },
+    "featured_media": 5759,
+    "categories": [
+      58
+    ],
+    "tags": [
+      69
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5759,
+          "source_url": "/journal/media/2020/11/9.-Oct-Cultura-de-Portugal-seguridad-urbana-y-normas-de-comportamiento-que-todo-ciudadano-portugues-deberia-cumplir-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5756,
+    "slug": "economia-de-espana",
+    "date": "2020-11-30T04:00:00+00:00",
+    "modified": "2021-02-08T16:02:25+00:00",
+    "title": {
+      "rendered": "La economía de España y sus oportunidades para los latinoamericanos"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Quieres conocer la economía de España? Si piensas visitar el país, invertir o jubilarte en él, te contamos su situación económica y las oportunidades que ofrece para ti. Economía de España La economía de España creció en 2019 aunque un poco menos que en 2018. Se creó menos empleo pero la economía española presentó mayor [&hellip;]</p>\n"
+    },
+    "featured_media": 5756,
+    "categories": [
+      57
+    ],
+    "tags": [
+      96,
+      94,
+      95
+    ],
+    "author": 1656,
+    "seo_title": "La economía de España y sus oportunidades",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5756,
+          "source_url": "/journal/media/2020/11/La-economia-de-Espana-y-sus-oportunidades-para-los-latinoamericanos-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5748,
+    "slug": "ciudadania-espanola",
+    "date": "2020-11-25T14:13:20+00:00",
+    "modified": "2021-08-13T17:05:47+00:00",
+    "title": {
+      "rendered": "Portugal: una alternativa a la ciudadanía española por ley sefardí"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Quisiste obtener la ciudadanía española, pero no llegaste a tiempo? ¿Has pensado en solicitar la nacionalidad portuguesa? En 1492, los Reyes Católicos expulsaron de España a los judíos. Portugal los acogió pero, en 1947, los expulsó. En reparación de este hecho histórico, existen facilidades legales para personas de origen sefardí que quieren nacionalizarse en la [&hellip;]</p>\n"
+    },
+    "featured_media": 5748,
+    "categories": [
+      58
+    ],
+    "tags": [
+      82
+    ],
+    "author": 1656,
+    "seo_title": "Portugal, alternativa a la ley sefardí española",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5748,
+          "source_url": "/journal/media/2020/11/¿Cuales-son-las-alternativas-si-no-alcanzaste-a-optar-por-la-ciudadania-espanola-¡Piensa-en-Portugal-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5652,
+    "slug": "comunicado-pro-corp",
+    "date": "2020-11-12T22:59:58+00:00",
+    "modified": "2021-10-25T14:37:31+00:00",
+    "title": {
+      "rendered": "Comunicado de Pro Corp respecto a las noticias sobre la Circular de la Dirección General de Seguridad Jurídica y Fe Pública con relación a la documentación de los expedientes de nacionalidad Española por ascendencia sefardí (Ley 12/2015)."
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 5652,
+    "categories": [
+      57
+    ],
+    "tags": [
+      84,
+      75,
+      93
+    ],
+    "author": 1656,
+    "seo_title": "Comunicado sobre la circular de expedientes sefardíes",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5652,
+          "source_url": "/journal/media/2020/11/shutterstock_136093154-1280x720-1.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5646,
+    "slug": "trabajar-en-europa",
+    "date": "2020-11-04T08:56:00+00:00",
+    "modified": "2021-09-27T09:17:17+00:00",
+    "title": {
+      "rendered": "Trabajar en Europa de manera permanente: ¿conoces sus beneficios?"
+    },
+    "excerpt": {
+      "rendered": "<p>Los países de Europa son una de las mayores fuentes culturales y de bienestar que existen en el mundo. ¿Te interesa emigrar y trabajar en Europa? Si es así estás en el lugar correcto. Aquí te hablaremos no solamente de los grandes beneficios de trabajar en este continente, también te mencionaremos los requisitos más comunes [&hellip;]</p>\n"
+    },
+    "featured_media": 5646,
+    "categories": [
+      56
+    ],
+    "tags": [
+      91,
+      89,
+      90,
+      78
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5646,
+          "source_url": "/journal/media/2020/11/2.-Ago-Beneficios-profesionales-de-trabajar-en-Europa-de-manera-permanente-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5493,
+    "slug": "nacionalidad-portuguesa",
+    "date": "2020-10-31T21:05:09+00:00",
+    "modified": "2021-09-24T18:00:39+00:00",
+    "title": {
+      "rendered": "Estos son los beneficios de obtener la nacionalidad portuguesa"
+    },
+    "excerpt": {
+      "rendered": "<p>Portugal se ha convertido en el destino preferido por muchas personas que buscan una vida estable y más tranquila. Este país ofrece una gran cantidad de ventajas que seducen a miles alrededor del mundo. No es difícil entender, entonces, por qué obtener la nacionalidad portuguesa puede ser una gran decisión. No por nada Portugal ha [&hellip;]</p>\n"
+    },
+    "featured_media": 5493,
+    "categories": [
+      58
+    ],
+    "tags": [
+      86,
+      85,
+      88,
+      87,
+      78
+    ],
+    "author": 1656,
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5493,
+          "source_url": "/journal/media/2020/10/6.-Ago-Nacionalidad-portuguesa-conoce-lo-que-este-pais-europeo-tiene-para-ofrecerte-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 58,
+            "name": "Emigrar a Portugal",
+            "slug": "emigrar-a-portugal"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5488,
+    "slug": "vivir-en-espana",
+    "date": "2020-10-29T20:22:00+00:00",
+    "modified": "2021-02-09T16:03:44+00:00",
+    "title": {
+      "rendered": "6 razones para que descubras por qué vivir en España es una buena idea"
+    },
+    "excerpt": {
+      "rendered": "<p>Una gastronomía sinigual, un clima envidiable, oportunidades laborales e instituciones educativas de primer nivel hacen que vivir en España sea toda una experiencia. Y es que no por nada 5 de los 47 millones de habitantes del país ibérico son inmigrantes[1]. A medida que pasan los años miles de personas alrededor del mundo deciden dejar [&hellip;]</p>\n"
+    },
+    "featured_media": 5488,
+    "categories": [
+      57
+    ],
+    "tags": [
+      62,
+      65,
+      61,
+      63,
+      64
+    ],
+    "author": 1656,
+    "seo_title": "6 razones para vivir en España",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 5488,
+          "source_url": "/journal/media/2020/10/10.-Ago-Oportunidades-para-tu-futuro-y-el-de-tus-hijos-al-vivir-en-Espana-scaled.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5244,
+    "slug": "estado-de-alarma",
+    "date": "2020-10-26T22:04:00+00:00",
+    "modified": "2021-10-25T14:49:50+00:00",
+    "title": {
+      "rendered": "¿Cómo afecta el estado de alarma dictado por el Gobierno de España tu proceso de nacionalidad española por origen sefardí?"
+    },
+    "excerpt": {
+      "rendered": "<p>Esta semana entró en vigor la nueva medida impuesta por el Gobierno de España, en el marco del estado de alarma decretado el pasado domingo 25 de octubre. La medida consiste en un toque de queda nocturno, inicialmente por un periodo de 15 días, en todo el territorio español. Durante este tiempo, cada administración (autónoma) [&hellip;]</p>\n"
+    },
+    "featured_media": 0,
+    "categories": [
+      57
+    ],
+    "tags": [
+      81,
+      83,
+      84,
+      70,
+      82
+    ],
+    "author": 1656,
+    "seo_title": "Estado de alarma y nacionalidad sefardí",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 57,
+            "name": "Emigrar a España",
+            "slug": "emigrar-a-espana"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 5136,
+    "slug": "doble-nacionalidad",
+    "date": "2020-10-15T13:59:02+00:00",
+    "modified": "2021-09-27T09:16:07+00:00",
+    "title": {
+      "rendered": "Doble nacionalidad: ¿qué implica tener una y porqué puede ser una ventaja?"
+    },
+    "excerpt": {
+      "rendered": "<p>Probablemente habrás escuchado el término doble nacionalidad en algún momento de tu vida, o habrás conocido a alguien que la tenga. Por lo que podrás preguntarte ¿qué implica tener una doble nacionalidad? ¿Representa alguna ventaja tenerla? Este artículo busca resolver las principales inquietudes en este tema, y dar información útil que pueda ayudarte con tu [&hellip;]</p>\n"
+    },
+    "featured_media": 0,
+    "categories": [
+      56
+    ],
+    "tags": [
+      67,
+      66,
+      70,
+      69,
+      68
+    ],
+    "author": 1656,
+    "seo_title": "Doble nacionalidad: qué implica y sus ventajas",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 4569,
+    "slug": "sefardi",
+    "date": "2020-10-08T16:55:00+00:00",
+    "modified": "2021-10-27T11:56:03+00:00",
+    "title": {
+      "rendered": "Sefardí: el origen que te permite la concesión de la nacionalidad española o portuguesa"
+    },
+    "excerpt": {
+      "rendered": "<p>¿Tienes apellido de origen sefardí? En este artículo te explicamos todo lo que deberías saber sobre la historia de esta comunidad judía. Además, te contamos sobre las leyes que existen en España y Portugal para brindarles la nacionalidad a las personas con esta ascendencia. Y es que, en la actualidad, diversas asociaciones calculan que existen [&hellip;]</p>\n"
+    },
+    "featured_media": 4569,
+    "categories": [
+      56
+    ],
+    "tags": [
+      74,
+      72,
+      77,
+      76,
+      75,
+      71,
+      73
+    ],
+    "author": 1656,
+    "seo_title": "Origen sefardí: nacionalidad española o portuguesa",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 4569,
+          "source_url": "/journal/media/2021/10/11.-Ago-Todo-lo-que-debes-saber-sobre-el-origen-sefardi-en-Espana-y-Portugal-scaled-1.webp",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 56,
+            "name": "Ciudadanía europea",
+            "slug": "ciudadania-europea"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 4151,
+    "slug": "universidades-europeas",
+    "date": "2020-10-01T17:13:40+00:00",
+    "modified": "2021-12-23T11:20:12+00:00",
+    "title": {
+      "rendered": "Universidades europeas: las 10 mejores propuestas para hacer un posgrado en el extranjero"
+    },
+    "excerpt": {
+      "rendered": "<p>No es un secreto que, para la mayoría de los profesionales latinoamericanos, Europa es un destino muy atractivo para realizar estudios de postgrado en el exterior. Y es que las universidades europeas cuentan con una amplia variedad de programas reconocidos por su calidad académica. Se trata de ofertas de estudios con una formación continua y [&hellip;]</p>\n"
+    },
+    "featured_media": 0,
+    "categories": [
+      59
+    ],
+    "tags": [
+      80,
+      78,
+      79
+    ],
+    "author": 1656,
+    "seo_title": "Las 10 mejores universidades europeas para un posgrado",
+    "_embedded": {
+      "author": [
+        {
+          "id": 1656,
+          "name": "Equipo PRO CORP",
+          "description": "",
+          "slug": "1656",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 59,
+            "name": "Vivir en Europa",
+            "slug": "vivir-en-europa"
           }
         ]
       ]
