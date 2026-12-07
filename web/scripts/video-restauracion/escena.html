@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Video · La historia de Javier (plataforma de restauración)</title>
+<!--
+  Escena del video «La historia de Javier». Todo es SVG dibujado a mano con el
+  mismo estilo isométrico del local animado de /como-te-ayudamos/restaurantes.
+  render(t) dibuja el fotograma del segundo t (determinista: sin Math.random).
+  · Ver en vivo: abrir este archivo en Chrome (se reproduce solo, sin audio).
+  · Renderizar el MP4: node render.mjs (ver README.md).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;700;800;900&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#0B1522;overflow:hidden}
+  svg{display:block;width:1920px;height:1080px;font-family:Inter,system-ui,sans-serif}
+</style>
+<script src="timeline.js"></script>
+</head>
+<body>
+<svg id="v" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// ───────────────────────── utilidades ─────────────────────────
+const TLX = window.TL;
+const SC = id => TLX.escenas.find(e => e.id === id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, a, d) => clamp((t - a) / d);
+const eo = p => 1 - Math.pow(1 - p, 3);
+const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const back = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const f = n => Math.round(n * 10) / 10;
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+// Momento (s) en que la voz dice el fragmento `frag` de la escena `id`.
+const wt = (id, frag) => { const s = SC(id); const i = s.texto.indexOf(frag); return s.voz + (s.vozFin - s.voz) * Math.max(0, i) / s.texto.length; };
+// Aparece/desaparece con fundido
+const vis = (t, a, b = 1e9, fi = .5, fo = .5) => Math.min(prog(t, a, fi), 1 - prog(t, b, fo));
+
+// ───────────────────────── isométrico (igual que el local de la web) ─────────────────────────
+const U = 44, OX = 400, OY = 185;
+const P = (x, y, z) => [OX + (x - y) * U * .866, OY + (x + y) * U * .5 - z * U];
+const pt = p => f(p[0]) + ',' + f(p[1]);
+const T = (t, l, r, s) => ({ t, l, r, s });
+const ROJO = T('#E04555', '#9E0C1D', '#6b0a15', '#fda4af');
+const GRIS = T('#334155', '#1f2937', '#111827', '#475569');
+const CLARO = T('#e2e8f0', '#94a3b8', '#64748b', '#f8fafc');
+const OSCURO = T('#1e293b', '#0f172a', '#0b1220', '#334155');
+const MADERA = T('#a16207', '#713f12', '#5a320e', '#ca8a04');
+const BARRA = T('#57351c', '#3b2412', '#2c1a0d', '#7c4a24');
+const SILLA = T('#7c2d12', '#5a1f0b', '#431407', '#9a3412');
+const PARED = T('#334155', '#1a2436', '#141d2d', '#2b3a52');
+const ACERO = T('#94a3b8', '#64748b', '#475569', '#cbd5e1');
+const MACETA = T('#57534e', '#44403c', '#292524', '#78716c');
+const BEIGE = T('#d6d3d1', '#a8a29e', '#78716c', '#e7e5e4');
+const PANT = T('#334155', '#1e293b', '#0f172a', '#475569');
+
+function caja(x, y, z, w, d, h, t, op = 1) {
+  return `<g opacity="${op}" stroke="${t.s}" stroke-width=".8" stroke-linejoin="round">
+<polygon points="${pt(P(x, y + d, z + h))} ${pt(P(x + w, y + d, z + h))} ${pt(P(x + w, y + d, z))} ${pt(P(x, y + d, z))}" fill="${t.l}"/>
+<polygon points="${pt(P(x + w, y, z + h))} ${pt(P(x + w, y + d, z + h))} ${pt(P(x + w, y + d, z))} ${pt(P(x + w, y, z))}" fill="${t.r}"/>
+<polygon points="${pt(P(x, y, z + h))} ${pt(P(x + w, y, z + h))} ${pt(P(x + w, y + d, z + h))} ${pt(P(x, y + d, z + h))}" fill="${t.t}"/></g>`;
+}
+const caraY = (x, y, z, w, h, fill, op = 1, ex = '') => `<polygon points="${pt(P(x, y, z + h))} ${pt(P(x + w, y, z + h))} ${pt(P(x + w, y, z))} ${pt(P(x, y, z))}" fill="${fill}" opacity="${op}" ${ex}/>`;
+const caraX = (x, y, z, w, h, fill, op = 1, ex = '') => `<polygon points="${pt(P(x, y, z + h))} ${pt(P(x, y + w, z + h))} ${pt(P(x, y + w, z))} ${pt(P(x, y, z))}" fill="${fill}" opacity="${op}" ${ex}/>`;
+const suelo = (x, y, z, w, d, fill, op = 1) => `<polygon points="${pt(P(x, y, z))} ${pt(P(x + w, y, z))} ${pt(P(x + w, y + d, z))} ${pt(P(x, y + d, z))}" fill="${fill}" opacity="${op}"/>`;
+function textoY(x, y, z, txt, size, fill, weight = 800, ls = 2) {
+  const p = P(x, y, z);
+  return `<text transform="matrix(.866 .5 0 1 ${f(p[0])} ${f(p[1])})" font-size="${size}" fill="${fill}" font-weight="${weight}" letter-spacing="${ls}" font-family="Outfit">${txt}</text>`;
+}
+// Cae desde arriba con muelle (dz en unidades iso)
+function cae(svg, t, at, alto = 3) {
+  if (t < at) return '';
+  const p = prog(t, at, .75);
+  const dz = (1 - back(p)) * alto;
+  return `<g transform="translate(0 ${f(-dz * U)})" opacity="${f(clamp(p * 5))}">${svg}</g>`;
+}
+function polvo(t, at, x, y) {
+  const p = prog(t, at + .45, .7); if (p <= 0 || p >= 1) return '';
+  const c = P(x, y, .3);
+  return `<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="${f(20 + 50 * eo(p))}" ry="${f(8 + 20 * eo(p))}" fill="none" stroke="#fff" stroke-width="2" opacity="${f(.5 * (1 - p))}"/>`;
+}
+// punto sobre una curva cuadrática (para pedidos y monedas)
+function curva(a, b, alto, p) {
+  const c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - alto];
+  const q = 1 - p;
+  return [q * q * a[0] + 2 * q * p * c[0] + p * p * b[0], q * q * a[1] + 2 * q * p * c[1] + p * p * b[1]];
+}
+function chip(x, y, txt, color, op = 1, sc = 1) {
+  const w = txt.length * 8.6 + 30;
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})" opacity="${f(op)}"><rect x="${f(-w / 2)}" y="-17" width="${f(w)}" height="30" rx="15" fill="#0B1522" stroke="${color}" stroke-width="2"/><circle cx="${f(-w / 2 + 14)}" cy="-2" r="4.5" fill="${color}"/><text x="${f(7)}" y="4" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${txt}</text></g>`;
+}
+function burbuja(x, y, txt, color, op = 1, sc = 1) {
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})" opacity="${f(op)}"><path d="M-22 -50 h44 a10 10 0 0 1 10 10 v24 a10 10 0 0 1 -10 10 h-14 l-8 10 l-8 -10 h-14 a10 10 0 0 1 -10 -10 v-24 a10 10 0 0 1 10 -10z" fill="#fff" stroke="${color}" stroke-width="2.5"/><text y="-21" text-anchor="middle" font-size="26" font-weight="900" fill="${color}" font-family="Outfit">${txt}</text></g>`;
+}
+
+// ───────────────────────── personajes pequeños (en el local) ─────────────────────────
+// cfg: torso (tono), piel, pelo, gorro (cocinera), brazo: 0 abajo · 1 arriba (choca esos cinco)
+function figura(x, y, cfg, t, extra = {}) {
+  const z0 = .3 + (extra.salto || 0);
+  const bob = Math.sin(t * (extra.rapido ? 14 : 3)) * (extra.rapido ? .03 : .015);
+  let s = '';
+  s += `<ellipse cx="${f(P(x, y, .3)[0])}" cy="${f(P(x, y, .3)[1])}" rx="16" ry="8" fill="#000" opacity=".35"/>`;
+  s += caja(x - .14, y - .08, z0, .11, .16, .5, PANT);
+  s += caja(x + .03, y - .08, z0, .11, .16, .5, PANT);
+  s += caja(x - .2, y - .13, z0 + .5 + bob, .4, .26, .55, cfg.torso);
+  if (cfg.delantal) s += caraY(x - .14, y + .131, z0 + .52 + bob, .28, .42, '#CE1026');
+  const h = P(x, y, z0 + 1.32 + bob);
+  // brazos
+  const hom = P(x + .2, y, z0 + .98 + bob), homI = P(x - .2, y, z0 + .98 + bob);
+  const arriba = extra.brazo || 0;
+  const mano = [hom[0] + 10 + 6 * arriba, hom[1] + lerp(24, -34, arriba)];
+  s += `<line x1="${f(homI[0])}" y1="${f(homI[1])}" x2="${f(homI[0] - 8)}" y2="${f(homI[1] + 24)}" stroke="${cfg.torso.l}" stroke-width="7" stroke-linecap="round"/>`;
+  s += `<line x1="${f(hom[0])}" y1="${f(hom[1])}" x2="${f(mano[0])}" y2="${f(mano[1])}" stroke="${cfg.torso.r}" stroke-width="7" stroke-linecap="round"/><circle cx="${f(mano[0])}" cy="${f(mano[1])}" r="4.5" fill="${cfg.piel}"/>`;
+  if (extra.libreta) s += `<rect x="${f(hom[0] - 4)}" y="${f(hom[1] + 8)}" width="16" height="20" rx="2" fill="#fef3c7" stroke="#a16207" transform="rotate(-12 ${f(hom[0])} ${f(hom[1])})"/>`;
+  // cabeza
+  if (cfg.coleta) s += `<circle cx="${f(h[0] - 10)}" cy="${f(h[1] + 4)}" r="8" fill="${cfg.pelo}"/>`;
+  s += `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="12" fill="${cfg.piel}"/>`;
+  s += `<path d="M${f(h[0] - 12)} ${f(h[1] - 1)} a12 12 0 0 1 24 0 q-12 -6 -24 0z" fill="${cfg.pelo}"/>`;
+  if (cfg.barba) s += `<path d="M${f(h[0] - 10)} ${f(h[1] + 3)} q10 14 20 0 q-10 5 -20 0z" fill="${cfg.pelo}" opacity=".85"/>`;
+  if (cfg.gorro) s += `<rect x="${f(h[0] - 10)}" y="${f(h[1] - 22)}" width="20" height="12" fill="#fff"/><circle cx="${f(h[0] - 6)}" cy="${f(h[1] - 24)}" r="7" fill="#fff"/><circle cx="${f(h[0] + 6)}" cy="${f(h[1] - 24)}" r="7" fill="#fff"/><circle cx="${f(h[0])}" cy="${f(h[1] - 28)}" r="7.5" fill="#fff"/>`;
+  return s;
+}
+const MINI_JAVIER = { torso: T('#334155', '#1e293b', '#111827', '#475569'), piel: '#d9a066', pelo: '#2b1d14', barba: true, delantal: true };
+const MINI_LUCIA = { torso: T('#f8fafc', '#e2e8f0', '#cbd5e1', '#ffffff'), piel: '#e8b48a', pelo: '#7c2d12', gorro: true, coleta: true };
+
+// ───────────────────────── personajes grandes (busto, panel derecho) ─────────────────────────
+// Dibujados alrededor de (0,0) = base del busto. mood: neutral | estres | cansado | sorpresa | feliz
+function busto(cfg, t, mood, acc = {}) {
+  const resp = Math.sin(t * 2.1) * 3;
+  const tilt = mood === 'estres' ? Math.sin(t * 10) * 1.8 : mood === 'feliz' ? Math.sin(t * 2.4) * 3 : Math.sin(t * 1.2) * 1.5;
+  const bp = (t + cfg.fase) % 3.6; const parp = bp < .14 ? Math.abs(bp - .07) / .07 : 1;
+  let abre = { cansado: .42, sorpresa: 1.3 }[mood] ?? 1; abre *= parp;
+  const mira = acc.mira ?? 0;
+  let s = `<ellipse cx="0" cy="4" rx="250" ry="26" fill="#000" opacity=".35"/>`;
+  // cuerpo
+  s += `<path d="M-235 0 Q-235 -205 -80 -252 L80 -252 Q235 -205 235 0Z" fill="${cfg.ropa}"/>`;
+  if (cfg.delantal) {
+    s += `<path d="M-128 -178 L128 -178 L150 0 L-150 0Z" fill="#CE1026"/><path d="M-128 -178 L-70 -250 M128 -178 L70 -250" stroke="#9E0C1D" stroke-width="12"/>`;
+    s += `<text x="0" y="-96" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="30" fill="#fff" letter-spacing="3">CASA JAVI</text>`;
+    s += `<rect x="-62" y="-70" width="124" height="44" rx="8" fill="#9E0C1D"/>`;
+  }
+  if (cfg.chaqueta) {
+    s += `<path d="M-60 -250 L0 -170 L60 -250" fill="none" stroke="#cbd5e1" stroke-width="6"/>`;
+    for (let i = 0; i < 3; i++) s += `<circle cx="-34" cy="${-150 + i * 48}" r="8" fill="#94a3b8"/><circle cx="34" cy="${-150 + i * 48}" r="8" fill="#94a3b8"/>`;
+  }
+  s += `<rect x="-168" y="-205" width="96" height="30" rx="6" fill="#fff"/><text x="-120" y="-184" text-anchor="middle" font-size="16" font-weight="800" fill="#9E0C1D" letter-spacing="1.5">${cfg.nombre}</text>`;
+  // cuello y cabeza
+  let c = `<rect x="-40" y="-300" width="80" height="62" rx="20" fill="${cfg.pielS}"/>`;
+  if (cfg.melena) c += `<ellipse cx="-118" cy="-318" rx="30" ry="58" fill="${cfg.pelo}" transform="rotate(18 -118 -318)"/>`;
+  c += `<circle cx="-100" cy="-372" r="22" fill="${cfg.pielS}"/><circle cx="100" cy="-372" r="22" fill="${cfg.pielS}"/>`;
+  c += `<ellipse cx="0" cy="-380" rx="100" ry="116" fill="${cfg.piel}"/>`;
+  if (cfg.barba) c += `<path d="M-99 -385 Q-96 -268 0 -258 Q96 -268 99 -385 Q86 -318 0 -312 Q-86 -318 -99 -385Z" fill="${cfg.pelo}" opacity=".9"/>`;
+  // pelo / gorro
+  if (cfg.gorro) {
+    c += `<path d="M-104 -410 Q-108 -470 0 -474 Q108 -470 104 -410Z" fill="${cfg.pelo}"/>`;
+    c += `<rect x="-92" y="-505" width="184" height="62" rx="10" fill="#fff" stroke="#e2e8f0" stroke-width="3"/>`;
+    c += `<circle cx="-60" cy="-535" r="52" fill="#fff"/><circle cx="60" cy="-535" r="52" fill="#fff"/><circle cx="0" cy="-565" r="62" fill="#fff"/>`;
+  } else {
+    c += `<path d="M-106 -392 Q-112 -505 0 -508 Q112 -505 106 -392 Q96 -452 30 -458 Q40 -478 8 -486 Q-6 -462 -40 -458 Q-90 -452 -106 -392Z" fill="${cfg.pelo}"/>`;
+  }
+  // cejas
+  const ceja = { neutral: [-432, -436, -440], estres: [-424, -448, -446], cansado: [-426, -426, -428], sorpresa: [-450, -456, -462], feliz: [-434, -438, -452] }[mood];
+  for (const sg of [-1, 1]) c += `<path d="M${sg * 64} ${ceja[0]} Q${sg * 42} ${ceja[2]} ${sg * 18} ${ceja[1]}" fill="none" stroke="${cfg.ceja}" stroke-width="9" stroke-linecap="round"/>`;
+  // ojos
+  for (const sg of [-1, 1]) {
+    c += `<ellipse cx="${sg * 40}" cy="-396" rx="19" ry="${f(15 * abre + .5)}" fill="#fff"/>`;
+    if (abre > .2) c += `<circle cx="${f(sg * 40 + mira * 7)}" cy="${f(-395 + (mood === 'cansado' ? 3 : 0))}" r="${f(Math.min(9, 9 * abre + 1))}" fill="#1c1917"/><circle cx="${f(sg * 40 + mira * 7 + 3)}" cy="-399" r="2.5" fill="#fff" opacity="${abre > .6 ? 1 : 0}"/>`;
+    if (mood === 'cansado') c += `<path d="M${sg * 40 - 20} -404 Q${sg * 40} -410 ${sg * 40 + 20} -404" stroke="${cfg.pielS}" stroke-width="5" fill="none"/><path d="M${sg * 40 - 16} -374 Q${sg * 40} -368 ${sg * 40 + 16} -374" stroke="#a16207" stroke-width="3" fill="none" opacity=".45"/>`;
+  }
+  // nariz
+  c += `<path d="M0 -388 Q-14 -352 -4 -346 Q4 -342 12 -348" fill="none" stroke="${cfg.pielS}" stroke-width="6" stroke-linecap="round"/>`;
+  // boca
+  const bocas = {
+    neutral: `<path d="M-30 -318 Q0 -304 30 -318" fill="none" stroke="#7f1d1d" stroke-width="7" stroke-linecap="round"/>`,
+    estres: `<path d="M-34 -306 q11 -10 22 0 q11 10 22 0 q11 -10 22 0" fill="none" stroke="#7f1d1d" stroke-width="7" stroke-linecap="round"/>`,
+    cansado: `<path d="M-26 -308 Q0 -316 26 -308" fill="none" stroke="#7f1d1d" stroke-width="7" stroke-linecap="round"/>`,
+    sorpresa: `<ellipse cx="0" cy="-310" rx="18" ry="${f(22 + Math.sin(t * 6) * 2)}" fill="#7f1d1d"/>`,
+    feliz: `<path d="M-42 -324 Q0 -270 42 -324 Q0 -306 -42 -324Z" fill="#7f1d1d"/><path d="M-34 -320 Q0 -310 34 -320 L30 -312 Q0 -304 -30 -312Z" fill="#fff"/>`,
+  };
+  c += bocas[mood];
+  if (mood === 'feliz') c += `<ellipse cx="-70" cy="-345" rx="18" ry="10" fill="#f87171" opacity=".35"/><ellipse cx="70" cy="-345" rx="18" ry="10" fill="#f87171" opacity=".35"/>`;
+  if (mood === 'estres') for (let i = 0; i < 2; i++) { const k = ((t * 1.1 + i * .5) % 1); c += `<path d="M${102 - i * 214} ${f(-450 + k * 60)} q10 16 0 24 q-10 -8 0 -24z" fill="#7dd3fc" opacity="${f(1 - k)}"/>`; }
+  s += `<g transform="translate(0 ${f(resp)}) rotate(${f(tilt)} 0 -300)">${c}</g>`;
+  // accesorios en las manos
+  const brazos = (hx, hy) => `<path d="M-200 -40 Q-190 -120 ${-hx} ${hy}" stroke="${cfg.ropa}" stroke-width="44" fill="none" stroke-linecap="round"/><path d="M200 -40 Q190 -120 ${hx} ${hy}" stroke="${cfg.ropa}" stroke-width="44" fill="none" stroke-linecap="round"/>`;
+  const manos = (hx, hy) => `<circle cx="${-hx}" cy="${hy}" r="28" fill="${cfg.piel}"/><circle cx="${hx}" cy="${hy}" r="28" fill="${cfg.piel}"/>`;
+  if (acc.saluda) {
+    const a = Math.sin(t * 7) * 16;
+    s += `<g transform="rotate(${f(a)} 170 -210)"><path d="M170 -210 Q250 -260 262 -400" stroke="${cfg.ropa}" stroke-width="46" fill="none" stroke-linecap="round"/><circle cx="262" cy="-420" r="32" fill="${cfg.piel}"/><rect x="236" y="-470" width="16" height="40" rx="8" fill="${cfg.piel}"/><rect x="256" y="-478" width="16" height="44" rx="8" fill="${cfg.piel}"/><rect x="276" y="-470" width="16" height="40" rx="8" fill="${cfg.piel}"/></g>`;
+  }
+  if (acc.libreta) {
+    s += brazos(118, -150);
+    s += `<g transform="rotate(-6 0 -160)"><rect x="-110" y="-230" width="220" height="150" rx="10" fill="#fef3c7" stroke="#a16207" stroke-width="4"/>${[0, 1, 2, 3].map(i => `<line x1="-88" x2="${f(60 - hash(i) * 50)}" y1="${-196 + i * 28}" y2="${-196 + i * 28}" stroke="#a8a29e" stroke-width="5"/>`).join('')}<text x="72" y="-100" font-size="26" fill="#b91c1c" font-weight="900">¿?</text></g>`;
+    s += manos(118, -150);
+  }
+  if (acc.tablet) {
+    s += brazos(126, -150);
+    const b = [.35, .5, .45, .7, .62, .85, 1].map((v, i) => { const h = 92 * v * eo(prog(t, acc.tablet + i * .12, .6)); return `<rect x="${-84 + i * 26}" y="${f(-102 - h)}" width="18" height="${f(h)}" rx="3" fill="${i === 6 ? '#22c55e' : '#E04555'}"/>`; }).join('');
+    s += `<g transform="rotate(-5 0 -160)"><rect x="-122" y="-238" width="244" height="168" rx="16" fill="#0f172a" stroke="#475569" stroke-width="5"/><text x="-100" y="-210" font-size="16" fill="#94a3b8" font-weight="700">VENTAS HOY</text>${b}</g>`;
+    s += manos(126, -150);
+  }
+  return s;
+}
+const JAVIER = { nombre: 'JAVIER', ropa: '#1e293b', piel: '#d9a066', pielS: '#c2874f', pelo: '#2b1d14', ceja: '#2b1d14', barba: true, delantal: true, fase: 0 };
+const LUCIA = { nombre: 'LUCÍA', ropa: '#f1f5f9', piel: '#e8b48a', pielS: '#d39a6e', pelo: '#7c2d12', ceja: '#7c2d12', gorro: true, chaqueta: true, melena: true, fase: 1.7 };
+
+// ───────────────────────── el local ─────────────────────────
+const MESAS = [[7, 4.3], [8.8, 4.3], [6.4, 6.5], [8.5, 6.6]];
+function mesa(x, y) {
+  let s = caja(x - .2, y - .92, .75, .4, .08, .55, SILLA) + caja(x - .2, y - .9, .3, .4, .4, .45, SILLA);
+  s += caja(x - .07, y - .07, .3, .14, .14, .72, GRIS) + caja(x - .5, y - .5, 1.02, 1, 1, .08, MADERA);
+  s += caja(x - .32, y - .3, 1.1, .26, .26, .03, CLARO) + caja(x + .06, y + .04, 1.1, .26, .26, .03, CLARO);
+  s += caja(x - .2, y + .5, .3, .4, .4, .45, SILLA) + caja(x - .2, y + .82, .75, .4, .08, .55, SILLA);
+  return s;
+}
+function planta(x, y) {
+  const a = P(x + .25, y + .25, 1.15);
+  return caja(x, y, .3, .5, .5, .55, MACETA) + `<circle cx="${f(a[0] - 9)}" cy="${f(a[1] + 2)}" r="13" fill="#166534"/><circle cx="${f(a[0] + 9)}" cy="${f(a[1])}" r="12" fill="#15803d"/><circle cx="${f(a[0])}" cy="${f(a[1] - 12)}" r="13" fill="#16a34a"/>`;
+}
+function fondoLocal(t) {
+  const pS = eo(prog(t, .2, .9)), pW = eo(prog(t, .5, 1));
+  let s = `<g opacity="${f(pS)}" transform="translate(0 ${f((1 - pS) * 40)})">`;
+  s += caja(0, 0, 0, 10, 8, .3, T('#2a1f1a', '#1c1512', '#15100d', '#3b2c24'));
+  for (let i = 1; i < 16; i++) { const a = P(0, i * .5, .3), b = P(10, i * .5, .3); s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#35281f"/>`; }
+  s += suelo(.25, .25, .301, 5.4, 2.2, '#1f2a3a');
+  for (let i = 1; i < 11; i++) { const a = P(.25 + i * .49, .25, .302), b = P(.25 + i * .49, 2.45, .302); s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#2c3b52"/>`; }
+  s += `</g>`;
+  // paredes
+  s += `<g opacity="${f(pW)}" transform="translate(0 ${f((1 - pW) * -30)})">`;
+  s += caja(-.3, -.3, .3, .3, 8.3, 3.7, PARED) + caja(0, -.3, .3, 10, .3, 3.7, PARED);
+  s += caraY(0, .001, 2.55, 10, .18, '#CE1026');
+  s += caraX(.001, 4, 1.4, 2.6, 1.3, '#38bdf8', .18, 'stroke="#64748b" stroke-width="3"');
+  s += caraX(.001, 4, 1.4, 2.6, 1.3, '#0b1522', .5);
+  for (let i = 0; i < 3; i++) s += caraX(.002, 4.05 + i * .86, 1.45, .8, 1.2, '#7dd3fc', .12 + .05 * Math.sin(t + i));
+  // letrero
+  const luz = vis(t, 2, 1e9, .6) * (0.85 + .15 * Math.sin(t * 3));
+  s += caraY(5.2, .002, 2.85, 3.6, .62, '#0B1522', 1, 'stroke="#E04555" stroke-width="2"');
+  s += `<g opacity="${f(luz)}">${textoY(5.45, .003, 3.08, 'CASA JAVI', 21, '#fff', 900, 5)}</g>`;
+  s += textoY(5.45, .003, 2.9, 'VALENCIA · DESDE 2009', 9, '#fda4af', 700, 2.5);
+  // pizarra de la carta
+  s += caraY(8.2, .002, 1.2, 1.2, 1.2, '#14532d', 1, 'stroke="#a16207" stroke-width="3"');
+  s += textoY(8.35, .003, 2.15, 'CARTA', 11, '#fff', 800, 2);
+  for (let i = 0; i < 3; i++) s += caraY(8.35, .003, 1.4 + i * .22, .85, .05, '#bbf7d0', .7);
+  s += `</g>`;
+  return s;
+}
+
+// posiciones (coordenadas iso) de cada módulo nuevo
+const POS = {
+  kiosco: [9.15, 1.2, 1.7], caja: [4.85, 2.8, 1.65], kds: [2.3, .05, 2.2],
+  web: [6.4, .3, 4.9], app: [8.9, .3, 5.2], delivery: [10.9, 5.2, .8], kpis: [6.6, .05, 1.85],
+};
+
+function render(t) {
+  const s1 = SC('s1'), s2 = SC('s2'), s3 = SC('s3'), s4 = SC('s4'), s5 = SC('s5'), s6 = SC('s6'), s7 = SC('s7'), s8 = SC('s8'), s9 = SC('s9'), s10 = SC('s10');
+  const tN = {
+    kiosco: wt('s6', 'kiosco'), caja: wt('s6', 'caja,'), kds: wt('s6', 'cocina'), web: wt('s6', 'web'), app: wt('s6', 'app en'), delivery: wt('s6', 'Google') + .4, kpis: s9.start + .2,
+  };
+  const viejoFin = s5.start + .9; // lo viejo desaparece cuando llega PRO CORP
+  const objs = []; // {d: profundidad, s: svg}
+  const add = (d, s) => objs.push({ d, s });
+
+  // cocina
+  add(1.2, caja(.4, .3, .3, 3.8, .7, .95, ACERO) + [0, 1, 2].map(i => { const c = P(1.1 + i * 1.1, .65, 1.25); return `<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="16" ry="8" fill="#1f2937" stroke="#cbd5e1"/>`; }).join(''));
+  const vapor = t > s6.start ? 1 : .55;
+  for (let i = 0; i < 3; i++) for (let k = 0; k < 2; k++) { const c = P(1.1 + i * 1.1, .65, 1.4); const q = (t * .6 + k * .5 + i * .3) % 1; add(1.25, `<circle cx="${f(c[0] + Math.sin(q * 6 + i) * 5)}" cy="${f(c[1] - q * 50)}" r="${f(5 + q * 8)}" fill="#e2e8f0" opacity="${f((1 - q) * .35 * vapor)}"/>`); }
+  add(.9, caja(.5, 0, 3.1, 3.6, .75, .32, ACERO));
+  add(5.8, caja(.3, 2.6, .3, 5.3, .5, .9, BARRA) + caja(.25, 2.55, 1.2, 5.4, .6, .06, T('#78350f', '#57351c', '#3b2412', '#92400e')));
+  for (const [x, y] of MESAS) add(x + y, mesa(x, y));
+  add(9.4, planta(9.3, 7.2)); add(4.2, planta(.3, 7.3)); add(8.7, planta(9.4, 2.4));
+  // entrada
+  add(9.5, suelo(9.2, 3.2, .302, .78, 1.6, '#9E0C1D', .8));
+
+  // ── lo de antes ──
+  const oV = 1 - prog(t, viejoFin - .6, .6);
+  if (t > s2.start && oV > 0) {
+    // tres tablets de delivery
+    [[1.1, '#16a34a'], [2.1, '#f97316'], [3.1, '#ef4444']].forEach(([x, col], i) => {
+      const at = s2.voz + .2 + i * .35;
+      const parp = (Math.sin(t * 14 + i * 2) > 0) ? 1 : .35;
+      let g = caja(x, 2.65, 1.26, .62, .42, .06, OSCURO) + `<polygon points="${pt(P(x + .05, 2.69, 1.33))} ${pt(P(x + .57, 2.69, 1.33))} ${pt(P(x + .57, 3.03, 1.33))} ${pt(P(x + .05, 3.03, 1.33))}" fill="${col}" opacity="${f(parp)}"/>`;
+      const c = P(x + .3, 2.85, 1.4);
+      for (let k = 0; k < 2; k++) { const q = (t * 1.4 + k * .5 + i * .2) % 1; g += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="${f(12 + q * 46)}" fill="none" stroke="${col}" stroke-width="3" opacity="${f((1 - q) * .8)}"/>`; }
+      g += burbuja(c[0], c[1] - 26 - Math.abs(Math.sin(t * 6 + i)) * 8, '!', col, 1, .85);
+      add(5.9, `<g opacity="${f(oV)}">${cae(g, t, at, 2)}</g>`);
+    });
+    // la caja vieja, desconectada de la cocina
+    const atC = wt('s2', 'Una caja');
+    let g = caja(4.3, 2.62, 1.26, .75, .48, .42, BEIGE) + caraY(4.38, 3.101, 1.36, .56, .24, '#3f3f46');
+    add(5.95, `<g opacity="${f(oV)}">${cae(g, t, atC, 2)}</g>`);
+    if (t > atC + .6) {
+      const a = P(4.5, 2.7, 1.6), b = P(2.4, 1.2, 1.4), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2 - 14];
+      const p = vis(t, atC + .6, viejoFin - .6, .4, .5);
+      add(6, `<g opacity="${f(p)}"><path d="M${f(a[0])} ${f(a[1])} Q${f(m[0])} ${f(m[1] - 20)} ${f(b[0])} ${f(b[1])}" stroke="#ef4444" stroke-width="3" stroke-dasharray="8 8" fill="none"/><circle cx="${f(m[0])}" cy="${f(m[1] - 10)}" r="16" fill="#0B1522" stroke="#ef4444" stroke-width="3"/><path d="M${f(m[0] - 7)} ${f(m[1] - 17)} l14 14 m0 -14 l-14 14" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/></g>`);
+    }
+    // comandas de papel que vuelan y se pierden
+    const atP = wt('s2', 'comandas');
+    for (let i = 0; i < 9; i++) {
+      const a0 = atP + i * .22; if (t < a0) continue;
+      const p = eo(prog(t, a0, 1.3));
+      const ini = P(1 + i * .45, 2.8, 1.5), fin = P(3 + hash(i) * 6, 3.4 + hash(i + 9) * 4.2, .31);
+      const c = curva(ini, fin, 90 + hash(i + 3) * 60, p);
+      const rot = p * (200 + hash(i) * 300) * (i % 2 ? 1 : -1);
+      add(9, `<g opacity="${f(oV)}" transform="translate(${f(c[0])} ${f(c[1])}) rotate(${f(rot)})"><rect x="-10" y="-13" width="20" height="26" fill="#fff" stroke="#cbd5e1"/><line x1="-6" x2="6" y1="-6" y2="-6" stroke="#94a3b8" stroke-width="2"/><line x1="-6" x2="4" y1="0" y2="0" stroke="#94a3b8" stroke-width="2"/></g>`);
+    }
+  }
+
+  // ── lo nuevo: los módulos de la plataforma ──
+  const nuevo = (k, d, g, label, col = '#22c55e') => {
+    if (t < tN[k]) return;
+    add(d, cae(g, t, tN[k], 3));
+    add(d, polvo(t, tN[k], POS[k][0], POS[k][1]));
+  };
+  // kiosco
+  nuevo('kiosco', 10.2, caja(8.95, .95, .3, .45, .35, .25, OSCURO) + caja(9.03, 1.02, .55, .28, .2, 1.1, OSCURO) + caraY(9.0, 1.221, .9, .36, .72, '#E04555') + caraY(9.05, 1.222, 1.25, .26, .3, '#fff', .9) + caraY(9.05, 1.222, .97, .26, .14, '#0B1522'));
+  // TPV
+  nuevo('caja', 5.95, caja(4.4, 2.65, 1.26, .7, .42, .1, OSCURO) + caja(4.6, 2.72, 1.36, .5, .06, .52, OSCURO) + caraY(4.63, 2.781, 1.42, .44, .42, '#38bdf8', .9) + caraY(4.68, 2.782, 1.68, .34, .08, '#fff', .9));
+  // pantalla de cocina (KDS) en la pared
+  if (t > tN.kds) {
+    const p = eo(prog(t, tN.kds, .6));
+    let g = caraY(1.1, .02, 1.55, 2.5 * p + .01, 1.3, '#0f172a', 1, 'stroke="#22c55e" stroke-width="2.5"');
+    if (p > .9) for (let col = 0; col < 3; col++) for (let r = 0; r < 3; r++) {
+      const on = t > tN.kds + .4 + (col * 3 + r) * .1;
+      const verde = t > s7.start && ((t * 1.2 + col + r * 2) % 4) < 1.6 + col;
+      if (on) g += caraY(1.2 + col * .8, .021, 2.4 - r * .3, .7, .22, verde ? '#22c55e' : ['#E04555', '#f59e0b', '#38bdf8'][r], .9);
+    }
+    add(.95, g);
+  }
+  // web y app flotando
+  const flota = (k, svgf) => { if (t < tN[k]) return; const p = back(prog(t, tN[k], .7)); const c = P(...POS[k]); const y = c[1] + Math.sin(t * 2 + (k === 'app' ? 1 : 0)) * 6; add(20, `<g transform="translate(${f(c[0])} ${f(y)}) scale(${f(p)})">${svgf}</g>`); };
+  flota('web', `<rect x="-58" y="-40" width="116" height="74" rx="8" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/><rect x="-50" y="-32" width="100" height="16" rx="3" fill="#CE1026"/><text x="-44" y="-20" font-size="10" fill="#fff" font-weight="800">casajavi.es</text><rect x="-50" y="-10" width="46" height="34" rx="4" fill="#f59e0b" opacity=".85"/><rect x="2" y="-10" width="48" height="9" rx="3" fill="#475569"/><rect x="2" y="3" width="36" height="9" rx="3" fill="#475569"/><rect x="2" y="15" width="48" height="9" rx="4" fill="#22c55e"/><path d="M-72 34 h144 l-10 10 h-124z" fill="#64748b"/>`);
+  flota('app', `<rect x="-30" y="-56" width="60" height="112" rx="12" fill="#0f172a" stroke="#94a3b8" stroke-width="3"/><rect x="-24" y="-46" width="48" height="18" rx="4" fill="#CE1026"/><text x="0" y="-33" text-anchor="middle" font-size="8.5" fill="#fff" font-weight="800">CASA JAVI</text><circle cx="0" cy="-6" r="16" fill="#f59e0b"/><rect x="-22" y="18" width="44" height="10" rx="5" fill="#22c55e"/><text x="0" y="45" text-anchor="middle" font-size="9" fill="#fbbf24">★ 120 pts</text>`);
+  // moto de reparto
+  if (t > tN.delivery) {
+    const sale = t > s8.start ? Math.sin((t - s8.start) * 1.3) * .6 : 0;
+    const x = POS.delivery[0], y = POS.delivery[1] + sale;
+    let g = caja(x - .5, y - .18, .55, 1, .36, .35, ROJO) + caja(x - .45, y - .22, .9, .42, .44, .42, T('#f8fafc', '#cbd5e1', '#94a3b8', '#fff'));
+    const r1 = P(x - .45, y + .1, .45), r2 = P(x + .45, y + .1, .45);
+    g += `<circle cx="${f(r1[0])}" cy="${f(r1[1])}" r="12" fill="#111" stroke="#64748b" stroke-width="3"/><circle cx="${f(r2[0])}" cy="${f(r2[1])}" r="12" fill="#111" stroke="#64748b" stroke-width="3"/>`;
+    g += textoY(x - .42, y + .2, 1.18, 'CJ', 10, '#CE1026', 900, 1);
+    add(16, cae(g, t, tN.delivery, 3));
+  }
+  // pantalla de KPIs en la pared
+  if (t > tN.kpis) {
+    const p = eo(prog(t, tN.kpis, .6));
+    let g = caraY(5.4, .02, 1.25, 2.4 * p + .01, 1.35, '#0f172a', 1, 'stroke="#38bdf8" stroke-width="2.5"');
+    if (p > .9) [.3, .45, .4, .62, .55, .78, .9].forEach((v, i) => { const h = 1 * v * eo(prog(t, tN.kpis + .3 + i * .1, .6)); g += caraY(5.6 + i * .3, .021, 1.4, .2, h + .01, i === 6 ? '#22c55e' : '#38bdf8', .9); });
+    add(.96, g);
+  }
+
+  // ── personajes en el local ──
+  // Lucía en la cocina; Javier detrás de la barra. En s9 salen a chocar los cinco.
+  const ch = s9.start + 2.6;
+  const pL = eio(prog(t, ch - 1.8, 1.8)), pJ = eio(prog(t, ch - 1.6, 1.6));
+  let lx, ly;
+  if (pL < .5) { lx = lerp(2.4, 6.1, pL * 2); ly = lerp(1.6, 1.9, pL * 2); } else { lx = 6.1; ly = lerp(1.9, 2.5, (pL - .5) * 2); }
+  const jx = lerp(5.9, 6.8, pJ), jy = lerp(3.7, 2.8, pJ);
+  const choca = t > ch - .2 ? clamp((t - ch + .2) / .25) : 0;
+  const saltoF = t > ch ? Math.max(0, Math.sin((t - ch) * 7)) * .25 * (1 - prog(t, ch + 2, .5)) : 0;
+  const estres = t > s2.start && t < viejoFin;
+  if (t > 1.6) {
+    const oP = prog(t, 1.6, .5);
+    add(lx + ly + .3, `<g opacity="${f(oP)}">${figura(lx, ly, MINI_LUCIA, t, { rapido: estres, brazo: choca, salto: saltoF })}</g>`);
+    add(jx + jy + .3, `<g opacity="${f(oP)}">${figura(jx, jy, MINI_JAVIER, t + 1, { rapido: estres, brazo: choca, salto: saltoF, libreta: t > s4.start && t < s5.start })}</g>`);
+    // burbujas
+    const bL = P(lx, ly, 2.2), bJ = P(jx, jy, 2.2);
+    if (t > s2.start + 1 && t < viejoFin) add(30, burbuja(bJ[0], bJ[1] + Math.sin(t * 5) * 3, '!', '#ef4444', vis(t, s2.start + 1, viejoFin - .5, .3, .4), .9));
+    if (t > s4.start && t < viejoFin) add(30, burbuja(bL[0], bL[1] + Math.sin(t * 4) * 3, ((t * 1.5) | 0) % 2 ? '?' : '¿?', '#f59e0b', vis(t, wt('s4', 'Lucía'), viejoFin - .5, .3, .4), .9));
+    if (t > s7.start) add(30, burbuja(bL[0], bL[1] + Math.sin(t * 3) * 3, '✓', '#16a34a', vis(t, wt('s7', 'Lucía'), s8.start + .4, .3, .4), .9));
+    if (choca > 0) {
+      const m = P((lx + jx) / 2, (ly + jy) / 2, 2.1); const q = prog(t, ch, 1.2);
+      let st = '';
+      for (let i = 0; i < 10; i++) { const a = i / 10 * 6.283; st += `<circle cx="${f(m[0] + Math.cos(a) * 60 * eo(q))}" cy="${f(m[1] + Math.sin(a) * 60 * eo(q))}" r="5" fill="${['#fbbf24', '#E04555', '#22c55e'][i % 3]}" opacity="${f(1 - q)}"/>`; }
+      st += `<text x="${f(m[0])}" y="${f(m[1] - 30 - eo(q) * 30)}" text-anchor="middle" font-size="34" opacity="${f(vis(t, ch, s9.end - .3, .2, .3))}">❤️</text>`;
+      add(31, st);
+    }
+  }
+
+  // ── flujos ──
+  // s3: monedas que se van a las plataformas
+  if (t > s3.start + .3 && t < s4.start + .5) {
+    const o = vis(t, s3.start + .3, s4.start, .4, .5);
+    const a = P(2.1, 2.8, 1.5), nube = [880, 40];
+    let g = '';
+    for (let i = 0; i < 9; i++) { const q = ((t - s3.start) * .55 + i / 9) % 1; const c = curva(a, nube, 120, eio(q)); g += `<g transform="translate(${f(c[0])} ${f(c[1])})" opacity="${f(o * Math.min(1, (1 - q) * 4))}"><circle r="12" fill="#fbbf24" stroke="#b45309" stroke-width="2"/><text y="5" text-anchor="middle" font-size="14" font-weight="900" fill="#92400e">€</text></g>`; }
+    g += `<g opacity="${f(o)}" transform="translate(${nube[0]} ${nube[1]})"><ellipse cx="0" cy="0" rx="92" ry="44" fill="#1e293b" stroke="#ef4444" stroke-width="3"/><circle cx="-40" cy="-22" r="34" fill="#1e293b"/><circle cx="26" cy="-30" r="40" fill="#1e293b"/><text y="-12" text-anchor="middle" font-size="15" fill="#fecaca" font-weight="700">Plataformas</text><text y="18" text-anchor="middle" font-size="26" fill="#ef4444" font-weight="900" font-family="Outfit">−30 %</text></g>`;
+    add(40, g);
+  }
+  // s7: todos los pedidos viajan a la cocina
+  if (t > s7.start - .3 && t < s8.start + .6) {
+    const o = vis(t, s7.start - .3, s8.start, .4, .5);
+    const dst = P(...POS.kds);
+    const src = [['kiosco', '#E04555'], ['caja', '#38bdf8'], ['web', '#f59e0b'], ['app', '#a855f7'], ['delivery', '#22c55e']];
+    let g = '';
+    src.forEach(([k, col], i) => {
+      const a = P(...POS[k]);
+      g += `<path d="M${f(a[0])} ${f(a[1])} Q${f((a[0] + dst[0]) / 2)} ${f(Math.min(a[1], dst[1]) - 70)} ${f(dst[0])} ${f(dst[1])}" stroke="${col}" stroke-width="2" stroke-dasharray="4 8" fill="none" opacity=".45"/>`;
+      for (let k2 = 0; k2 < 2; k2++) { const q = ((t - s7.start) * .7 + i * .19 + k2 * .5) % 1; const c = curva(a, dst, 70, eio(q)); g += `<circle cx="${f(c[0])}" cy="${f(c[1])}" r="7" fill="${col}" stroke="#fff" stroke-width="2" opacity="${f(Math.min(1, (1 - q) * 5))}"/>`; }
+    });
+    add(41, `<g opacity="${f(o)}">${g}</g>`);
+  }
+  // s8: el dinero de los pedidos directos se queda en casa
+  if (t > s8.start && t < s9.start + .5) {
+    const o = vis(t, wt('s8', 'Y en esos'), s9.start, .4, .5);
+    const a = P(...POS.app), b = P(...POS.caja);
+    let g = '';
+    for (let i = 0; i < 7; i++) { const q = ((t - s8.start) * .6 + i / 7) % 1; const c = curva(a, b, 40, eio(q)); g += `<g transform="translate(${f(c[0])} ${f(c[1])})" opacity="${f(Math.min(1, (1 - q) * 5))}"><circle r="11" fill="#4ade80" stroke="#166534" stroke-width="2"/><text y="5" text-anchor="middle" font-size="13" font-weight="900" fill="#14532d">€</text></g>`; }
+    add(42, `<g opacity="${f(o)}">${g}</g>`);
+  }
+
+  // etiquetas de los módulos (encima de todo)
+  const etiquetas = { kiosco: 'Kiosco', caja: 'Caja / TPV', kds: 'Cocina por estaciones', web: 'Tu web', app: 'Tu app iOS · Android', delivery: 'Delivery', kpis: 'KPIs en vivo' };
+  const off = { kiosco: [0, -70], caja: [30, -60], kds: [0, -88], web: [-50, -62], app: [70, -86], delivery: [0, -58], kpis: [0, -72] };
+  for (const k in etiquetas) {
+    if (t < tN[k] + .3) continue;
+    const fin = k === 'kpis' ? s10.start : s7.start + 1.5;
+    const o = vis(t, tN[k] + .3, fin, .3, .5); if (o <= 0) continue;
+    const c = P(...POS[k]);
+    add(50, chip(c[0] + off[k][0], c[1] + off[k][1], etiquetas[k], '#22c55e', o, .4 + .6 * back(prog(t, tN[k] + .3, .5))));
+  }
+
+  objs.sort((a, b) => a.d - b.d);
+  let escena = fondoLocal(t) + objs.map(o => o.s).join('');
+
+  // noche (s4)
+  const noche = vis(t, s4.start + .2, s5.start + .2, .8, .6);
+  // ── cámara ──
+  const CAM = { s1: [440, 300, 1.45], s2: [380, 250, 1.75], s3: [520, 230, 1.3], s4: [400, 260, 1.55], s5: [440, 290, 1.4], s6: [470, 250, 1.32], s7: [430, 230, 1.45], s8: [520, 250, 1.4], s9: [460, 270, 1.5], s10: [460, 280, 1.2] };
+  let cam = CAM.s1;
+  if (t < 1.5) cam = [440, 300, lerp(1.9, 1.45, eio(prog(t, 0, 1.5)))];
+  for (let i = 1; i < TLX.escenas.length; i++) {
+    const e = TLX.escenas[i]; if (t < e.start) break;
+    const prev = CAM[TLX.escenas[i - 1].id], cur = CAM[e.id]; const p = eio(prog(t, e.start - .3, 1.4));
+    cam = prev.map((v, j) => lerp(v, cur[j], p));
+  }
+  const [cx, cy, cs] = cam;
+  const tr = `translate(${f(560)} ${f(560)}) scale(${f(cs * 100) / 100}) translate(${f(-cx)} ${f(-cy)})`;
+
+  let out = '';
+  // fondo
+  out += `<defs><radialGradient id="bg" cx="30%" cy="45%" r="80%"><stop offset="0" stop-color="#16243a"/><stop offset=".6" stop-color="#0B1522"/><stop offset="1" stop-color="#070d16"/></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#CE1026" stop-opacity=".55"/><stop offset="1" stop-color="#CE1026" stop-opacity="0"/></radialGradient>
+<linearGradient id="fadeDer" x1="0" x2="1"><stop offset="0" stop-color="#0B1522" stop-opacity="0"/><stop offset=".35" stop-color="#0B1522" stop-opacity=".85"/></linearGradient>
+<filter id="desat"><feColorMatrix type="saturate" values="${f(1 - .75 * vis(t, s2.start + .5, s5.start + .8, 1, .8))}"/></filter></defs>`;
+  out += `<rect width="1920" height="1080" fill="url(#bg)"/>`;
+  for (let i = 0; i < 40; i++) { const x = hash(i) * 1920, y = ((hash(i + 50) * 1080 - t * (8 + hash(i + 7) * 14)) % 1080 + 1080) % 1080; out += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1 + hash(i + 3) * 1.6)}" fill="#fff" opacity="${f(.06 + hash(i + 4) * .12)}"/>`; }
+  const halo = t > s5.start ? .5 + .2 * Math.sin(t * 2) : .2;
+  out += `<ellipse cx="560" cy="600" rx="560" ry="300" fill="url(#halo)" opacity="${f(halo)}"/>`;
+  out += `<g transform="${tr}"><g filter="url(#desat)">${escena}</g></g>`;
+  // capa de noche
+  if (noche > 0) {
+    out += `<rect width="1920" height="1080" fill="#020617" opacity="${f(noche * .55)}"/>`;
+    out += `<g opacity="${f(noche)}"><circle cx="190" cy="230" r="46" fill="#fde68a"/><circle cx="212" cy="214" r="42" fill="#020617" opacity=".95"/>${[0, 1, 2, 3, 4].map(i => `<circle cx="${f(120 + hash(i) * 700)}" cy="${f(150 + hash(i + 20) * 160)}" r="2.5" fill="#fff" opacity="${f(.4 + .6 * Math.abs(Math.sin(t * 2 + i)))}"/>`).join('')}
+<g transform="translate(860 860)"><rect x="-90" y="-38" width="180" height="76" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/><text y="18" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="48" fill="#fbbf24">02:${String(14 + Math.floor(Math.max(0, t - s4.start) * 2)).padStart(2, '0')}</text></g></g>`;
+  }
+  // s5: llega PRO CORP
+  const pPC = vis(t, s5.start + .2, s6.start + .9, .6, .7);
+  if (pPC > 0) {
+    out += `<rect width="1920" height="1080" fill="#000" opacity="${f(pPC * .55)}"/>`;
+    const q = prog(t, s5.start + .2, 2.2);
+    out += `<g opacity="${f(pPC)}" transform="translate(560 520)">`;
+    for (let k = 0; k < 3; k++) { const r = ((q * 1.5 + k / 3) % 1); out += `<circle r="${f(120 + r * 320)}" fill="none" stroke="#E04555" stroke-width="3" opacity="${f((1 - r) * .7)}"/>`; }
+    out += `<g transform="scale(${f(.85 + .15 * back(prog(t, s5.start + .2, .8)))})"><rect x="-330" y="-110" width="660" height="220" rx="28" fill="#0B1522" stroke="#E04555" stroke-width="3"/><image href="../../public/logo-blanco.png" x="-230" y="-76" width="460" height="82"/><text y="62" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="34" fill="#fff">Plataforma de restauración</text></g></g>`;
+  }
+
+  // ── insertos 2D ──
+  const panel = (x, y, w, h, o, titulo, col, cont) => o <= 0 ? '' : `<g opacity="${f(o)}" transform="translate(${x} ${f(y + (1 - eo(o)) * 40)})"><rect width="${w}" height="${h}" rx="22" fill="#0B1522" stroke="${col}" stroke-width="3"/><rect width="${w}" height="48" rx="22" fill="${col}" opacity=".18"/><circle cx="26" cy="24" r="6" fill="${col}"/><text x="42" y="31" font-size="19" font-weight="800" fill="#fff" letter-spacing="1">${titulo}</text>${cont}</g>`;
+  // s3: barra de los 100 €
+  {
+    const o = vis(t, wt('s3', 'de cada'), s4.start + .1, .5, .5);
+    if (o > 0) {
+      const p = eo(prog(t, wt('s3', 'hasta treinta'), 1.2));
+      out += panel(70, 760, 620, 190, o, 'DE CADA 100 € VENDIDOS EN PLATAFORMAS', '#ef4444', `<rect x="26" y="74" width="568" height="56" rx="12" fill="#22c55e"/><rect x="${f(26 + 568 * (1 - .3 * p))}" y="74" width="${f(568 * .3 * p)}" height="56" rx="12" fill="#ef4444"/><text x="44" y="111" font-size="24" font-weight="900" fill="#052e16" font-family="Outfit">${Math.round(100 - 30 * p)} € para Javier</text><text x="578" y="111" text-anchor="end" font-size="22" font-weight="900" fill="#fff" font-family="Outfit" opacity="${f(p)}">hasta 30 €</text><text x="26" y="166" font-size="17" fill="#94a3b8">Vendía más… pero ganaba menos.</text>`);
+    }
+  }
+  // s7: la pantalla de cocina por estaciones
+  {
+    const o = vis(t, s7.start + .4, s8.start + .3, .5, .5);
+    if (o > 0) {
+      const u = t - s7.start;
+      const est = ['PLANCHA', 'FREIDORA', 'PASE'];
+      const canales = [['APP', '#a855f7'], ['WEB', '#f59e0b'], ['KIOSCO', '#E04555'], ['CAJA', '#38bdf8'], ['UBER EATS', '#22c55e']];
+      let c = est.map((e, i) => `<text x="${40 + i * 196}" y="82" font-size="15" font-weight="800" fill="#94a3b8" letter-spacing="1.5">${e}</text>`).join('');
+      canales.forEach(([n, col], i) => {
+        const a = .3 + i * .7; if (u < a) return;
+        const etapa = clamp(Math.floor((u - a) / 1.6), 0, 2);
+        const p = eo(prog(u, a + etapa * 1.6, .4));
+        const x = 26 + lerp(Math.max(0, etapa - 1), etapa, p) * 196, y = 96 + i * 42;
+        const ok = etapa === 2;
+        c += `<g transform="translate(${f(x)} ${f(y + (i > 2 ? 0 : 0))})" opacity="${f(clamp((u - a) * 4))}"><rect width="182" height="36" rx="9" fill="${ok ? '#14532d' : '#1e293b'}" stroke="${ok ? '#22c55e' : col}" stroke-width="2.5"/><rect x="8" y="7" width="${n.length * 9 + 14}" height="22" rx="11" fill="${col}"/><text x="${15}" y="23" font-size="12.5" font-weight="900" fill="#fff">${n}</text><text x="170" y="25" text-anchor="end" font-size="${ok ? 22 : 15}" font-weight="900" fill="${ok ? '#4ade80' : '#cbd5e1'}">${ok ? '✓' : '#' + (128 + i)}</text></g>`;
+      });
+      out += panel(60, 660, 610, 316, o, 'COCINA · TODOS LOS PEDIDOS EN UNA PANTALLA', '#22c55e', c);
+    }
+  }
+  // s8: la app con su marca
+  {
+    const o = vis(t, s8.start + .2, s9.start + .3, .5, .5);
+    if (o > 0) {
+      const u = t - s8.start;
+      const pedido = u > 2.2, pts = eo(prog(u, 2.4, .6));
+      let c = `<rect x="18" y="18" width="234" height="476" rx="30" fill="#0f172a" stroke="#475569" stroke-width="5"/><rect x="34" y="40" width="202" height="54" rx="12" fill="#CE1026"/><text x="135" y="74" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="22" fill="#fff" letter-spacing="2">CASA JAVI</text>
+<rect x="34" y="108" width="202" height="120" rx="14" fill="#f59e0b"/><circle cx="135" cy="166" r="42" fill="#b45309"/><rect x="95" y="150" width="80" height="14" rx="7" fill="#65a30d"/><path d="M93 146 q42 -40 84 0z" fill="#fbbf24"/><rect x="95" y="168" width="80" height="16" rx="5" fill="#7c2d12"/><path d="M95 188 h80 q-4 18 -40 18 q-36 0 -40 -18z" fill="#fbbf24"/>
+<text x="38" y="258" font-size="19" font-weight="800" fill="#fff">Burger de la casa</text><text x="38" y="284" font-size="17" fill="#94a3b8">11,90 €</text>
+<rect x="34" y="304" width="202" height="52" rx="26" fill="${pedido ? '#16a34a' : '#E04555'}" transform="translate(135 330) scale(${f(u > 1.9 && u < 2.2 ? .92 : 1)}) translate(-135 -330)"/><text x="135" y="337" text-anchor="middle" font-size="19" font-weight="900" fill="#fff">${pedido ? '✓ Pedido enviado' : 'Pedir ahora'}</text>
+<g opacity="${f(pts)}" transform="translate(135 400) scale(${f(.6 + .4 * back(prog(u, 2.4, .6)))})"><rect x="-96" y="-26" width="192" height="52" rx="14" fill="#422006" stroke="#fbbf24" stroke-width="2"/><text y="9" text-anchor="middle" font-size="22" font-weight="900" fill="#fbbf24">★ +12 puntos</text></g>
+<text x="135" y="462" text-anchor="middle" font-size="15" fill="#4ade80" font-weight="700" opacity="${f(eo(prog(t, wt('s8', 'Y en esos'), .5)))}">Comisión plataforma: 0,00 €</text>`;
+      if (u > 1.5 && u < 2.3) { const q = prog(u, 1.5, .5); c += `<circle cx="${f(lerp(260, 150, q))}" cy="${f(lerp(420, 334, q))}" r="20" fill="#fff" opacity=".55"/>`; }
+      out += `<g opacity="${f(o)}" transform="translate(110 ${f(500 + (1 - eo(o)) * 60)})">${c}</g>`;
+    }
+  }
+
+  // ── panel derecho: titular + personajes ──
+  const TIT = {
+    s1: ['ESTA ES SU HISTORIA', '#f59e0b', ['Javier, dueño de', 'Casa Javi · Valencia']],
+    s2: ['ANTES', '#ef4444', ['Demasiados sistemas', 'que no se hablan']],
+    s3: ['ANTES', '#ef4444', ['Hasta 30 € de cada 100 €', 'en comisiones']],
+    s4: ['ANTES', '#ef4444', ['Un equipo agotado', 'y la caja a mano']],
+    s5: ['EL CAMBIO', '#E04555', ['La plataforma de', 'restauración PRO CORP']],
+    s6: ['AHORA', '#22c55e', ['Un solo sistema,', 'con su marca']],
+    s7: ['AHORA', '#22c55e', ['Una sola cocina para', 'todos los pedidos']],
+    s8: ['AHORA', '#22c55e', ['Pedidos directos,', 'sin comisión']],
+    s9: ['AHORA', '#22c55e', ['Sus números en vivo', 'y tiempo para su equipo']],
+  };
+  for (const e of TLX.escenas) {
+    const d = TIT[e.id]; if (!d) continue;
+    const o = vis(t, e.start + .15, e.end - .05, .45, .35); if (o <= 0) continue;
+    const dy = (1 - eo(prog(t, e.start + .15, .6))) * 24;
+    out += `<g opacity="${f(o)}" transform="translate(1110 ${f(150 + dy)})"><rect x="0" y="-30" width="${d[0].length * 13 + 44}" height="40" rx="20" fill="${d[1]}" opacity=".16"/><rect x="0" y="-30" width="${d[0].length * 13 + 44}" height="40" rx="20" fill="none" stroke="${d[1]}" stroke-width="2"/><text x="22" y="-3" font-size="18" font-weight="800" letter-spacing="3" fill="${d[1]}">${d[0]}</text>
+<text x="0" y="66" font-family="Outfit" font-weight="800" font-size="56" fill="#fff">${d[2][0]}</text><text x="0" y="132" font-family="Outfit" font-weight="800" font-size="56" fill="#fff">${d[2][1]}</text></g>`;
+  }
+  // humor de Javier por escena
+  const mood = t < s1.voz + 4.6 ? 'neutral' : t < s2.start ? 'estres' : t < s4.start ? 'estres' : t < s5.start ? 'cansado' : t < s6.start ? 'sorpresa' : 'feliz';
+  const acc = { saluda: t > s1.voz - .4 && t < s1.voz + 3.2, libreta: t > s4.start + .3 && t < s5.start, tablet: t > s9.start + .2 && t < s10.start ? s9.start + .4 : 0, mira: t > s3.start && t < s4.start ? -.8 : t > s5.start && t < s6.start ? -.9 : 0 };
+  const oJ = Math.min(prog(t, .8, .8), 1 - prog(t, s10.start, .6));
+  const conLucia = (t > wt('s4', 'Lucía') - .3 && t < s5.start) || (t > wt('s7', 'Lucía') - .3 && t < s8.start + .2) || (t > s9.start + 2 && t < s10.start);
+  const pLu = conLucia ? 1 : 0;
+  const lucOp = Math.max(vis(t, wt('s4', 'Lucía') - .3, s5.start, .5, .4), vis(t, wt('s7', 'Lucía') - .3, s8.start + .2, .5, .4), vis(t, s9.start + 2, s10.start, .5, .5));
+  const jxB = 1470 - 120 * lucOp;
+  if (oJ > 0) {
+    const ent = (1 - eo(prog(t, .8, 1))) * 200;
+    if (lucOp > 0) {
+      const mL = t < s5.start ? 'estres' : 'feliz';
+      out += `<g opacity="${f(lucOp * oJ)}" transform="translate(${f(1720 + (1 - eo(lucOp)) * 160)} 1010) scale(.66)">${busto(LUCIA, t, mL)}</g>`;
+    }
+    out += `<g opacity="${f(oJ)}" transform="translate(${f(jxB)} ${f(1010 + ent)}) scale(${f(lucOp ? .9 : 1)})">${busto(JAVIER, t, mood, acc)}</g>`;
+    // iconos alrededor según el momento
+    if (t > s2.start && t < s4.start) for (let i = 0; i < 3; i++) { const a = t * 1.3 + i * 2.1; out += `<text x="${f(jxB + Math.cos(a) * 250)}" y="${f(520 + Math.sin(a) * 70)}" font-size="54" text-anchor="middle" opacity="${f(vis(t, s2.start + .3, s4.start - .2, .4, .4))}">${['🔔', '🧾', '🔥'][i]}</text>`; }
+    if (t > s5.start + .2 && t < s6.start + .5) out += `<text x="${f(jxB + 200)}" y="${f(470 - eo(prog(t, s5.start + .2, .6)) * 40)}" font-size="80" opacity="${f(vis(t, s5.start + .2, s6.start, .3, .5))}">💡</text>`;
+    if (t > s6.start) for (let i = 0; i < 4; i++) { const q = (t * .5 + i / 4) % 1; out += `<text x="${f(jxB - 240 + i * 150)}" y="${f(620 - q * 160)}" font-size="34" opacity="${f(Math.sin(q * 3.14) * .8 * vis(t, s6.start, s10.start, .5, .5))}">✨</text>`; }
+  }
+
+  // ── cabecera ──
+  out += `<g opacity="${f(Math.min(prog(t, .3, .8), 1 - prog(t, s10.start, .5)))}"><image href="../../public/logo-blanco.png" x="60" y="46" width="186" height="33"/><rect x="266" y="44" width="1" height="38" fill="#475569"/><text x="286" y="71" font-size="20" font-weight="700" fill="#cbd5e1" letter-spacing="1">Plataforma de restauración</text></g>`;
+  out += `<text x="1860" y="72" text-anchor="end" font-size="15" fill="#64748b" opacity="${f(1 - prog(t, s10.start, .5))}">Historia ilustrativa · personajes ficticios</text>`;
+
+  // ── cierre ──
+  const oC = prog(t, s10.start, .8);
+  if (oC > 0) {
+    out += `<rect width="1920" height="1080" fill="#070d16" opacity="${f(oC * .93)}"/>`;
+    const u = t - s10.start;
+    const ap = (a) => `opacity="${f(eo(prog(u, a, .6)))}" transform="translate(0 ${f((1 - eo(prog(u, a, .6))) * 30)})"`;
+    out += `<ellipse cx="960" cy="470" rx="700" ry="300" fill="url(#halo)" opacity="${f(oC * (.45 + .1 * Math.sin(t * 2)))}"/>`;
+    out += `<g ${ap(.3)}><image href="../../public/logo-blanco.png" x="680" y="150" width="560" height="99"/></g>`;
+    out += `<g ${ap(.9)}><text x="960" y="470" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="78" fill="#fff">La plataforma de restauración</text><text x="960" y="550" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="78" fill="#E04555">todo en uno</text></g>`;
+    out += `<g ${ap(1.7)}><text x="960" y="630" text-anchor="middle" font-size="30" fill="#cbd5e1" font-weight="600">Kiosco · TPV · Cocina · Web · App · Delivery · Fidelización · KPIs</text></g>`;
+    const pul = 1 + .04 * Math.sin(u * 5);
+    out += `<g ${ap(2.4)}><g transform="translate(960 740) scale(${f(pul * 100) / 100})"><rect x="-210" y="-46" width="420" height="92" rx="46" fill="#CE1026"/><text y="14" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="40" fill="#fff">Pide tu demo  →</text></g><text x="960" y="850" text-anchor="middle" font-size="26" fill="#94a3b8" font-weight="600">pro-corp.net</text></g>`;
+    out += `<text x="960" y="930" text-anchor="middle" font-size="18" fill="#64748b" opacity="${f(eo(prog(u, 2.4, .6)))}">Historia ilustrativa con personajes ficticios. Resultados según cada negocio.</text>`;
+  }
+
+  // ── subtítulos ──
+  for (const e of TLX.escenas) {
+    if (t < e.voz - .1 || t > e.vozFin + .35) continue;
+    const trozos = e.texto.match(/[^.:…!?]+[.:…!?]*/g).map(x => x.trim()).filter(Boolean);
+    const total = e.texto.length; let acc2 = 0;
+    for (const tr2 of trozos) {
+      const a = e.voz + (e.vozFin - e.voz) * acc2 / total; acc2 += tr2.length + 1;
+      const b = e.voz + (e.vozFin - e.voz) * Math.min(1, acc2 / total);
+      if (t >= a - .1 && t < b + .1) {
+        const w = Math.min(1700, tr2.length * 17.5 + 70);
+        out += `<g opacity="${f(Math.min(prog(t, a - .1, .15), 1 - prog(t, b, .12)))}"><rect x="${f(960 - w / 2)}" y="986" width="${f(w)}" height="58" rx="29" fill="#000" opacity=".72"/><text x="960" y="1024" text-anchor="middle" font-size="31" font-weight="600" fill="#fff">${tr2}</text></g>`;
+      }
+    }
+  }
+  document.getElementById('v').innerHTML = out;
+}
+window.render = render;
+
+// Vista en vivo cuando se abre el archivo directamente (sin ?render)
+if (!location.search.includes('render')) {
+  const t0 = performance.now();
+  const loop = () => { render(((performance.now() - t0) / 1000) % TLX.total); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>
