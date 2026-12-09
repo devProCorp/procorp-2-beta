@@ -1,5 +1,8 @@
+import { getAuthorDetails } from "@/lib/journal-authors";
+import { ORGANIZATION_ID, WEBSITE_ID } from "@/lib/schema-organizacion";
 import {
   getFeaturedImageUrl,
+  getPostAuthor,
   getPostCategories,
   stripHtml,
   type WPPost,
@@ -126,27 +129,63 @@ export function getArticlePhoto(post: WPPost) {
 }
 
 /**
- * schema.org BlogPosting for posts without the Yoast schema migrated from
- * WordPress (`seo_schema`). Posts written after the migration have none, so
- * 93 of 177 articles carried no structured data (audit 2026-11-04).
+ * schema.org BlogPosting + BreadcrumbList de cada artículo. Se usa para todos,
+ * también los migrados de WordPress: su schema de Yoast (`seo_schema`) llevaba
+ * @id de las URL antiguas y autores que no casaban con el sitio nuevo
+ * (informe SEO/GEO 2026-12-02, SD-02). El editor y el sitio se enlazan por el
+ * @id que define el layout (schema-organizacion.ts).
  */
 export function articleJsonLd(post: WPPost) {
   const url = `${SITE_URL}/blog/${post.slug}/`;
   const image = getArticlePhoto(post);
-  const organization = { "@type": "Organization", name: "PRO CORP", url: SITE_URL };
+  const organization = { "@id": ORGANIZATION_ID };
+  // Autor persona cuando el artículo lo firma alguien (señal E-E-A-T en
+  // contenido jurídico); si no, la organización.
+  const authorName = getPostAuthor(post)?.name?.trim();
+  const details = authorName ? getAuthorDetails(authorName) : null;
+  const author =
+    authorName && !/pro[\s-]?corp/i.test(authorName)
+      ? {
+          "@type": "Person",
+          name: authorName,
+          ...(details && {
+            jobTitle: details.role.endsWith(".f") ? "Abogada" : "Abogado",
+          }),
+          worksFor: organization,
+        }
+      : organization;
+  const category = getPostCategories(post)[0];
+  const title = getArticleTitle(post);
+
   return {
     "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: getArticleTitle(post).slice(0, 110),
-    description: getArticleDescription(post),
-    datePublished: post.date,
-    dateModified: post.modified,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
-    url,
-    inLanguage: "es",
-    ...(image && { image: [image] }),
-    author: organization,
-    publisher: organization,
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": `${url}#article`,
+        headline: title.slice(0, 110),
+        description: getArticleDescription(post),
+        datePublished: post.date,
+        dateModified: post.modified,
+        mainEntityOfPage: { "@type": "WebPage", "@id": url },
+        url,
+        inLanguage: "es",
+        isAccessibleForFree: true,
+        ...(image && { image: [image] }),
+        ...(category && { articleSection: category.name }),
+        author,
+        publisher: organization,
+        isPartOf: { "@id": WEBSITE_ID },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Inicio", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog/` },
+          { "@type": "ListItem", position: 3, name: title, item: url },
+        ],
+      },
+    ],
   };
 }
 

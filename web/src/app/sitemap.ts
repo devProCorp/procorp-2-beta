@@ -1,12 +1,13 @@
 import type { MetadataRoute } from "next";
 import { getAllPostIds } from "@/lib/wordpress";
+import { getPaginasWp } from "@/lib/paginas-wp";
 import { LINEAS } from "@/lib/como-te-ayudamos";
 
 // Required by `output: "export"`: metadata routes must be resolved at build time.
 export const dynamic = "force-static";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://procorp.com";
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.pro-corp.net";
   const now = new Date();
 
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -53,6 +54,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
+      url: `${siteUrl}/about/`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
       url: `${siteUrl}/contact/`,
       lastModified: now,
       changeFrequency: "monthly",
@@ -75,14 +82,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Sitemap still works without a snapshot on disk
   }
 
+  // Líneas de «¿Cómo te ayudamos?» y la página de automatizaciones.
   const ayudamosRoutes: MetadataRoute.Sitemap = LINEAS.map((l) => ({
     url: `${siteUrl}/como-te-ayudamos/${l.slug}/`,
     lastModified: now,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
-
   ayudamosRoutes.push({ url: `${siteUrl}/automatizaciones/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 });
 
-  return [...staticRoutes, ...ayudamosRoutes, ...blogRoutes];
+  // Páginas heredadas de WordPress, ya servidas por el sitio nuevo.
+  const paginasWp: MetadataRoute.Sitemap = getPaginasWp().map((p) => ({
+    url: `${siteUrl}${p.ruta}`,
+    lastModified: p.modificado ? new Date(`${p.modificado.replace(" ", "T")}Z`) : now,
+    changeFrequency: "monthly" as const,
+    priority: p.legal ? 0.3 : 0.7,
+  }));
+
+  return [...staticRoutes, ...ayudamosRoutes, ...paginasWp, ...blogRoutes];
 }

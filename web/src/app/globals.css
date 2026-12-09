@@ -676,3 +676,35 @@ html.snap-home .site-topbar {
 .leaflet-container .leaflet-bottom .leaflet-control-attribution a {
   color: #cbd5e1;
 }
+
+/* Páginas heredadas de WordPress (src/components/paginas-wp). Los botones de
+   Elementor llegan como enlaces sueltos entre bloques: se muestran como botón. */
+.wp-content.pagina-wp > a {
+  display: inline-flex;
+  align-items: center;
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  background: var(--color-primary, #a50e1f);
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-decoration: none;
+  border-bottom: 0;
+}
+.wp-content.pagina-wp > a:hover {
+  filter: brightness(1.12);
+}
+.pagina-wp img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+}
+.pagina-wp ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.pagina-wp ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
