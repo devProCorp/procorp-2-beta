@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     if (!l) return {};
     return {
         title: l.title,
-        description: l.desc,
+        ...(l.desc && { description: l.desc }),
         alternates: { canonical: `/como-te-ayudamos/${l.slug}/` },
     };
 }
@@ -46,10 +46,24 @@ export default async function LineaPage({ params }: { params: Promise<Params> })
 
     // Pieza autónoma (p. ej. la auditoría agéntica de Lina): trae su propio
     // título, prueba y agenda; aquí solo se le pone la cabecera del sitio.
+    // Si su responsable entregó además un video, va debajo.
     if (l.paginaCompleta) {
         return (
             <main className="relative flex min-h-screen flex-col bg-background-dark text-white">
                 <Incrustado src={l.paginaCompleta} titulo={l.title} alturaInicial={1400} />
+                {l.video && (
+                    <section className="border-t border-surface-border px-6 py-16 md:px-10">
+                        <video
+                            className="mx-auto block aspect-video w-full max-w-6xl rounded-3xl border border-surface-border bg-black shadow-2xl shadow-primary/10"
+                            src={l.video.src}
+                            poster={l.video.poster}
+                            aria-label={`Video: ${l.title}`}
+                            controls
+                            playsInline
+                            preload="metadata"
+                        />
+                    </section>
+                )}
             </main>
         );
     }
