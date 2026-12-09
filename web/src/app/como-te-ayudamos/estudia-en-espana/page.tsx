@@ -7,6 +7,7 @@
 
 import { useState } from 'react';
 import ConstructorProyecto, { type Nivel } from '@/components/europa/animaciones/ConstructorProyecto';
+import VideoHistoria from '@/components/video/VideoHistoria';
 import { AvisoLegal, BotonesCta, CierreCta, Faq, Kicker, Resaltado } from '@/components/europa/Comunes';
 import { comparativa, hero, paquetes, serviciosCorto, serviciosMedio, WHATSAPP_EUROPA } from '@/lib/europa-2027';
 
@@ -61,6 +62,17 @@ export default function EstudiaEnEspana() {
                     </div>
                 </div>
             </section>
+
+            {/* Video «Dos amigos, dos caminos» (scripts/video-europa/c-dos-caminos) */}
+            <VideoHistoria
+                video="/videos/europa/c-dos-caminos.mp4"
+                poster="/videos/europa/c-dos-caminos.webp"
+                kicker="Historia en 90 segundos"
+                titulo={<>Dos amigos, dos caminos. <Resaltado>Elige bien desde el principio.</Resaltado></>}
+                descripcion="Camila y Andrés tenían el mismo sueño: estudiar en España y quedarse. Uno improvisó y la otra planificó. Mira por qué la vía que eliges al empezar marca la diferencia."
+                nota="Historia ilustrativa con personajes ficticios. La concesión de visados, residencias y nacionalidad corresponde a las autoridades competentes."
+                etiqueta="Dos amigos, dos caminos"
+            />
 
             {/* Paquetes */}
             <section id="paquetes" className="scroll-mt-24 border-t border-surface-border px-6 py-24 md:px-10">

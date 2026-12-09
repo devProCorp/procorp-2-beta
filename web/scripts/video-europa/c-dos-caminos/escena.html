@@ -397,7 +397,7 @@ function render(t) {
       const atF = wt('s5', 'solicitó') - .2;
       if (t > atF) { g += cae(caja(2.9, 9.1, .55, .55, .38, .1, ROJO) + caraY(2.95, 9.481, .56, .45, .08, '#fff', .9), t, atF, 2.5); g += polvo(t, atF, 3.2, 9.3); }
       if (t > s4.voz && t < s6.start) {
-        const o = vis(t, wt('s4', 'evaluó'), s6.start - .3, .4, .4); const c = P(3.8, 8.6, 2.4);
+        const o = vis(t, wt('s4', 'analizó'), s6.start - .3, .4, .4); const c = P(3.8, 8.6, 2.4);
         for (let k = 0; k < 3; k++) { const r = ((t * .8 + k / 3) % 1); g += `<ellipse cx="${f(c[0])}" cy="${f(c[1] + 70)}" rx="${f(30 + r * 60)}" ry="${f(14 + r * 28)}" fill="none" stroke="#E04555" stroke-width="2" opacity="${f(o * (1 - r) * .8)}"/>`; }
         g += `<g opacity="${f(o)}" transform="translate(${f(c[0])} ${f(c[1] + Math.sin(t * 2) * 4)})"><rect x="-58" y="-18" width="116" height="34" rx="17" fill="#0B1522" stroke="#E04555" stroke-width="2.5"/><text y="6" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="15" fill="#fff" letter-spacing="2">PRO CORP</text></g>`;
       }
@@ -416,7 +416,7 @@ function render(t) {
       if (t > wt('s3', 'los papeles') && t < s4.start) g += burbuja(bp[0], bp[1] + Math.sin(t * 4) * 3, '?', '#f59e0b', vis(t, wt('s3', 'los papeles'), s4.start - .3, .3, .3), .8);
       if (t > s7.voz && t < s8.start) g += burbuja(bp[0], bp[1] + Math.sin(t * 5) * 3, wt('s7', 'Pero') > t ? '⏰' : '!', '#f59e0b', vis(t, s7.voz, s8.start - .3, .3, .3), .8);
     } else {
-      if (t > wt('s4', 'evaluó') && t < s6.start) g += burbuja(bp[0], bp[1] + Math.sin(t * 3) * 3, '✓', '#16a34a', vis(t, wt('s4', 'evaluó'), s6.start - .3, .3, .3), .8);
+      if (t > wt('s4', 'analizó') && t < s6.start) g += burbuja(bp[0], bp[1] + Math.sin(t * 3) * 3, '✓', '#16a34a', vis(t, wt('s4', 'analizó'), s6.start - .3, .3, .3), .8);
       if (t > s8.voz && t < s9.end) g += burbuja(bp[0], bp[1] + Math.sin(t * 3) * 3, '✓', '#16a34a', vis(t, s8.voz, s9.end - .3, .3, .3), .8);
     }
     const tr = `translate(${hx} ${f(hy + rise)}) scale(${f(fs)}) translate(${f(-F[0])} ${f(-F[1])})`;
@@ -474,7 +474,7 @@ function render(t) {
     fila(96, 'Un curso en España', 'ok', wt('s3', 'un curso')) + fila(150, 'Estancia por estudios', 'ok', wt('s3', 'una estancia')) + fila(204, 'Papeles… como pudo', 'warn', wt('s3', 'los papeles')) +
     `<text x="30" y="262" font-size="17" fill="#94a3b8" opacity="${f(prog(t, wt('s3', 'los papeles') + .6, .5))}">Con ilusión… pero sin revisar su meta de quedarse.</text>`);
   // s4 · Camila evalúa su perfil
-  out += panel(1000, 650, 540, 290, vis(t, wt('s4', 'evaluó') - .2, s5.start + .1, .5, .4), 'EVALUACIÓN DE PERFIL · PRO CORP', CAMILA_C,
+  out += panel(1000, 650, 540, 290, vis(t, wt('s4', 'analizó') - .2, s5.start + .1, .5, .4), 'EVALUACIÓN DE PERFIL · PRO CORP', CAMILA_C,
     fila(96, 'Programa académico', 'ok', wt('s4', 'su programa')) + fila(150, 'Medios económicos', 'ok', wt('s4', 'sus medios')) + fila(204, 'Meta: quedarse en España', 'ok', wt('s4', 'su meta')) +
     `<text x="30" y="262" font-size="17" fill="#94a3b8" opacity="${f(prog(t, wt('s4', 'su meta') + .5, .5))}">Primero el perfil. Después, la vía.</text>`);
   // s5 · su vía
@@ -542,9 +542,9 @@ function render(t) {
       const pa = pos([600, 1010 + ent, .92], [200, 1030, .6], [660, 1030, .95]);
       const pc = pos([1030, 1010 + ent, .92], [1720, 1030, .6], [1260, 1030, .95]);
       const mA = t < s2.start ? 'feliz' : t < s3.voz ? 'neutral' : t < wt('s3', 'los papeles') ? 'feliz' : t < s4.start ? 'preocupado' : t < s6.start ? 'neutral' : t < s7.voz ? 'feliz' : t < wt('s7', 'Pero') ? 'preocupado' : t < wt('s7', 'ese tiempo') ? 'sorpresa' : t < tUne ? 'preocupado' : t < wt('s10', 'Y Camila') ? 'pensativo' : 'feliz';
-      const mC = t < s2.start ? 'feliz' : t < s4.start ? 'neutral' : t < wt('s4', 'evaluó') + 1.2 ? 'pensativo' : 'feliz';
+      const mC = t < s2.start ? 'feliz' : t < s4.start ? 'neutral' : t < wt('s4', 'analizó') + 1.2 ? 'pensativo' : 'feliz';
       const accA = { saluda: t > 1.2 && t < 4, papeles: t > s3.voz && t < s4.start ? (t > wt('s3', 'los papeles') ? 1 : 0) : 0, mira: t > tUne + 1 && t < s11.start ? .9 : 0 };
-      const accC = { saluda: t > 2 && t < 4.6, carpeta: t > wt('s4', 'evaluó') && t < s6.start, tie: t > s8.voz && t < s9.start, mira: t > tUne + 1 && t < s11.start ? -.9 : 0 };
+      const accC = { saluda: t > 2 && t < 4.6, carpeta: t > wt('s4', 'analizó') && t < s6.start, tie: t > s8.voz && t < s9.start, mira: t > tUne + 1 && t < s11.start ? -.9 : 0 };
       out += `<g opacity="${f(oB)}"><g transform="translate(${f(pa[0])} ${f(pa[1])}) scale(${f(pa[2])})">${busto(ANDRES, t, mA, accA)}</g>`;
       out += `<g transform="translate(${f(pc[0])} ${f(pc[1])}) scale(${f(pc[2])})">${busto(CAMILA, t, mC, accC)}</g></g>`;
       // reencuentro: diálogo
@@ -559,7 +559,7 @@ function render(t) {
   }
 
   // ── cabecera ──
-  out += `<g opacity="${f(Math.min(prog(t, .3, .8), 1 - prog(t, s11.start, .5)))}"><image href="../../../public/logo-blanco.png" x="60" y="46" width="186" height="33"/><rect x="266" y="44" width="1" height="38" fill="#475569"/><text x="286" y="71" font-size="20" font-weight="700" fill="#cbd5e1" letter-spacing="1">Estudia y reside en España</text></g>`;
+  out += `<g opacity="${f(Math.min(prog(t, .3, .8), 1 - prog(t, s11.start, .5)))}"><image href="logo-business-engineering.png" x="60" y="44" width="226" height="40"/><rect x="306" y="44" width="1" height="38" fill="#475569"/><text x="326" y="71" font-size="20" font-weight="700" fill="#cbd5e1" letter-spacing="1">Estudia y reside en España</text></g>`;
   out += `<text x="1860" y="72" text-anchor="end" font-size="15" fill="#64748b" opacity="${f(1 - prog(t, s11.start, .5))}">Historia ilustrativa · personajes ficticios</text>`;
 
   // ── cierre ──
@@ -569,7 +569,7 @@ function render(t) {
     const u = t - s11.start;
     const ap = (a) => `opacity="${f(eo(prog(u, a, .6)))}" transform="translate(0 ${f((1 - eo(prog(u, a, .6))) * 30)})"`;
     out += `<ellipse cx="960" cy="470" rx="700" ry="300" fill="url(#halo)" opacity="${f(oC * (.45 + .1 * Math.sin(t * 2)))}"/>`;
-    out += `<g ${ap(.2)}><image href="../../../public/logo-blanco.png" x="700" y="140" width="520" height="92"/><text x="960" y="292" text-anchor="middle" font-size="24" font-weight="800" fill="#E04555" letter-spacing="6">EUROPA 2027</text></g>`;
+    out += `<g ${ap(.2)}><image href="logo-business-engineering.png" x="680" y="136" width="560" height="99"/><text x="960" y="292" text-anchor="middle" font-size="24" font-weight="800" fill="#E04555" letter-spacing="6">EUROPA 2027</text></g>`;
     out += `<g ${ap(.9)}><text x="960" y="440" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="80" fill="#fff">Elige bien</text><text x="960" y="524" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="80" fill="#E04555">desde el principio</text></g>`;
     out += `<g ${ap(1.6)}><text x="960" y="604" text-anchor="middle" font-size="29" fill="#cbd5e1" font-weight="600">Estudia en España · Residencia no lucrativa · Planifica tu nacionalidad</text></g>`;
     const pul = 1 + .04 * Math.sin(u * 5);

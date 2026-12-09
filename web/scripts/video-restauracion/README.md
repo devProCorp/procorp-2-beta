@@ -50,3 +50,6 @@ uv pip install torch==2.8.0 torchaudio==2.8.0 numpy==1.26.0 resampy==0.4.3 libro
 6. Copia el MP4 y el póster a `public/videos/restauracion/`.
 
 Cada audio de Chatterbox lleva la marca de agua inaudible de Resemble AI (Perth).
+
+Logo: `logo-business-engineering.png` (PRO CORP Business Engineering, versión para fondo oscuro).
+La pista de voz final queda en `out/voz.wav` (no se sube a git): para volver a renderizar sin regenerar la voz, `VOZ=out/voz.wav node render.mjs`.
