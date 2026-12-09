@@ -82,5 +82,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  ayudamosRoutes.push({ url: `${siteUrl}/automatizaciones/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 });
+
   return [...staticRoutes, ...ayudamosRoutes, ...blogRoutes];
 }

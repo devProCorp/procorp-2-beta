@@ -127,6 +127,8 @@ const Navbar = () => {
                 { name: t('nav.sol.ils'), href: '/legal-solutions#innovative-legal' },
             ],
         },
+        // Propuesta de Lina Díaz (Estrategia 2027, 2026-12-04): tercer pilar sin sub-áreas
+        { name: t('nav.automations'), href: '/automatizaciones', children: [] as { name: string; href: string }[] },
     ];
     // «¿Cómo te ayudamos?»: líneas de servicio (lib/como-te-ayudamos.ts)
     const helpLines = LINEAS.map((l) => ({ name: l.menu[lang] ?? l.menu.es, href: `/como-te-ayudamos/${l.slug}`, icon: l.icon }));

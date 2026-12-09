@@ -96,6 +96,17 @@ export const LINEAS: Linea[] = [
         },
         responsable: 'Christian Daza',
     },
+    {
+        slug: 'auditoria-agentica',
+        icon: 'fact_check',
+        // Textos literales de la entrega de Lina (correo del 2026-12-07): no reescribir.
+        menu: { es: 'Auditoría Agéntica', en: 'Auditoría Agéntica', pt: 'Auditoría Agéntica' },
+        title: 'Auditoría Agéntica',
+        desc: 'Utilizamos agentes de inteligencia artificial autónomos que planifican, consultan sistemas y ejecutan procedimientos de revisión y control de forma continua, con supervisión humana en puntos clave.',
+        tags: [],
+        paginaCompleta: '/ayudamos/lina/index.html?embebido#auditoria-agentica',
+        responsable: 'Lina Díaz',
+    },
 ];
 
 export const lineaPorSlug = (slug: string) => LINEAS.find((l) => l.slug === slug);

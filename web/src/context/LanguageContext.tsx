@@ -34,6 +34,7 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
     'nav.services': { en: 'Services', es: 'Servicios', pt: 'Serviços' },
     'nav.solutions': { en: 'Solutions', es: 'Soluciones', pt: 'Soluções' },
     'nav.projects': { en: 'Projects', es: 'Proyectos', pt: 'Projetos' },
+    'nav.automations': { en: 'Buy & download automations', es: 'Compra y descarga de automatizaciones', pt: 'Compra e download de automações' },
     'nav.help': { en: 'How we help', es: '¿Cómo te ayudamos?', pt: 'Como ajudamos' },
     'nav.help.study': { en: 'Study & live in Spain', es: 'Estudia y reside en España', pt: 'Estude e resida na Espanha' },
     'nav.help.rest': { en: 'Restaurant platform', es: 'Plataforma de restauración', pt: 'Plataforma de restauração' },
