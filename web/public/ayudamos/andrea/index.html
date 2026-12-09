@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PRO CORP · Conexión Comercial B2B</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#17181B}
+.pc{--px:max(40px,calc(50% - 520px));font-family:'Montserrat',Arial,sans-serif;color:#17181B;background:#fff;line-height:1.55;font-size:15px}
+.pc *{box-sizing:border-box}
+.pc h1,.pc h2,.pc h3,.pc p{margin:0;color:inherit}
+.pc section{scroll-margin-top:64px}
+.pc .s{padding:76px var(--px)}
+.pc .dk{background:#17181B;color:#F3F3F1}
+.pc .lt{background:#F4F4F2}
+.pc h1.h{font-size:clamp(32px,5vw,60px);font-weight:800;line-height:1.04;letter-spacing:-.025em;margin-top:18px;max-width:780px}
+.pc h2.t{font-size:32px;font-weight:800;line-height:1.12;letter-spacing:-.02em;max-width:560px}
+.pc .lead{font-size:17px;color:#55575C;max-width:500px;margin-top:16px}
+.pc .dk .lead{color:#B9BABD}
+.pc .btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:4px;font:700 14px 'Montserrat',sans-serif;letter-spacing:.06em;cursor:pointer;border:0;background:#CE1026;color:#fff;transition:background .2s}
+.pc .btn:hover{background:#A80D1F}
+.pc .btn i{font-size:18px;transition:transform .2s}
+.pc .btn:hover i{transform:translateX(4px)}
+.pc button:focus-visible,.pc summary:focus-visible,.pc input:focus-visible,.pc select:focus-visible{outline:2px solid #CE1026;outline-offset:2px}
+.pc .nav{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:16px;padding:14px var(--px);background:#fff;border-bottom:1px solid #E6E6E3;flex-wrap:wrap}
+.pc .nl{background:none;border:0;padding:6px 2px;font:500 13px 'Montserrat',sans-serif;color:#3A3C40;cursor:pointer;border-bottom:2px solid transparent}
+.pc .nl:hover{color:#CE1026;border-bottom-color:#CE1026}
+.pc .links{display:flex;gap:18px;flex-wrap:wrap;flex:1;justify-content:flex-end}
+.pc .g{display:grid;gap:16px;margin-top:40px}
+.pc .step{border-top:3px solid #E2E2DF;padding-top:18px;transition:border-color .25s}
+.pc .step:hover{border-top-color:#CE1026}
+.pc .step b{display:block;font-size:44px;font-weight:800;line-height:1;color:#CE1026;letter-spacing:-.03em}
+.pc .step h3{font-size:15px;font-weight:800;letter-spacing:.08em;margin-top:14px}
+.pc .step p{font-size:14px;color:#5E6065;margin-top:4px}
+.pc .col{border-radius:8px;padding:28px}
+.pc .col h3{font-size:13px;font-weight:700;letter-spacing:.14em}
+.pc .col p{font-size:22px;font-weight:700;line-height:1.5;margin-top:14px}
+.pc .dir{background:#17181B;color:#F3F3F1;border-radius:8px;padding:26px;transition:transform .25s}
+.pc .dir:hover{transform:translateY(-3px)}
+.pc .dir h3{font-size:19px;font-weight:800;letter-spacing:.04em}
+.pc .dir p{font-size:14.5px;color:#B9BABD;margin-top:8px}
+.pc .why{text-align:center}
+.pc .why i{font-size:24px;color:#CE1026;width:54px;height:54px;border:1.5px solid #3A3C42;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:#17181B;transition:border-color .2s}
+.pc .why:hover i{border-color:#CE1026}
+.pc .why p{font-size:13.5px;font-weight:600;line-height:1.35;margin-top:10px}
+.pc details{border-bottom:1px solid #DCDCD8;padding:14px 0}
+.pc summary{font-weight:600;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.pc summary::-webkit-details-marker{display:none}
+.pc summary i{color:#CE1026;font-size:20px;transition:transform .2s}
+.pc details[open] summary i{transform:rotate(180deg)}
+.pc details p{font-size:14.5px;color:#55575C;margin-top:8px;max-width:540px}
+.pc label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:#D5D6D8}
+.pc input[type=text],.pc input[type=email],.pc select{width:100%;font:400 14px 'Montserrat',sans-serif;border:1px solid #3F4147;border-radius:4px;background:#202226;color:#F3F3F1;padding:12px}
+.pc input::placeholder{color:#7D7F84}
+.pc .dash{stroke-dasharray:3 7;animation:pcd 1.4s linear infinite}
+@keyframes pcd{to{stroke-dashoffset:-20}}
+@media (max-width:560px){.pc{--px:22px}.pc .s{padding:54px var(--px)}.pc h2.t{font-size:26px}.pc .links{justify-content:flex-start;order:3;flex-basis:100%}.pc .line{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pc .dash{animation:none}.pc .dir,.pc .btn i{transition:none}}
+</style>
+</head>
+<body>
+<div class="pc" id="top">
+
+<div class="nav">
+<span style="display:flex;align-items:center"><img src="https://www.pro-corp.net/brand/Logo_PCP_Business_Engineering.png" alt="PRO CORP Business Engineering" style="height:36px" onerror="this.parentNode.innerHTML='<span style=&quot;font-weight:800;font-size:17px;letter-spacing:.02em&quot;>PRO CORP</span>'"></span>
+<span style="font-size:12.5px;color:#6D6E71;border-left:1px solid #D9D9D6;padding-left:14px">Estructuración de Proyectos</span>
+<div class="links">
+<button class="nl" data-go="como">Cómo lo hacemos</button>
+<button class="nl" data-go="demo">Demostración</button>
+<button class="nl" data-go="porque">Por qué PRO CORP</button>
+<button class="nl" data-go="contacto" style="color:#CE1026;font-weight:700">Hablemos</button>
+</div>
+</div>
+
+<section class="dk" style="padding:72px var(--px) 24px">
+<p style="font-size:13px;font-weight:700;letter-spacing:.18em;color:#E8394C">PRO CORP · CONEXIÓN COMERCIAL B2B</p>
+<h1 class="h">¿Y SI TU PRÓXIMO CLIENTE ESTUVIERA EN OTRO PAÍS?</h1>
+<p class="lead" style="font-size:18px">Identificamos oportunidades comerciales y conectamos empresas con potenciales compradores en nuevos mercados.</p>
+<p style="margin-top:32px"><button class="btn" data-go="oportunidad">EXPLORA NUEVAS OPORTUNIDADES<i class="ti ti-arrow-right" aria-hidden="true"></i></button></p>
+<svg viewBox="0 0 680 335" role="img" style="display:block;width:100%;max-width:900px;margin:6px auto 0">
+<title>España y Colombia conectadas</title><desc>Mapa estilizado de puntos de Colombia y España unidos por líneas animadas.</desc>
+<g id="h_co"></g><g id="h_es"></g>
+<path d="M120 197 Q 300 70 520 107" fill="none" stroke="#4A4C52" stroke-width="1.2"/>
+<path d="M120 197 Q 340 0 520 107" fill="none" stroke="#4A4C52" stroke-width="1.2"/>
+<path d="M120 197 Q 320 -50 520 107" fill="none" stroke="#CE1026" stroke-width="2.2" class="dash"/>
+<circle r="5" fill="#fff" class="mv"><animateMotion dur="4.5s" repeatCount="indefinite" path="M120 197 Q 320 -50 520 107"/></circle>
+<circle r="3" fill="#E8394C" class="mv"><animateMotion dur="6s" repeatCount="indefinite" path="M520 107 Q 300 70 120 197"/></circle>
+<text x="135" y="326" text-anchor="middle" fill="#F3F3F1" style="font:700 13px Montserrat,sans-serif;letter-spacing:.22em">COLOMBIA</text>
+<text x="530" y="212" text-anchor="middle" fill="#F3F3F1" style="font:700 13px Montserrat,sans-serif;letter-spacing:.22em">ESPAÑA</text>
+</svg>
+</section>
+
+<section class="s" id="oportunidad">
+<h2 class="t" style="font-size:36px;max-width:600px">Tu empresa tiene un producto. ¿Dónde podría encontrar su próximo mercado?</h2>
+<p class="lead">Te ayudamos a explorar nuevos mercados, identificar potenciales compradores y estructurar conexiones comerciales internacionales.</p>
+</section>
+
+<section class="s lt" id="como">
+<h2 class="t">Cómo lo hacemos</h2>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+<div class="step"><b>1</b><h3>ANALIZAMOS</h3><p>Entendemos tu producto y tus objetivos.</p></div>
+<div class="step"><b>2</b><h3>INVESTIGAMOS</h3><p>Exploramos mercados y potenciales compradores.</p></div>
+<div class="step"><b>3</b><h3>VALIDAMOS</h3><p>Revisamos y priorizamos las oportunidades.</p></div>
+<div class="step"><b>4</b><h3>CONECTAMOS</h3><p>Facilitamos el acercamiento comercial.</p></div>
+</div>
+</section>
+
+<section class="s dk" id="tecnologia">
+<h2 class="t">Inteligencia artificial para investigar. Personas para validar y conectar.</h2>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr))">
+<div class="col" style="background:#202226;border:1px solid #3A3C42"><h3 style="color:#E8394C"><i class="ti ti-cpu" aria-hidden="true" style="font-size:20px;vertical-align:-4px;margin-right:8px"></i>INTELIGENCIA ARTIFICIAL</h3><p>Investiga.<br>Organiza.<br>Clasifica.</p></div>
+<div class="col" style="background:#F4F4F2;color:#17181B"><h3 style="color:#CE1026"><i class="ti ti-user-check" aria-hidden="true" style="font-size:20px;vertical-align:-4px;margin-right:8px"></i>PERSONAS</h3><p>Contrastan.<br>Validan.<br>Conectan.</p></div>
+</div>
+<p style="font-size:14px;color:#9FA0A4;margin-top:20px">Ningún contacto sale sin la aprobación de una persona.</p>
+</section>
+
+<section class="s lt" id="demo">
+<h2 class="t">De una oportunidad a una conexión comercial.</h2>
+<div id="player" style="margin-top:34px;aspect-ratio:16/9;background:#17181B;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#F3F3F1;text-align:center;padding:20px">
+<span style="width:76px;height:76px;border-radius:50%;background:#CE1026;display:flex;align-items:center;justify-content:center"><i class="ti ti-player-play" aria-hidden="true" style="font-size:24px;color:#fff"></i></span>
+<p style="font-weight:600;font-size:15px">Aquí se reproducirá tu animación</p>
+<p style="font-size:13px;color:#9FA0A4">Pendiente de incorporar el archivo o el enlace.</p>
+</div>
+<p style="font-size:14px;color:#5E6065;margin-top:14px">Un aceite de oliva español que busca compradores en Colombia. Un café colombiano que explora España. Historias ficticias.</p>
+</section>
+
+<section class="s" id="direcciones">
+<h2 class="t">Dos mercados. Dos direcciones.</h2>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(250px,1fr))">
+<div class="dir">
+<svg viewBox="0 0 300 150" role="img" style="display:block;width:100%;margin-bottom:14px"><title>De España a Colombia</title><g id="a_co"></g><g id="a_es"></g><path d="M222 62 Q 150 0 72 72" fill="none" stroke="#CE1026" stroke-width="2" class="dash"/><circle r="4" fill="#fff" class="mv"><animateMotion dur="4s" repeatCount="indefinite" path="M222 62 Q 150 0 72 72"/></circle></svg>
+<h3>ESPAÑA <span style="color:#E8394C">→</span> COLOMBIA</h3><p>Empresas españolas que buscan potenciales compradores en Colombia.</p></div>
+<div class="dir">
+<svg viewBox="0 0 300 150" role="img" style="display:block;width:100%;margin-bottom:14px"><title>De Colombia a España</title><g id="b_co"></g><g id="b_es"></g><path d="M72 72 Q 150 0 222 62" fill="none" stroke="#CE1026" stroke-width="2" class="dash"/><circle r="4" fill="#fff" class="mv"><animateMotion dur="4s" repeatCount="indefinite" path="M72 72 Q 150 0 222 62"/></circle></svg>
+<h3>COLOMBIA <span style="color:#E8394C">→</span> ESPAÑA</h3><p>Empresas colombianas que quieren explorar oportunidades en España.</p></div>
+</div>
+</section>
+
+<section class="s dk" id="porque">
+<p style="font-size:13px;font-weight:700;letter-spacing:.18em;color:#E8394C">POR QUÉ PRO CORP</p>
+<h2 class="t" style="margin-top:14px;max-width:600px">No se trata de acumular contactos. Se trata de identificar oportunidades que tengan sentido para tu negocio y estructurar cómo llegar a ellas.</h2>
+<div style="position:relative;margin-top:48px">
+<div class="line" style="position:absolute;left:10%;right:10%;top:27px;height:1.5px;background:#3A3C42"></div>
+<div style="position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:18px 8px">
+<div class="why"><i class="ti ti-compass" aria-hidden="true"></i><p>Visión estratégica del negocio</p></div>
+<div class="why"><i class="ti ti-cpu" aria-hidden="true"></i><p>Investigación asistida por IA</p></div>
+<div class="why"><i class="ti ti-user-check" aria-hidden="true"></i><p>Validación y supervisión humana</p></div>
+<div class="why"><i class="ti ti-sitemap" aria-hidden="true"></i><p>Metodología estructurada</p></div>
+<div class="why"><i class="ti ti-route" aria-hidden="true"></i><p>Acompañamiento durante el proceso</p></div>
+</div>
+</div>
+<p style="font-size:15px;color:#B9BABD;margin-top:40px;border-left:3px solid #CE1026;padding-left:16px;max-width:520px">Business Engineering aplicado a tu expansión: entender tu negocio, imaginar hasta dónde puede llegar y estructurar el camino.</p>
+</section>
+
+<section class="lt" style="padding:44px var(--px)">
+<p style="font-size:13px;font-weight:700;letter-spacing:.14em;color:#6D6E71">ANTES DE EMPEZAR</p>
+<div style="margin-top:8px" id="faqs"></div>
+</section>
+
+<section class="s dk" id="contacto">
+<h2 class="t" style="font-size:38px">¿En qué mercado quieres crecer?</h2>
+<p class="lead">Cuéntanos qué ofrece tu empresa y exploremos las posibilidades.</p>
+<div style="max-width:720px">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:34px">
+<div><label for="f1">Empresa</label><input type="text" id="f1" placeholder="Nombre de tu empresa"></div>
+<div><label for="f2">Correo electrónico</label><input type="email" id="f2" placeholder="nombre@empresa.com"></div>
+<div><label for="f3">País de origen</label><select id="f3"><option>España</option><option>Colombia</option><option>Otro</option></select></div>
+<div><label for="f4">Mercado de destino</label><select id="f4"><option>Colombia</option><option>España</option><option>Otro</option></select></div>
+</div>
+<div style="margin-top:16px"><label for="f5">Producto o servicio</label><input type="text" id="f5" placeholder="Aceite de oliva virgen extra"></div>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:18px 0 0;color:#B9BABD"><input type="checkbox" id="f6" style="margin-top:3px"><span>Acepto la política de privacidad y el tratamiento de mis datos. <span style="color:#7D7F84">[Espacio para el aviso legal]</span></span></label>
+<p id="ferr" role="alert" style="font-size:13.5px;font-weight:500;color:#F09595;margin-top:14px;min-height:20px"></p>
+<button class="btn" id="send">HABLEMOS DE TU PROYECTO<i class="ti ti-arrow-right" aria-hidden="true"></i></button>
+</div>
+<div style="border-top:1px solid #34363B;margin-top:64px;padding-top:30px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:flex-end">
+<div><p style="font-size:22px;font-weight:800;letter-spacing:.02em;line-height:1">PRO CORP</p><p style="font-size:12px;font-weight:600;letter-spacing:.28em;color:#9FA0A4;margin-top:6px">BUSINESS ENGINEERING</p></div>
+<div style="text-align:right"><p style="font-size:13px;color:#9FA0A4">Estructuración de Proyectos</p><p style="font-size:13px;font-weight:700;letter-spacing:.14em;color:#E8394C">CONEXIÓN COMERCIAL B2B</p></div>
+</div>
+</section>
+</div>
+
+<script>
+(function(){
+/* Para incorporar la animación: escribe entre las comillas la ruta del archivo (por ejemplo 'animacion.mp4', guardado en la misma carpeta) o un enlace incrustado. */
+var VIDEO_SRC='Main.dc.html';
+var R=document.querySelector('.pc');
+R.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){var e=document.getElementById(b.dataset.go);if(e)e.scrollIntoView({behavior:'smooth',block:'start'});});});
+var ANIM_W=1280, ANIM_H=720;
+if(VIDEO_SRC){var pl=document.getElementById('player');pl.style.padding='0';pl.style.display='block';pl.style.position='relative';pl.style.aspectRatio=ANIM_W+'/'+ANIM_H;
+if(/\.(mp4|webm|mov)(\?|$)/i.test(VIDEO_SRC)){pl.innerHTML='<video controls playsinline preload="metadata" style="width:100%;height:100%;display:block;object-fit:contain" src="'+VIDEO_SRC+'"></video>';}
+else{pl.innerHTML='<iframe src="'+VIDEO_SRC+'" title="Animación de PRO CORP" allow="autoplay; fullscreen" style="position:absolute;top:0;left:0;width:'+ANIM_W+'px;height:'+ANIM_H+'px;border:0;transform-origin:0 0"></iframe>';var fr=pl.firstChild;var fit=function(){fr.style.transform='scale('+(pl.clientWidth/ANIM_W)+')';};fit();window.addEventListener('resize',fit);}}
+var ES=[[[-9.3,43.2],[-8,43.75],[-5.8,43.65],[-3.8,43.45],[-1.8,43.35],[-0.7,42.85],[0.7,42.7],[1.7,42.5],[3.2,42.4],[3.2,41.9],[2.2,41.3],[0.9,40.9],[0.8,40.7],[-0.3,39.5],[0.2,38.75],[-0.5,38.3],[-0.7,37.6],[-2.2,36.75],[-4.4,36.7],[-5.35,36.1],[-5.6,36],[-6.3,36.5],[-7,37.2],[-7.4,37.2],[-7.5,37.6],[-7,38.2],[-7.3,39.4],[-7,39.7],[-6.8,41],[-6.2,41.6],[-6.6,41.95],[-8.1,41.85],[-8.9,41.9],[-8.9,42.5]],[[2.3,39.6],[3.1,40],[3.5,39.7],[3.1,39.25],[2.7,39.4]]];
+var CO=[[[-71.7,12.45],[-71.3,11.85],[-72.25,11.15],[-73,9.8],[-73.35,9.2],[-72.8,9.1],[-72.5,8.4],[-72.4,7.4],[-72,7],[-70.1,7],[-69.4,6.1],[-67.45,6.2],[-67.8,5.3],[-67.85,4.5],[-67.3,3.4],[-67.85,2.8],[-67.2,2.3],[-66.9,1.2],[-67.4,2.1],[-67.9,1.75],[-69.85,1.7],[-69.85,1.07],[-69.2,1],[-70.05,0.55],[-70.05,-0.2],[-69.6,-0.5],[-69.4,-1.1],[-69.95,-4.2],[-70.7,-3.75],[-70.05,-2.7],[-71.75,-2.15],[-72.9,-2.45],[-73.65,-1.25],[-74.3,-0.55],[-75.3,-0.1],[-76.3,0.4],[-77.4,0.4],[-78.1,0.9],[-78.85,1.4],[-78.8,1.8],[-77.9,2.6],[-77.5,3.3],[-77.1,3.9],[-77.5,4.3],[-77.3,5.6],[-77.5,6.6],[-77.9,7.2],[-77.35,8.65],[-76.9,8],[-76.75,8.6],[-76,9.3],[-75.6,9.5],[-75.5,10.5],[-74.85,11.1],[-74.2,11.3],[-73.3,11.3],[-72.3,11.9]]];
+function inP(x,y,p){var c=false;for(var i=0,j=p.length-1;i<p.length;j=i++){var a=p[i],b=p[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;}
+function draw(id,polys,ox,oy,sx,sy,lon0,lat0,w,h,step,r,fill){var s='';for(var y=0;y<=h;y+=step){for(var x=0;x<=w;x+=step){var lo=lon0+x/sx,la=lat0-y/sy;for(var k=0;k<polys.length;k++){if(inP(lo,la,polys[k])){s+='<circle cx="'+(ox+x)+'" cy="'+(oy+y)+'" r="'+r+'" fill="'+fill+'"/>';break;}}}}document.getElementById(id).innerHTML=s;}
+function co(id,ox,oy,s,st,r,f){draw(id,CO,ox,oy,s,s,-79,12.6,12.4*s,17*s,st,r,f);}
+function es(id,ox,oy,sx,sy,st,r,f){draw(id,ES,ox,oy,sx,sy,-9.5,43.9,13.2*sx,8.1*sy,st,r,f);}
+co('h_co',60,100,12,6,1.9,'#77797E');es('h_es',440,40,13.8,18,6,1.9,'#77797E');
+co('a_co',30,12,7.4,5,1.5,'#5A5C61');es('a_es',170,28,8.2,10.8,5,1.5,'#CE1026');
+co('b_co',30,12,7.4,5,1.5,'#CE1026');es('b_es',170,28,8.2,10.8,5,1.5,'#5A5C61');
+if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){R.querySelectorAll('.mv').forEach(function(c){c.remove();});}
+var F=[['¿Qué recibe mi empresa?','Un diagnóstico inicial, un perfil de comprador objetivo, una relación organizada de potenciales empresas y acompañamiento en el acercamiento. El alcance se define en cada proyecto.'],['¿La inteligencia artificial contacta con las empresas?','No. La IA apoya la investigación. Las comunicaciones las revisa y aprueba una persona, con tu autorización.'],['¿Se garantizan reuniones o ventas?','No. Estructuramos la búsqueda y el acercamiento; el interés de cada empresa y cualquier acuerdo no pueden asegurarse de antemano.'],['¿Cómo se define el presupuesto?','Tras una evaluación inicial de tu proyecto y del alcance que necesites.']],fh='';
+F.forEach(function(f){fh+='<details><summary>'+f[0]+'<i class="ti ti-chevron-down" aria-hidden="true"></i></summary><p>'+f[1]+'</p></details>';});
+document.getElementById('faqs').innerHTML=fh;
+var er=document.getElementById('ferr');
+document.getElementById('send').addEventListener('click',function(){var m='';if(!document.getElementById('f1').value.trim())m='Indica el nombre de tu empresa.';else if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(document.getElementById('f2').value.trim()))m='Introduce un correo electrónico válido.';else if(!document.getElementById('f5').value.trim())m='Indica tu producto o servicio.';else if(!document.getElementById('f6').checked)m='Marca la casilla de consentimiento para continuar.';er.style.color=m?'#F09595':'#D5D6D8';er.textContent=m||'Vista previa: el formulario aún no está conectado. No se ha enviado ni guardado ninguna información.';});
+R.querySelectorAll('#contacto input,#contacto select').forEach(function(e){e.addEventListener('input',function(){er.textContent='';});});
+})();
+</script>
+<!-- Incrustado en pro-corp.net: avisa su altura a la página que lo contiene (Incrustado.tsx). -->
+<script>(function(){if(parent===window)return;var avisar=function(){parent.postMessage({tipo:"incrustado-altura",altura:document.body.scrollHeight},"*")};new ResizeObserver(avisar).observe(document.body);avisar();addEventListener("message",function(e){if(e.data&&e.data.tipo==="incrustado-pedir-altura")avisar()});})();</script>
+</body>
+</html>

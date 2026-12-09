@@ -107,6 +107,17 @@ export const LINEAS: Linea[] = [
         paginaCompleta: '/ayudamos/lina/index.html?embebido#auditoria-agentica',
         responsable: 'Lina Díaz',
     },
+    {
+        slug: 'conexion-comercial',
+        icon: 'public',
+        // Textos literales de la entrega de Andrea (zip por Slack del 2026-12-09): no reescribir.
+        menu: { es: 'Conexión comercial B2B', en: 'Conexión comercial B2B', pt: 'Conexión comercial B2B' },
+        title: 'Conexión comercial B2B',
+        desc: 'Identificamos oportunidades comerciales y conectamos empresas con potenciales compradores en nuevos mercados.',
+        tags: [],
+        paginaCompleta: '/ayudamos/andrea/index.html',
+        responsable: 'Andrea Celis',
+    },
 ];
 
 export const lineaPorSlug = (slug: string) => LINEAS.find((l) => l.slug === slug);
