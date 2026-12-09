@@ -134,6 +134,18 @@ export const LINEAS: Linea[] = [
         video: { src: '/ayudamos/humberto/gestion-empresarial.mp4', poster: '/ayudamos/humberto/gestion-empresarial.jpg' },
         responsable: 'Humberto Calderón',
     },
+    {
+        slug: 'ia-para-todos',
+        icon: 'cast_for_education',
+        // Entrega de Ángela por correo («PROPUESTA», 2026-12-09): su video
+        // animado de capacitación. Textos literales: no reescribir.
+        menu: { es: 'IA para todos', en: 'IA para todos', pt: 'IA para todos' },
+        title: 'IA para todos',
+        desc: 'Aprende a usar herramientas de IA en tu trabajo y en tu vida diaria',
+        tags: [],
+        paginaCompleta: '/ayudamos/angela/index.html',
+        responsable: 'Ángela María Losada',
+    },
 ];
 
 export const lineaPorSlug = (slug: string) => LINEAS.find((l) => l.slug === slug);
