@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPostIds } from "@/lib/wordpress";
+import { LINEAS } from "@/lib/como-te-ayudamos";
 
 // Required by `output: "export"`: metadata routes must be resolved at build time.
 export const dynamic = "force-static";
@@ -52,18 +53,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     },
     {
-      url: `${siteUrl}/como-te-ayudamos/estudia-en-espana/`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: `${siteUrl}/como-te-ayudamos/restaurantes/`,
-      lastModified: now,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
       url: `${siteUrl}/contact/`,
       lastModified: now,
       changeFrequency: "monthly",
@@ -86,5 +75,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Sitemap still works without a snapshot on disk
   }
 
-  return [...staticRoutes, ...blogRoutes];
+  const ayudamosRoutes: MetadataRoute.Sitemap = LINEAS.map((l) => ({
+    url: `${siteUrl}/como-te-ayudamos/${l.slug}/`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
+  return [...staticRoutes, ...ayudamosRoutes, ...blogRoutes];
 }

@@ -1,0 +1,70 @@
+// Líneas del menú «¿Cómo te ayudamos?»: una sola lista para el menú, la
+// portada y el sitemap.
+//
+// Origen: reunión de seguimiento del 2026-12-04 (Estrategia 2027). Cada
+// persona presentó su propuesta: (I) la línea del menú, (II) la descripción y
+// (III) la animación. Se añade una línea por idea entregada, en su propio commit.
+//
+// estudia-en-espana y restaurantes tienen página propia; el resto usa la
+// plantilla de [linea]/page.tsx o incrusta la pieza autónoma que entregó su
+// responsable (public/ayudamos/<slug>/).
+
+export type Paso = { titulo: string; texto: string };
+
+export type Linea = {
+    slug: string;
+    icon: string;
+    /** Texto del menú desplegable. */
+    menu: { es: string; en: string; pt: string };
+    /** Antetítulo de la tarjeta (opcional: la línea de Lina no lo tiene). */
+    kicker?: string;
+    /** Título de la tarjeta y de la página. */
+    title: string;
+    /** Pregunta gancho con la que abre la página. */
+    pregunta?: string;
+    desc: string;
+    tags: string[];
+    /** Solo si la línea usa la plantilla genérica. */
+    detalle?: {
+        pasos: Paso[];
+        paraQuien: string[];
+        notas?: { titulo: string; texto: string }[];
+        bloques?: { titulo: string; items: Paso[] };
+        cta: string;
+    };
+    video?: { src: string; poster: string };
+    /** Animación HTML autónoma de public/ayudamos/ que ocupa el lugar del video. */
+    animacion?: { src: string; tipo: 'gemelo' | 'pagina' };
+    /** La página entera es una pieza HTML autónoma (sin plantilla). */
+    paginaCompleta?: string;
+    /** Quién presentó la propuesta (no se muestra en la web). */
+    responsable: string;
+};
+
+export const LINEAS: Linea[] = [
+    {
+        slug: 'estudia-en-espana',
+        icon: 'school',
+        menu: { es: 'Estudia y reside en España', en: 'Study & live in Spain', pt: 'Estude e resida na Espanha' },
+        kicker: 'PRO CORP Europa 2027',
+        title: 'Estudia y reside en España',
+        desc: 'Formación académica, residencia no lucrativa y planificación de la nacionalidad española para estudiantes, profesionales y familias latinoamericanas.',
+        tags: ['Residencia no lucrativa', 'Universidades', 'Nacionalidad en 2 años*'],
+        responsable: 'Luz Garzón',
+    },
+    {
+        slug: 'restaurantes',
+        icon: 'restaurant',
+        menu: { es: 'Plataforma de restauración', en: 'Restaurant platform', pt: 'Plataforma de restauração' },
+        kicker: 'PRO CORP Restauración',
+        title: 'Plataforma de restauración todo en uno',
+        desc: 'Kiosco, TPV, cocina en tiempo real, web y app con tu marca, delivery, fidelización y KPIs. Sin desarrollos a medida y sin el 30 % de comisión por pedido.',
+        tags: ['Kiosco y TPV', 'App iOS y Android', 'KPIs'],
+        responsable: 'Daniel Olano',
+    },
+];
+
+export const lineaPorSlug = (slug: string) => LINEAS.find((l) => l.slug === slug);
+
+/** Líneas que se pintan con la plantilla de [linea] (las demás tienen página propia). */
+export const LINEAS_PLANTILLA = LINEAS.filter((l) => l.detalle || l.paginaCompleta);

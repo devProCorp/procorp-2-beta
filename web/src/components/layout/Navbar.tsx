@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { LINEAS } from '@/lib/como-te-ayudamos';
 import { useLanguage } from '@/context/LanguageContext';
 
 // Bandera circular del país que representa cada idioma (ES → Colombia, PT → Brasil)
@@ -127,11 +128,8 @@ const Navbar = () => {
             ],
         },
     ];
-    // «¿Cómo te ayudamos?»: líneas de servicio
-    const helpLines = [
-        { name: t('nav.help.study'), href: '/como-te-ayudamos/estudia-en-espana', icon: 'school' },
-        { name: t('nav.help.rest'), href: '/como-te-ayudamos/restaurantes', icon: 'restaurant' },
-    ];
+    // «¿Cómo te ayudamos?»: líneas de servicio (lib/como-te-ayudamos.ts)
+    const helpLines = LINEAS.map((l) => ({ name: l.menu[lang] ?? l.menu.es, href: `/como-te-ayudamos/${l.slug}`, icon: l.icon }));
     const linksAfter = [
         { name: t('nav.projects'), href: '/projects' },
         { name: t('nav.blog'), href: '/blog' },
@@ -359,7 +357,7 @@ const Navbar = () => {
                                             >
                                                 {group.name}
                                             </Link>
-                                            <div className="mt-2 flex flex-col space-y-2 border-l border-surface-border/60 pl-4">
+                                            {group.children.length > 0 && <div className="mt-2 flex flex-col space-y-2 border-l border-surface-border/60 pl-4">
                                                 {group.children.map((child) => (
                                                     <Link
                                                         key={child.href}
@@ -370,7 +368,7 @@ const Navbar = () => {
                                                         {child.name}
                                                     </Link>
                                                 ))}
-                                            </div>
+                                            </div>}
                                         </div>
                                     ))}
                                 </div>
