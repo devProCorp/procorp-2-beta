@@ -36,6 +36,8 @@ export type Linea = {
     animacion?: { src: string; tipo: 'gemelo' | 'pagina' };
     /** La página entera es una pieza HTML autónoma (sin plantilla). */
     paginaCompleta?: string;
+    /** Video entregado por el responsable (MP4 + póster en public/ayudamos/), debajo de su página. */
+    video?: { src: string; poster: string };
     /** Quién presentó la propuesta (no se muestra en la web). */
     responsable: string;
 };
@@ -117,6 +119,19 @@ export const LINEAS: Linea[] = [
         tags: [],
         paginaCompleta: '/ayudamos/andrea/index.html',
         responsable: 'Andrea Celis',
+    },
+    {
+        slug: 'gestion-empresarial',
+        icon: 'business_center',
+        // Entrega de Humberto por correo (2026-12-09): título, su página HTML y su
+        // video. Textos literales: no reescribir.
+        menu: { es: 'Gestión Empresarial', en: 'Gestión Empresarial', pt: 'Gestión Empresarial' },
+        title: 'Gestión Empresarial',
+        desc: '',
+        tags: [],
+        paginaCompleta: '/ayudamos/humberto/index.html?embebido',
+        video: { src: '/ayudamos/humberto/gestion-empresarial.mp4', poster: '/ayudamos/humberto/gestion-empresarial.jpg' },
+        responsable: 'Humberto Calderón',
     },
 ];
 
