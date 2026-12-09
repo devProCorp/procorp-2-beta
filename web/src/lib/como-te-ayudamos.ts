@@ -32,7 +32,6 @@ export type Linea = {
         bloques?: { titulo: string; items: Paso[] };
         cta: string;
     };
-    video?: { src: string; poster: string };
     /** Animación HTML autónoma de public/ayudamos/ que ocupa el lugar del video. */
     animacion?: { src: string; tipo: 'gemelo' | 'pagina' };
     /** La página entera es una pieza HTML autónoma (sin plantilla). */
@@ -61,6 +60,41 @@ export const LINEAS: Linea[] = [
         desc: 'Kiosco, TPV, cocina en tiempo real, web y app con tu marca, delivery, fidelización y KPIs. Sin desarrollos a medida y sin el 30 % de comisión por pedido.',
         tags: ['Kiosco y TPV', 'App iOS y Android', 'KPIs'],
         responsable: 'Daniel Olano',
+    },
+    {
+        slug: 'cockpit-de-gestion',
+        icon: 'speed',
+        menu: { es: 'Cockpit de gestión con IA', en: 'AI management cockpit', pt: 'Cockpit de gestão com IA' },
+        kicker: 'Gestión con IA',
+        title: 'Cockpit de gestión con IA',
+        pregunta: 'Todo el negocio en una sola pantalla.',
+        desc: 'Unimos en un solo lugar las ventas, la caja, la contabilidad y la publicidad. Cada mañana llega el cierre del día; un agente señala lo que no cuadra y propone qué hacer. Revisamos los resultados con su equipo, y la decisión sigue siendo del dueño.',
+        tags: ['Tienda física y online', 'Margen real', 'Asistente por voz'],
+        animacion: { src: '/ayudamos/cockpit/index.html?embebido', tipo: 'gemelo' },
+        detalle: {
+            pasos: [
+                { titulo: 'Cada mañana', texto: 'El cierre del día anterior en el móvil, cada mañana a las 7:00.' },
+                { titulo: 'Margen real', texto: 'Ventas, margen real y retorno de cada campaña, cruzado con lo que de verdad se vendió.' },
+                { titulo: 'Avisos', texto: 'Cuando algo no cuadra: caja frente a contabilidad, cobros pendientes, campañas sin retorno.' },
+                { titulo: 'Asistente por voz', texto: 'Se le pregunta por voz y responde con cifras y gráficos.' },
+            ],
+            paraQuien: [
+                'Pymes de comercio y restauración que venden en tienda física y online.',
+                'Negocios que hoy deciden con datos de hace días.',
+            ],
+            notas: [
+                {
+                    titulo: 'Cómo trabajamos juntos',
+                    texto: 'No entregamos un panel y nos vamos. Conectamos las fuentes con su equipo, revisamos con usted los primeros cierres y ajustamos los avisos hasta que el cockpit forma parte de su día a día. Su resultado es nuestro resultado.',
+                },
+                {
+                    titulo: 'Ya lo hacemos',
+                    texto: 'Es lo que construimos para una línea de negocio propia de venta de carne, con tienda online, balanza, contabilidad y campañas en Meta.',
+                },
+            ],
+            cta: 'Habla con un ingeniero de negocios',
+        },
+        responsable: 'Christian Daza',
     },
 ];
 
