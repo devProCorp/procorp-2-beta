@@ -66,10 +66,11 @@ export const LINEAS: Linea[] = [
     {
         slug: 'cockpit-de-gestion',
         icon: 'speed',
-        menu: { es: 'Cockpit de gestión con IA', en: 'AI management cockpit', pt: 'Cockpit de gestão com IA' },
-        kicker: 'Gestión con IA',
-        title: 'Cockpit de gestión con IA',
-        pregunta: 'Todo el negocio en una sola pantalla.',
+        // Sin «IA» en el título (pedido de Luis en Estrategia 2027: no quemar el
+        // término); «agéntico», como él propuso. La URL se mantiene.
+        menu: { es: 'Cockpit agéntico de gestión', en: 'Agentic management cockpit', pt: 'Cockpit agêntico de gestão' },
+        kicker: 'Todo el negocio en una sola pantalla',
+        title: 'Cockpit agéntico de gestión',
         desc: 'Unimos en un solo lugar las ventas, la caja, la contabilidad y la publicidad. Cada mañana llega el cierre del día; un agente señala lo que no cuadra y propone qué hacer. Revisamos los resultados con su equipo, y la decisión sigue siendo del dueño.',
         tags: ['Tienda física y online', 'Margen real', 'Asistente por voz'],
         animacion: { src: '/ayudamos/cockpit/index.html?embebido', tipo: 'gemelo' },
