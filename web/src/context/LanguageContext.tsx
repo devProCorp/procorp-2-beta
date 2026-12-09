@@ -363,6 +363,9 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
     'journal.invest.title': { en: 'Want to invest with PRO\u00a0CORP?', es: '¿Quieres invertir con PRO\u00a0CORP?', pt: 'Quer investir com a PRO\u00a0CORP?' },
     'journal.invest.text': { en: 'Sign up for our investment diagnosis: in 4 minutes you will see your investor profile and the open projects that fit it. No commitment.', es: 'Regístrate en nuestro diagnóstico de inversión: en 4 minutos verás tu perfil de inversor y los proyectos abiertos que encajan con él. Sin compromiso.', pt: 'Registre-se no nosso diagnóstico de investimento: em 4 minutos verá o seu perfil de investidor e os projetos abertos que combinam com ele. Sem compromisso.' },
     'journal.invest.button': { en: 'See my investment options', es: 'Ver mis opciones de inversión', pt: 'Ver as minhas opções de investimento' },
+    'journal.legal.title': { en: 'Do you have a nationality or immigration case?', es: '¿Tienes un expediente de nacionalidad o extranjería?', pt: 'Tem um processo de nacionalidade ou imigração?' },
+    'journal.legal.text': { en: 'Our lawyers in Madrid and Bogotá review your case: status of the file, deadlines and the options available to you.', es: 'Nuestros abogados en Madrid y Bogotá revisan tu caso: estado del expediente, plazos y las vías que tienes a tu alcance.', pt: 'Os nossos advogados em Madrid e Bogotá analisam o seu caso: estado do processo, prazos e as vias ao seu alcance.' },
+    'journal.legal.button': { en: 'Consult my case', es: 'Consultar mi caso', pt: 'Consultar o meu caso' },
     'journal.loading': { en: 'Loading…', es: 'Cargando…', pt: 'Carregando…' },
     'journal.notFound': { en: 'Article not found.', es: 'Artículo no encontrado.', pt: 'Artigo não encontrado.' },
     'journal.prev': { en: 'Prev', es: 'Anterior', pt: 'Anterior' },
@@ -988,7 +991,7 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
 
 // ─── PROVIDER ───────────────────────────────────────────────────
 function detectLanguage(): Language {
-    if (typeof window === 'undefined') return 'en';
+    if (typeof window === 'undefined') return 'es';
     const browserLang = navigator.language || navigator.languages?.[0] || 'en';
     if (browserLang.startsWith('es')) return 'es';
     if (browserLang.startsWith('pt')) return 'pt';
@@ -996,7 +999,9 @@ function detectLanguage(): Language {
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-    const [lang, setLang] = useState<Language>('en');
+    // El HTML prerenderizado sale en español: es el que leen Google y los
+    // asistentes de IA, que no ejecutan el cambio de idioma del navegador.
+    const [lang, setLang] = useState<Language>('es');
 
     useEffect(() => {
         setLang(detectLanguage());
@@ -1008,7 +1013,7 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }, []);
 
     const t = useCallback((key: string): string => {
-        return translations[key]?.[lang] ?? translations[key]?.en ?? key;
+        return translations[key]?.[lang] ?? translations[key]?.es ?? translations[key]?.en ?? key;
     }, [lang]);
 
     return (

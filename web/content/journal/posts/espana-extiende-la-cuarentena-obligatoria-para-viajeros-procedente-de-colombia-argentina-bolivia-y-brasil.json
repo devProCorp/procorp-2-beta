@@ -1,8 +1,8 @@
 {
   "id": 7277,
   "slug": "espana-extiende-la-cuarentena-obligatoria-para-viajeros-procedente-de-colombia-argentina-bolivia-y-brasil",
-  "date": "2021-08-10T04:00:00",
-  "modified": "2021-10-25T15:05:10",
+  "date": "2021-08-10T04:00:00+00:00",
+  "modified": "2021-10-25T15:05:10+00:00",
   "title": {
     "rendered": "España extiende la cuarentena obligatoria para viajeros procedente de Colombia, Argentina, Bolivia y Brasil."
   },
@@ -10,74 +10,35 @@
     "rendered": "<p>Fecha de publicación: 10 de agosto 2021 El gobierno español decidió extender hasta el próximo del 23 de agosto la cuarentena obligatoria de diez días para todas las personas procedentes de países de alto riesgo epidemiológico. El Boletín Oficial del Estado español publicó este sábado una orden que extiende la cuarentena vigente desde el pasado [&hellip;]</p>\n"
   },
   "content": {
-    "rendered": "<p>Fecha de publicación: 10 de agosto 2021</p>\n<p>El gobierno español decidió extender hasta el próximo del 23 de agosto la cuarentena obligatoria de diez días para todas las personas procedentes de países de alto riesgo epidemiológico. El Boletín Oficial del Estado español publicó este sábado una orden que extiende la cuarentena vigente desde el pasado 23 de julio. Todos los pasajeros de vuelos provenientes de Colombia, Argentina, Bolivia y Brasil deberán someterse a la cuarentena obligatoria de diez días. El confinamiento se puede suspender a partir del séptimo día se realiza una prueba diagnóstica con resultado negativo.</p>\n"
+    "rendered": "<style data-procorp-article-style>\n.procorp-article{font-size:clamp(1rem,1.6vw,1.1rem);line-height:1.8;color:rgba(255,255,255,.88);overflow-wrap:anywhere}\n.procorp-article>*:first-child{margin-top:0!important}.procorp-article>*:last-child{margin-bottom:0!important}\n.procorp-article p{margin:0 0 1.35rem!important;line-height:1.8!important}.procorp-article p+p{margin-top:0!important}\n.procorp-article h2,.procorp-article h3,.procorp-article h4{font-family:var(--font-display);color:#fff!important;line-height:1.15!important;text-wrap:balance}\n.procorp-article h2{font-size:clamp(1.75rem,4vw,2.5rem)!important;letter-spacing:-.025em;margin:3.25rem 0 1.25rem!important;padding-left:1rem;border-left:3px solid var(--primary)}\n.procorp-article h3{font-size:clamp(1.3rem,3vw,1.75rem)!important;margin:2.5rem 0 1rem!important}.procorp-article h4{font-size:1.15rem!important;margin:2rem 0 .75rem!important}\n.procorp-article a{color:#ff6678!important;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .2s ease}.procorp-article a:hover{color:#fff!important}\n.procorp-article ul,.procorp-article ol{margin:1.25rem 0 1.75rem!important;padding-left:1.6rem!important}.procorp-article li{margin:.5rem 0!important;line-height:1.7!important}\n.procorp-article blockquote,.procorp-article .pc-callout{margin:2.25rem 0!important;padding:1.35rem 1.5rem!important;border-left:4px solid var(--primary)!important;background:rgba(206,16,38,.09)!important;border-radius:0 10px 10px 0}\n.procorp-article blockquote p:last-child,.procorp-article .pc-callout p:last-child{margin-bottom:0!important}.procorp-article .pc-cta{margin:2.5rem 0!important;padding:1.5rem 1.65rem!important;background:linear-gradient(135deg,var(--primary),#8d0b1c)!important;border-radius:10px}.procorp-article .pc-cta a{color:#fff!important}\n.procorp-article img{display:block;width:auto!important;max-width:100%!important;height:auto!important;margin:2rem auto!important;border-radius:10px}.procorp-article figure{max-width:100%!important;margin:2rem 0!important}.procorp-article figcaption{margin-top:.65rem!important;font-size:.85rem!important;color:rgba(255,255,255,.55)!important;text-align:center}\n.procorp-article table{display:block;width:100%!important;max-width:100%!important;overflow-x:auto;border-collapse:collapse;margin:2rem 0!important}.procorp-article th,.procorp-article td{padding:.8rem 1rem!important;border:1px solid rgba(255,255,255,.14)!important;text-align:left}.procorp-article th{background:rgba(206,16,38,.18)!important}\n.procorp-article iframe,.procorp-article video{display:block;width:100%!important;max-width:100%!important;min-height:min(72vh,900px);border:1px solid rgba(255,255,255,.12)!important;border-radius:10px;margin:2rem 0!important;background:#fff}.procorp-article audio{width:100%!important;max-width:100%!important}\n.procorp-article hr{border:0!important;border-top:1px solid rgba(255,255,255,.14)!important;margin:2.75rem 0!important}.procorp-article small{color:rgba(255,255,255,.62)!important}\n@media(max-width:640px){.procorp-article{font-size:1rem}.procorp-article h2{margin-top:2.5rem!important}.procorp-article blockquote,.procorp-article .pc-callout,.procorp-article .pc-cta{padding:1.1rem 1.15rem!important}.procorp-article iframe{min-height:65vh}}\n</style><div class=\"procorp-article\"><p>Fecha de publicación: 10 de agosto 2021</p>\n<p>El gobierno español decidió extender hasta el próximo del 23 de agosto la cuarentena obligatoria de diez días para todas las personas procedentes de países de alto riesgo epidemiológico. El Boletín Oficial del Estado español publicó este sábado una orden que extiende la cuarentena vigente desde el pasado 23 de julio. Todos los pasajeros de vuelos provenientes de Colombia, Argentina, Bolivia y Brasil deberán someterse a la cuarentena obligatoria de diez días. El confinamiento se puede suspender a partir del séptimo día se realiza una prueba diagnóstica con resultado negativo.</p></div>"
   },
-  "featured_media": 7279,
+  "featured_media": 7277,
   "categories": [
     57,
     156
   ],
   "tags": [],
   "author": 1656,
+  "seo_title": "España extiende la cuarentena a viajeros de Colombia",
   "_embedded": {
     "author": [
       {
         "id": 1656,
-        "name": "Christian Andres",
+        "name": "Equipo PRO CORP",
         "description": "",
-        "slug": "christian-2",
-        "avatar_urls": {
-          "24": "https://secure.gravatar.com/avatar/44c649c955acb993b09db5b4f7c355564af91a9be4f98878e7fe373cc745f526?s=24&d=mm&r=g",
-          "48": "https://secure.gravatar.com/avatar/44c649c955acb993b09db5b4f7c355564af91a9be4f98878e7fe373cc745f526?s=48&d=mm&r=g",
-          "96": "https://secure.gravatar.com/avatar/44c649c955acb993b09db5b4f7c355564af91a9be4f98878e7fe373cc745f526?s=96&d=mm&r=g"
-        }
+        "slug": "1656",
+        "avatar_urls": {}
       }
     ],
     "wp:featuredmedia": [
       {
-        "id": 7279,
+        "id": 7277,
         "source_url": "/journal/media/2021/08/pexels-anna-shvets-4167541-scaled.jpeg",
         "alt_text": "",
         "media_details": {
-          "width": 1707,
-          "height": 2560,
-          "sizes": {
-            "medium": {
-              "source_url": "/journal/media/2021/08/pexels-anna-shvets-4167541-200x300.jpeg",
-              "width": 200,
-              "height": 300
-            },
-            "large": {
-              "source_url": "/journal/media/2021/08/pexels-anna-shvets-4167541-683x1024.jpeg",
-              "width": 683,
-              "height": 1024
-            },
-            "thumbnail": {
-              "source_url": "/journal/media/2021/08/pexels-anna-shvets-4167541-150x150.jpeg",
-              "width": 150,
-              "height": 150
-            },
-            "medium_large": {
-              "source_url": "/journal/media/2021/08/pexels-anna-shvets-4167541-768x1152.jpeg",
-              "width": 768,
-              "height": 1152
-            },
-            "1536x1536": {
-              "source_url": "/journal/media/2021/08/pexels-anna-shvets-4167541-1024x1536.jpeg",
-              "width": 1024,
-              "height": 1536
-            },
-            "2048x2048": {
-              "source_url": "/journal/media/2021/08/pexels-anna-shvets-4167541-1365x2048.jpeg",
-              "width": 1365,
-              "height": 2048
-            },
-            "full": {
-              "source_url": "/journal/media/2021/08/pexels-anna-shvets-4167541-scaled.jpeg",
-              "width": 1707,
-              "height": 2560
-            }
-          }
+          "width": 0,
+          "height": 0,
+          "sizes": {}
         }
       }
     ],
@@ -93,8 +54,7 @@
           "name": "Nacionalidad española por origen sefardí",
           "slug": "nacionalidad-espanola-por-origen-sefardi"
         }
-      ],
-      []
+      ]
     ]
   }
 }

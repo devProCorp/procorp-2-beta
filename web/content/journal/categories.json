@@ -3,48 +3,48 @@
     "id": 56,
     "name": "Ciudadanía europea",
     "slug": "ciudadania-europea",
-    "count": 16
+    "count": 42
   },
   {
     "id": 57,
     "name": "Emigrar a España",
     "slug": "emigrar-a-espana",
-    "count": 30
+    "count": 63
   },
   {
     "id": 58,
     "name": "Emigrar a Portugal",
     "slug": "emigrar-a-portugal",
-    "count": 11
+    "count": 25
   },
   {
     "id": 59,
     "name": "Vivir en Europa",
     "slug": "vivir-en-europa",
-    "count": 18
+    "count": 37
   },
   {
     "id": 156,
     "name": "Nacionalidad española por origen sefardí",
     "slug": "nacionalidad-espanola-por-origen-sefardi",
-    "count": 9
+    "count": 14
   },
   {
     "id": 157,
     "name": "Ingeniería de Negocios",
     "slug": "ingenieria-de-negocios",
-    "count": 6
+    "count": 9
   },
   {
     "id": 158,
     "name": "Inversiones",
     "slug": "inversiones",
-    "count": 8
+    "count": 10
   },
   {
     "id": 159,
     "name": "Actualidad internacional",
     "slug": "actualidad-internacional",
-    "count": 22
+    "count": 25
   }
 ]
