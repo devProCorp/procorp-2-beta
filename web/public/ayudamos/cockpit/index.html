@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gemelo digital del negocio</title>
+<link rel="stylesheet" href="recursos/fuentes/fuentes.css">
+<style>
+/* Layout: título y texto; escenario con la escena isométrica (izquierda) y el cockpit (derecha); en móvil se apilan. */
+:root {
+  --bg: #ffffff; --fg: #111111; --muted: #5b6573; --line: #d9dee5;
+  --red: #bd2c2f; --acento: #bd2c2f; --acento-hover: #a32428; --foco: #1d63b8;
+  /* la escena tiene un único aspecto, nocturno, en ambos temas */
+  --noche: #0d1521; --suelo: #172233; --suelo-linea: #22314a; --hud: #121c2b; --hud-fg: #ffffff;
+  --font: "Geist", ui-sans-serif, system-ui, sans-serif; --titulos: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0d1521; --fg: #f2f5f9; --muted: rgba(242, 245, 249, 0.68); --line: #263345; --red: #e5656a; --foco: #5ba3f5; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0d1521; --fg: #f2f5f9; --muted: rgba(242, 245, 249, 0.68); --line: #263345; --red: #e5656a; --foco: #5ba3f5; color-scheme: dark; }
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font); font-size: 16px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 32px 56px;
+}
+main { margin: 0; display: grid; gap: 24px; }
+.volver { color: var(--muted); font-size: .9rem; text-decoration: none; }
+.volver:hover { text-decoration: underline; }
+h1 { font: 700 clamp(1.875rem, 4vw, 2.75rem)/1.15 var(--titulos); margin: 0; text-wrap: balance; letter-spacing: -0.025em; }
+:focus-visible { outline: 2px solid var(--foco); outline-offset: 2px; }
+.texto { margin: 0; font-size: 1.05rem; max-width: 72ch; }
+.ilustrativo { color: var(--muted); font-size: .8rem; margin: 0; }
+
+.escenario {
+  --s: 1; font-size: calc(16px * var(--s));
+  position: relative; overflow: hidden; border-radius: 12px; background: var(--noche); color: #ffffff;
+  padding: 1.1em; display: grid; gap: .9em;
+}
+.escenario:fullscreen { --s: 1.3; border-radius: 0; padding: 2vw; align-content: center; }
+@media (min-width: 2200px) { .escenario:fullscreen { --s: 1.65; } }
+.controles { display: flex; gap: .6em; flex-wrap: wrap; align-items: center; }
+.controles button {
+  font: inherit; font-size: .875em; font-weight: 500; border-radius: 8px; padding: .6em 1.1em; min-height: 2.75em; cursor: pointer;
+  border: 1px solid #6b7e96; background: transparent; color: #ffffff;
+}
+.controles button.principal { background: var(--acento); border-color: var(--acento); }
+.controles button.principal:hover { background: var(--acento-hover); }
+.controles button:focus-visible { outline: 2px solid #5ba3f5; outline-offset: 2px; }
+.controles .estado { color: rgba(242,245,249,.68); font-size: .85em; }
+
+.mesa { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: 1.1em; align-items: stretch; }
+.mundo { position: relative; min-width: 0; }
+.mundo svg { display: block; width: 100%; height: auto; }
+.obj { cursor: pointer; transition: opacity .6s, filter .6s; }
+.obj:focus-visible { outline: none; }
+.obj:focus-visible polygon, .obj:hover polygon { stroke: #ffffff; stroke-width: 1.5; }
+.obj.off { opacity: .35; filter: grayscale(1); }
+.torre { transition: opacity .8s, transform 1s cubic-bezier(.3, .7, .2, 1); transform-box: fill-box; transform-origin: 50% 100%; }
+.torre.abajo { opacity: 0; transform: scaleY(.05); }
+.ruta { stroke: #2b3b57; stroke-width: 3; stroke-dasharray: 5 6; fill: none; transition: stroke .6s; }
+.mundo.vivo .ruta { stroke: rgba(229, 101, 106, .6); stroke-dasharray: none; }
+.etiqueta rect { fill: rgba(9, 14, 22, .85); }
+.etiqueta text { fill: #ffffff; font: 600 11px var(--font); }
+.etiqueta text.sub { fill: rgba(255,255,255,.6); font-weight: 500; font-size: 9.5px; }
+.pantalla-torre { fill: #0b2a3f; transition: fill .6s; }
+.mundo.vivo .pantalla-torre { fill: #1d6fa5; }
+.valla-cara { transition: fill .6s; }
+
+/* Globos sobre la escena (HTML) */
+.globo {
+  position: absolute; transform: translate(-50%, calc(-100% - 10px)); z-index: 3; pointer-events: none;
+  background: #ffffff; color: #111111; border-radius: .6em; padding: .45em .7em; font-size: .78em; font-weight: 600;
+  white-space: nowrap; box-shadow: 0 .4em 1.2em rgba(0,0,0,.35); opacity: 0; transition: opacity .4s, transform .4s;
+}
+.globo::after { content: ""; position: absolute; left: 50%; bottom: -6px; transform: translateX(-50%); border: 6px solid transparent; border-bottom: 0; border-top-color: inherit; }
+.globo.ver { opacity: 1; }
+.globo.ambar { background: #b25e00; color: #ffffff; border-top-color: #b25e00; }
+.globo.ambar::after { border-top-color: #b25e00; }
+.globo.blanco::after { border-top-color: #ffffff; }
+.globo.dia { background: #f4e7c5; color: #6b4e00; font-weight: 600; }
+.globo.dia::after { border-top-color: #f4e7c5; }
+.globo.retraso { background: #b25e00; color: #ffffff; font-size: .85em; }
+.globo.retraso::after { display: none; }
+
+/* Ficha al pulsar un elemento */
+.ficha {
+  position: absolute; z-index: 4; width: 15.5em; background: #ffffff; color: #111111; border-radius: .75em; padding: .85em .95em;
+  box-shadow: 0 .6em 1.8em rgba(0,0,0,.45); display: grid; gap: .35em; font-size: .85em;
+}
+.ficha h3 { margin: 0; font-size: 1em; }
+.ficha p { margin: 0; color: #37404c; }
+.ficha .cifra { font-family: var(--titulos); font-size: 1.35em; font-weight: 700; font-variant-numeric: tabular-nums; color: #111111; }
+.ficha button { justify-self: start; font: inherit; font-size: .9em; border: 0; background: none; color: #bd2c2f; font-weight: 600; padding: 0; cursor: pointer; }
+.ficha[hidden] { display: none; }
+.pista { position: absolute; left: .8em; bottom: .6em; font-size: .78em; color: rgba(255,255,255,.7); transition: opacity .5s; }
+
+/* Cockpit (HUD) */
+.hud { background: var(--hud); color: var(--hud-fg); border-radius: .75em; padding: 1em; display: grid; gap: .8em; align-content: start; min-width: 0; border: 1px solid rgba(255,255,255,.08); }
+.cab { display: flex; justify-content: space-between; gap: .5em; flex-wrap: wrap; align-items: baseline; }
+.cab strong { font-size: 1.05em; }
+.cab span { opacity: .7; font-size: .8em; }
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5em; }
+.kpi { background: rgba(255,255,255,.07); border-radius: .6em; padding: .55em .7em; min-width: 0; }
+.kpi b { display: block; font-family: var(--titulos); font-size: 1.3em; font-variant-numeric: tabular-nums; line-height: 1.2; }
+.kpi span { font-size: .72em; opacity: .8; }
+.rotulo { font-size: .78em; font-weight: 600; opacity: .7; }
+.campanas { display: grid; gap: .4em; font-size: .8em; }
+.campana { display: grid; grid-template-columns: minmax(0, 9em) minmax(0, 1fr) 3.2em; gap: .5em; align-items: center; }
+.barra { height: .5em; background: rgba(255,255,255,.12); border-radius: .3em; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; border-radius: .3em; transition: width 1.2s ease; }
+.barra i.verde { background: #3fb27f; }
+.barra i.roja { background: #f07f82; }
+.campana em { font-style: normal; font-variant-numeric: tabular-nums; text-align: right; }
+.alerta { display: flex; gap: .5em; align-items: center; justify-content: space-between; flex-wrap: wrap; background: rgba(255,255,255,.96); color: #111111; border-radius: .6em; padding: .6em .75em; font-size: .8em; }
+.alerta .tag { font-weight: 700; margin-right: .3em; }
+.alerta.ambar .tag { color: #b25e00; }
+.alerta.roja .tag { color: #bd2c2f; }
+.btn-pausar { font: inherit; font-weight: 600; border: 0; border-radius: 8px; padding: .4em .9em; background: var(--acento); color: #ffffff; cursor: pointer; transition: background .3s; }
+.btn-pausar.hecho { background: #1e7f58; cursor: default; }
+.chat { display: grid; gap: .5em; }
+.burbuja { max-width: 94%; padding: .5em .75em; border-radius: .8em; font-size: .8em; }
+.burbuja.pregunta { justify-self: end; background: rgba(255,255,255,.96); color: #111111; border-bottom-right-radius: .2em; }
+.burbuja.pregunta .mic { display: inline-block; width: .55em; height: .55em; border-radius: 50%; background: var(--acento); margin-right: .45em; }
+.burbuja.respuesta { background: rgba(255,255,255,.12); border-bottom-left-radius: .2em; display: grid; gap: .5em; }
+.grafico { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .35em; height: 5em; }
+.grafico div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: .2em; height: 100%; font-size: .75em; }
+.grafico i { display: block; flex: none; width: 100%; height: 0; background: #3fb27f; border-radius: .2em .2em 0 0; transition: height .9s ease; }
+.grafico div.hoy i { background: #ffffff; }
+.cierre { font-weight: 600; font-size: .9em; }
+.paso { transition: opacity .5s, transform .5s; }
+.oculto { opacity: 0; transform: translateY(.4em); }
+.cursor { position: absolute; width: 1.2em; height: 1.2em; pointer-events: none; opacity: 0; z-index: 5; transition: opacity .3s, transform 1.2s ease; }
+
+/* Móvil 7:00 */
+.telefono { position: absolute; right: 4%; bottom: 0; z-index: 6; width: 14em; background: #05080c; border-radius: 1.6em 1.6em 0 0; padding: .7em .7em 0; box-shadow: 0 -.5em 2em rgba(0,0,0,.5); transform: translateY(105%); transition: transform .8s cubic-bezier(.3, .7, .2, 1); }
+.telefono.ver { transform: translateY(0); }
+.pantalla { background: #1c2533; border-radius: 1.1em 1.1em 0 0; padding: 1em .8em 1.5em; display: grid; gap: .6em; }
+.hora { text-align: center; font-size: 2.1em; font-weight: 300; line-height: 1; }
+.fecha-tel { text-align: center; font-size: .75em; opacity: .7; margin-top: -.3em; }
+.aviso { background: rgba(255,255,255,.95); color: #111111; border-radius: .8em; padding: .6em .7em; font-size: .78em; display: grid; gap: .15em; opacity: 0; transition: opacity .4s .5s; }
+.telefono.ver .aviso { opacity: 1; }
+.aviso .de { display: flex; justify-content: space-between; font-size: .85em; color: #5b6573; }
+
+.guion { display: grid; gap: 10px; max-width: 72ch; }
+.guion h2 { font: 600 1.125rem/1.375 var(--titulos); margin: 0; }
+.guion ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 6px; color: var(--muted); }
+
+@media (max-width: 900px) {
+  .mesa { grid-template-columns: minmax(0, 1fr); }
+  .telefono { width: 11.5em; }
+  .campana { grid-template-columns: minmax(0, 1fr) 3.2em; }
+  .campana .barra { grid-column: 1 / -1; grid-row: 2; }
+}
+@media (max-width: 560px) {
+  .kpis { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paso, .obj, .torre, .barra i, .grafico i, .telefono, .globo, .cursor { transition: none; }
+}
+
+/* Modo embebido (?embebido): solo el escenario, para incrustarlo en la página completa */
+.embebido body { padding-block: 0; padding-left: 0; padding-right: 0; }
+.embebido .volver, .embebido h1, .embebido .texto, .embebido .guion { display: none; }
+.embebido main { gap: 10px; }
+.limpio .controles, .limpio .pista { display: none !important; }
+</style>
+
+<main>
+  <a class="volver" href="index.html">Volver al índice de la propuesta</a>
+  <h1>El negocio, en vivo, en una sola pantalla</h1>
+  <p class="texto">Una empresa de venta de carne con tienda online tenía sus ventas, su balanza, su contabilidad y su publicidad en cuatro sistemas distintos, y su dueño decidía con días de retraso. En PRO CORP trabajamos con su equipo para unirlos en un cockpit de gestión. Cada mañana llega al móvil el cierre del día anterior. En el cockpit se ven las ventas, el margen real y el retorno de cada campaña, cruzado con lo que de verdad se vendió. Si la balanza registra ventas que no cuadran con la contabilidad, el agente lo marca. Al asistente se le pregunta por voz cuánto se vendió en la semana, y la respuesta llega con su gráfico. Cuando una campaña no da retorno, el agente propone pausarla. La decisión sigue siendo del dueño, y nosotros seguimos a su lado.</p>
+
+  <section class="escenario" id="escenario" aria-label="Gemelo digital de una carnicería con tienda online">
+    <div class="controles">
+      <button class="principal" id="escuchar" type="button">Reproducir con voz</button>
+      <button id="completa" type="button">Pantalla completa</button>
+      <span class="estado" id="estado" role="status"></span>
+      <audio id="voz" src="voz.mp3" preload="auto"></audio>
+    </div>
+
+    <div class="mesa">
+      <div class="mundo vivo" id="mundo">
+        <svg id="escena" role="img" aria-label="Escena isométrica: tienda online, carnicería con balanza, oficina de contabilidad, valla publicitaria y el cockpit en el centro"></svg>
+        <div class="globo dia" id="g-0">lunes</div>
+        <div class="globo dia" id="g-1">martes</div>
+        <div class="globo dia" id="g-2">sin cerrar</div>
+        <div class="globo dia" id="g-3">exportar</div>
+        <div class="globo retraso" id="g-retraso">Último cruce de datos: hace 3 días</div>
+        <div class="globo ambar" id="g-balanza">18 kg sin factura</div>
+        <div class="globo blanco" id="g-valla">× 0,4 · sin retorno</div>
+        <div class="globo blanco" id="g-duenio">¿Cuánto vendimos esta semana?</div>
+        <div class="ficha" id="ficha" hidden></div>
+        <span class="pista" id="pista">Cada parte muestra sus cifras al pulsarla.</span>
+      </div>
+
+      <div class="hud" id="hud">
+        <div class="cab paso" data-p="cab"><strong>Cockpit de gestión</strong><span>Cierre de ayer · martes · 7:00</span></div>
+        <div class="kpis paso" data-p="kpis">
+          <div class="kpi"><b id="k-ventas">2.840 €</b><span>Ventas del día</span></div>
+          <div class="kpi"><b id="k-margen">31 %</b><span>Margen real</span></div>
+          <div class="kpi"><b id="k-pedidos">64</b><span>Pedidos y tickets</span></div>
+        </div>
+        <div class="campanas paso" data-p="campanas">
+          <div class="rotulo">Retorno por campaña</div>
+          <div class="campana"><span>Asados de fin de semana</span><div class="barra"><i class="verde" data-w="88%"></i></div><em>× 3,1</em></div>
+          <div class="campana"><span>Navidad anticipada</span><div class="barra"><i class="roja" data-w="14%"></i></div><em>× 0,4</em></div>
+        </div>
+        <div class="alerta ambar paso" data-p="balanza"><span><span class="tag">Desvío</span>18 kg de lomo vendidos en mostrador sin reflejo en la contabilidad.</span></div>
+        <div class="chat">
+          <div class="burbuja pregunta paso" data-p="pregunta"><span class="mic" aria-hidden="true"></span>¿Cuánto vendimos esta semana?</div>
+          <div class="burbuja respuesta paso" data-p="respuesta">
+            <span>18.420 € en los últimos 7 días, un 12 % más. El sábado fue el mejor día.</span>
+            <div class="grafico" aria-label="Ventas de los últimos 7 días">
+              <div><i data-h="41"></i>X</div><div><i data-h="52"></i>J</div><div><i data-h="74"></i>V</div><div><i data-h="100"></i>S</div><div><i data-h="58"></i>D</div><div><i data-h="38"></i>L</div><div class="hoy"><i data-h="45"></i>M</div>
+            </div>
+          </div>
+        </div>
+        <div class="alerta roja paso" data-p="alerta"><span><span class="tag">Propuesta</span>Pausar «Navidad anticipada».</span><button class="btn-pausar" id="pausar" type="button">Pausar campaña</button></div>
+        <div class="cierre paso" data-p="cierre">El agente propone. El dueño decide. Nosotros lo acompañamos.</div>
+      </div>
+    </div>
+
+    <div class="telefono" id="telefono" aria-hidden="true">
+      <div class="pantalla">
+        <div class="hora">7:00</div>
+        <div class="fecha-tel">miércoles</div>
+        <div class="aviso"><span class="de"><span>PRO CORP · Cockpit</span><span>ahora</span></span><b>Cierre de ayer: 2.840 €</b><span>Margen 31 % · 64 pedidos · 2 avisos</span></div>
+      </div>
+    </div>
+    <svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3l7 17 2.2-7.2L20 10.6z" fill="#ffffff" stroke="#111111" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </section>
+  <p class="ilustrativo">Animación ilustrativa: las cifras no son de un cliente real.</p>
+
+  <section class="guion">
+    <h2>Guion de la animación</h2>
+    <ol>
+      <li>Antes: cada parte del negocio aparece por separado, apagada, con su dato atrasado; el último cruce es de hace 3 días.</li>
+      <li>«Los unimos»: se levanta el cockpit en el centro, las rutas se encienden y los datos viajan desde cada parte.</li>
+      <li>A las 7:00 llega al móvil el cierre del día anterior; las furgonetas de pedidos siguen saliendo.</li>
+      <li>El cockpit muestra ventas, margen y retorno; la valla publicitaria enseña qué campaña vende.</li>
+      <li>La balanza se marca en ámbar: 18 kg sin factura.</li>
+      <li>El dueño pregunta por voz y el asistente responde con el gráfico de la semana.</li>
+      <li>El agente propone pausar la campaña; el dueño pulsa y la valla se apaga. Después, cualquiera puede explorar la escena.</li>
+    </ol>
+  </section>
+</main>
+
+<script>if (new URLSearchParams(location.search).has("embebido")) document.documentElement.classList.add("embebido"); if (new URLSearchParams(location.search).has("limpio")) document.documentElement.classList.add("limpio");</script>
+<script src="cues.js"></script>
+<script>
+(() => {
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s) => document.querySelector(s);
+  const NS = "http://www.w3.org/2000/svg";
+  const svg = $("#escena"), mundo = $("#mundo"), escenario = $("#escenario");
+
+  // ── Proyección isométrica ──
+  const T = 40;
+  const iso = (x, y, z = 0) => [(x - y) * T * 0.866, (x + y) * T * 0.5 - z * T];
+  svg.setAttribute("viewBox", "-345 -140 715 560");
+  const el = (tag, attrs, parent) => {
+    const e = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+    (parent || svg).appendChild(e); return e;
+  };
+  const pts = (arr) => arr.map((p) => iso(...p).map((n) => n.toFixed(1)).join(",")).join(" ");
+  function caja(g, x, y, z, w, d, h, [top, left, right]) {
+    el("polygon", { points: pts([[x, y + d, z], [x + w, y + d, z], [x + w, y + d, z + h], [x, y + d, z + h]]), fill: left }, g);
+    el("polygon", { points: pts([[x + w, y, z], [x + w, y + d, z], [x + w, y + d, z + h], [x + w, y, z + h]]), fill: right }, g);
+    el("polygon", { points: pts([[x, y, z + h], [x + w, y, z + h], [x + w, y + d, z + h], [x, y + d, z + h]]), fill: top }, g);
+  }
+  function etiqueta(g, x, y, z, texto, sub) {
+    const [px, py] = iso(x, y, z);
+    const e = el("g", { class: "etiqueta", transform: `translate(${px.toFixed(1)},${py.toFixed(1)})` }, g);
+    const ancho = Math.max(texto.length * 6.6, (sub || "").length * 5.4) + 16;
+    el("rect", { x: -ancho / 2, y: sub ? -30 : -20, width: ancho, height: sub ? 30 : 20, rx: 6 }, e);
+    el("text", { x: 0, y: sub ? -17 : -6, "text-anchor": "middle" }, e).textContent = texto;
+    if (sub) el("text", { class: "sub", x: 0, y: -5, "text-anchor": "middle" }, e).textContent = sub;
+  }
+
+  // Suelo y carretera
+  const suelo = el("g", {});
+  el("polygon", { points: pts([[0, 0, 0], [10, 0, 0], [10, 9, 0], [0, 9, 0]]), fill: "#172233" }, suelo);
+  for (let i = 1; i < 10; i++) el("line", { x1: iso(i, 0)[0], y1: iso(i, 0)[1], x2: iso(i, 9)[0], y2: iso(i, 9)[1], stroke: "#1d2a3e", "stroke-width": 1 }, suelo);
+  for (let j = 1; j < 9; j++) el("line", { x1: iso(0, j)[0], y1: iso(0, j)[1], x2: iso(10, j)[0], y2: iso(10, j)[1], stroke: "#1d2a3e", "stroke-width": 1 }, suelo);
+  el("polygon", { points: pts([[0.6, 2.95, 0], [10, 2.95, 0], [10, 3.45, 0], [0.6, 3.45, 0]]), fill: "#24324a" }, suelo);
+
+  // Rutas de datos hacia el cockpit
+  const CENTRO = [7.1, 7.1];
+  const ORIGENES = [[2.0, 2.85], [3.45, 6.7], [7.8, 2.95], [8.4, 4.6]];
+  const rutas = ORIGENES.map((o) => {
+    const [x0, y0] = iso(o[0], o[1], 0.02), [x1, y1] = iso(CENTRO[0], CENTRO[1], 0.02);
+    el("line", { class: "ruta", x1: x0, y1: y0, x2: x1, y2: y1 }, suelo);
+    return [o, CENTRO];
+  });
+
+  // Objetos (orden de pintado de atrás hacia delante)
+  const OBJ = {};
+  function objeto(id, nombre, dibujar, ancla) {
+    const g = el("g", { class: "obj", tabindex: "0", role: "button", "aria-label": nombre, "data-id": id });
+    dibujar(g); OBJ[id] = { g, ancla }; return g;
+  }
+  objeto("oficina", "Contabilidad", (g) => {
+    caja(g, 6.6, 0.8, 0, 2.4, 2, 1.9, ["#d9dee6", "#aab4c2", "#8c98aa"]);
+    for (let i = 0; i < 3; i++) caja(g, 6.9 + i * 0.7, 2.79, 0.7, 0.45, 0.02, 0.6, ["#7fb3e6", "#7fb3e6", "#7fb3e6"]);
+    etiqueta(g, 7.8, 1.8, 2.3, "Contabilidad", "Holded o QuickBooks");
+  }, [7.8, 1.8, 2.3]);
+  objeto("tienda", "Tienda online", (g) => {
+    caja(g, 0.8, 0.8, 0, 2.6, 2, 1.5, ["#e3e8ef", "#b6c0cd", "#97a3b4"]);
+    caja(g, 1.4, 2.79, 0, 1.2, 0.02, 0.9, ["#5b6b82", "#5b6b82", "#5b6b82"]);
+    caja(g, 0.8, 0.8, 1.5, 2.6, 2, 0.12, ["#bd2c2f", "#a32428", "#8a1e22"]);
+    etiqueta(g, 2.1, 1.8, 2.0, "Tienda online", "PrestaShop");
+  }, [2.1, 1.8, 2.0]);
+  const furgonetas = el("g", {});
+  const torre = el("g", { class: "torre abajo" });
+  objeto("cockpit", "Cockpit de gestión", (g) => {
+    torre.appendChild(g);
+    caja(g, 6.2, 6.2, 0, 1.8, 1.8, 2.3, ["#2a3b57", "#1c2a40", "#16223a"]);
+    el("polygon", { class: "pantalla-torre", points: pts([[6.4, 8.01, 0.45], [7.8, 8.01, 0.45], [7.8, 8.01, 2.0], [6.4, 8.01, 2.0]]) }, g);
+    // la pantalla mira hacia abajo a la izquierda: el texto se inclina con ella (pendiente isométrica de 30°)
+    const [cx, cy] = iso(7.1, 8.01, 1.2);
+    el("text", { id: "torre-cifra", x: 0, y: 0, "text-anchor": "middle", "dominant-baseline": "middle", fill: "#ffffff", "font-size": "12", "font-weight": "700", "font-family": "Montserrat, sans-serif", transform: `translate(${cx.toFixed(1)},${cy.toFixed(1)}) skewY(30)` }, g).textContent = "";
+    etiqueta(g, 7.1, 7.1, 2.75, "Cockpit", "cierre a las 7:00");
+  }, [7.1, 7.1, 2.75]);
+  svg.appendChild(torre);
+  objeto("carniceria", "Carnicería y balanza", (g) => {
+    caja(g, 0.8, 5.6, 0, 2.6, 2.2, 1.3, ["#e8e2da", "#c2b7a8", "#a3978a"]);
+    caja(g, 0.8, 7.8, 1.0, 2.6, 0.5, 0.08, ["#ffffff", "#bd2c2f", "#bd2c2f"]);
+    caja(g, 1.2, 7.81, 0, 1.6, 0.02, 0.8, ["#f4d9a6", "#f4d9a6", "#f4d9a6"]);
+    caja(g, 1.6, 8.1, 0, 1.2, 0.45, 0.55, ["#d6dbe2", "#9aa4b1", "#7d8796"]);
+    caja(g, 2.0, 8.2, 0.55, 0.4, 0.25, 0.12, ["#ffffff", "#c7ccd3", "#aeb4bd"]);
+    etiqueta(g, 2.1, 6.7, 1.8, "Balanza", "ventas en mostrador");
+  }, [2.2, 8.3, 0.9]);
+  objeto("valla", "Publicidad en Meta", (g) => {
+    caja(g, 8.75, 3.9, 0, 0.12, 0.12, 1.2, ["#56637a", "#56637a", "#3e4a5e"]);
+    caja(g, 8.75, 5.3, 0, 0.12, 0.12, 1.2, ["#56637a", "#56637a", "#3e4a5e"]);
+    caja(g, 8.6, 3.7, 1.2, 0.2, 2.0, 1.3, ["#3e4a5e", "#2c3647", "#3e4a5e"]);
+    el("polygon", { id: "valla-cara", class: "valla-cara", fill: "#bd2c2f", points: pts([[8.81, 3.8, 1.3], [8.81, 5.6, 1.3], [8.81, 5.6, 2.4], [8.81, 3.8, 2.4]]) }, g);
+    etiqueta(g, 8.7, 4.7, 2.9, "Publicidad", "Meta");
+  }, [8.7, 4.7, 2.4]);
+  // El dueño
+  const duenio = el("g", { "aria-hidden": "true" });
+  { const [x, y] = iso(8.7, 7.0, 0); el("ellipse", { cx: x, cy: y, rx: 9, ry: 4, fill: "rgba(0,0,0,.35)" }, duenio); el("rect", { x: x - 7, y: y - 30, width: 14, height: 28, rx: 7, fill: "#e8edf3" }, duenio); el("circle", { cx: x, cy: y - 37, r: 7, fill: "#f2c9a1" }, duenio); }
+
+  // Furgonetas de pedidos por la carretera
+  function furgoneta() {
+    const g = el("g", {}, furgonetas);
+    caja(g, 0, 0, 0, 0.7, 0.4, 0.4, ["#ffffff", "#c9d1dc", "#aab4c2"]);
+    caja(g, 0.55, 0, 0.05, 0.15, 0.4, 0.28, ["#7fb3e6", "#7fb3e6", "#7fb3e6"]);
+    return g;
+  }
+  const vans = [furgoneta(), furgoneta(), furgoneta()];
+  // la carretera pasa por delante de la tienda y de la oficina y por detrás del cockpit
+  svg.insertBefore(furgonetas, torre);
+
+  // Partículas de datos
+  const particulas = rutas.map(() => el("circle", { r: 4, fill: "#e5656a", opacity: 0 }));
+  svg.appendChild(OBJ.carniceria.g); svg.appendChild(OBJ.valla.g); svg.appendChild(torre); svg.appendChild(duenio);
+  particulas.forEach((p) => svg.appendChild(p));
+
+  function bucleEscena(t) {
+    const vivo = mundo.classList.contains("vivo") && !reduce;
+    vans.forEach((g, i) => {
+      const f = ((t / 7000) + i / 3) % 1, x = 3.4 + f * 6.8;
+      const [px, py] = iso(x, 3.0, 0);
+      g.setAttribute("transform", `translate(${px.toFixed(1)},${py.toFixed(1)})`);
+      g.setAttribute("opacity", f > .9 ? ((1 - f) * 10).toFixed(2) : f < .05 ? (f * 20).toFixed(2) : 1);
+    });
+    particulas.forEach((p, i) => {
+      const f = ((t / 1600) + i * 0.27) % 1;
+      const [a, b] = rutas[i];
+      const [px, py] = iso(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, 0.15);
+      p.setAttribute("cx", px.toFixed(1)); p.setAttribute("cy", py.toFixed(1));
+      p.setAttribute("opacity", vivo ? Math.min(1, Math.sin(Math.PI * f) * 2).toFixed(2) : 0);
+    });
+    requestAnimationFrame(bucleEscena);
+  }
+  requestAnimationFrame(bucleEscena);
+
+  // ── Posición en pantalla de un punto de la escena (para globos, fichas y cursor) ──
+  function enPantalla([x, y, z], dentro = mundo) {
+    const [px, py] = iso(x, y, z);
+    const m = svg.getScreenCTM(), r = dentro.getBoundingClientRect();
+    const p = svg.createSVGPoint(); p.x = px; p.y = py;
+    const s = p.matrixTransform(m);
+    return [s.x - r.left, s.y - r.top];
+  }
+  const GLOBOS = {
+    "g-0": [3.4, 1.0, 1.4], "g-1": [0.9, 7.3, 1.1], "g-2": [9.0, 1.0, 1.6], "g-3": [9.4, 5.6, 1.4],
+    "g-retraso": [6.0, 5.6, 0.6], "g-balanza": OBJ.carniceria.ancla, "g-valla": [8.7, 4.7, 3.5], "g-duenio": [8.7, 7.0, 1.5],
+  };
+  function colocarGlobos() {
+    for (const [id, a] of Object.entries(GLOBOS)) { const [x, y] = enPantalla(a); const g = document.getElementById(id); g.style.left = x + "px"; g.style.top = y + "px"; }
+  }
+  new ResizeObserver(colocarGlobos).observe(mundo);
+  addEventListener("resize", colocarGlobos);
+  colocarGlobos();
+  const globo = (id, ver) => document.getElementById(id).classList.toggle("ver", ver);
+
+  // ── Fichas al pulsar ──
+  const FICHAS = {
+    tienda: ["Tienda online", "1.710 €", "38 pedidos ayer · ticket medio 45 €. Los pedidos salen solos hacia el cockpit."],
+    carniceria: ["Balanza del mostrador", "1.130 €", "26 tickets ayer. 18 kg de lomo sin reflejo en la contabilidad: revisar."],
+    oficina: ["Contabilidad", "31 % de margen", "Margen real tras compras y gastos del día. 2 facturas de proveedor por registrar."],
+    valla: ["Publicidad en Meta", "× 3,1 y × 0,4", "«Asados de fin de semana» vende tres veces lo que cuesta; «Navidad anticipada», menos de la mitad."],
+    cockpit: ["Cockpit de gestión", "2.840 €", "Une los cuatro sistemas. Cierre diario a las 7:00, avisos y asistente por voz."],
+  };
+  const ficha = $("#ficha");
+  function abrirFicha(id) {
+    const [t, c, p] = FICHAS[id];
+    ficha.innerHTML = `<h3>${t}</h3><span class="cifra">${c}</span><p>${p}</p><button type="button">Cerrar</button>`;
+    ficha.hidden = false;
+    const [x, y] = enPantalla(OBJ[id].ancla);
+    const r = mundo.getBoundingClientRect();
+    const w = ficha.offsetWidth, h = ficha.offsetHeight;
+    ficha.style.left = Math.min(Math.max(8, x - w / 2), r.width - w - 8) + "px";
+    ficha.style.top = Math.min(Math.max(8, y - h - 14), r.height - h - 8) + "px";
+    ficha.querySelector("button").addEventListener("click", () => (ficha.hidden = true));
+    $("#pista").style.opacity = 0;
+  }
+  Object.entries(OBJ).forEach(([id, { g }]) => {
+    g.addEventListener("click", (e) => { e.stopPropagation(); abrirFicha(id); });
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirFicha(id); } });
+  });
+  mundo.addEventListener("click", () => (ficha.hidden = true));
+
+  // ── Línea de tiempo (misma locución y tiempos que la opción 1) ──
+  const C = Object.assign({ duracion: 40.5, cab: 12.5, movil: 16.0, kpis: 18.2, campanas: 20.9, balanza: 25.3, pregunta: 30.0, grafico: 34.1, alerta: 35.5, decision: 38.5 }, window.CUES || {},
+    (() => { try { return JSON.parse(new URLSearchParams(location.search).get("cues") || "{}"); } catch { return {}; } })());   // tiempos a medida (vídeo)
+  let timers = [];
+  const at = (t, fn) => timers.push(setTimeout(fn, Math.max(0, t * 1000)));
+  const paso = (k) => document.querySelector(`[data-p="${k}"]`);
+  const mostrar = (k) => paso(k).classList.remove("oculto");
+  const barras = [...document.querySelectorAll(".barra i")];
+  const columnas = [...document.querySelectorAll(".grafico i")];
+  const alturaColumna = (c) => (c.style.height = `calc((100% - 1.4em) * ${c.dataset.h / 100})`);
+  const pausar = $("#pausar"), cursor = $("#cursor"), telefono = $("#telefono");
+  const torreCifra = document.getElementById("torre-cifra");
+  const ORDEN = ["tienda", "carniceria", "oficina", "valla"];
+  const fmt = (n, suf) => n.toLocaleString("es-ES", { useGrouping: "always" }) + suf;
+  function contar(e, fin, suf, dur = 1100) {
+    const t0 = performance.now();
+    const tick = (t) => { const p = Math.min(1, Math.max(0, (t - t0) / dur)); e.textContent = fmt(Math.round(fin * (1 - Math.pow(1 - p, 3))), suf); if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  function campaniaPausada(si) {
+    document.getElementById("valla-cara").setAttribute("fill", si ? "#3a4456" : "#bd2c2f");
+    pausar.textContent = si ? "Pausada por el dueño" : "Pausar campaña";
+    pausar.classList.toggle("hecho", si);
+  }
+  pausar.addEventListener("click", () => campaniaPausada(true));
+
+  function estadoFinal() {
+    timers.forEach(clearTimeout); timers = [];
+    Object.values(OBJ).forEach(({ g }) => g.classList.remove("off"));
+    torre.classList.remove("abajo"); mundo.classList.add("vivo");
+    document.querySelectorAll(".paso").forEach((p) => p.classList.remove("oculto"));
+    barras.forEach((b) => (b.style.width = b.dataset.w)); columnas.forEach(alturaColumna);
+    document.querySelectorAll(".globo").forEach((g) => g.classList.remove("ver"));
+    telefono.classList.remove("ver"); cursor.style.opacity = 0;
+    torreCifra.textContent = "2.840 €";
+    campaniaPausada(true);
+  }
+  function reiniciar() {
+    timers.forEach(clearTimeout); timers = [];
+    ficha.hidden = true;
+    ORDEN.forEach((k) => OBJ[k].g.classList.add("off"));
+    torre.classList.add("abajo"); mundo.classList.remove("vivo");
+    document.querySelectorAll(".paso").forEach((p) => p.classList.add("oculto"));
+    barras.forEach((b) => (b.style.width = 0)); columnas.forEach((c) => (c.style.height = 0));
+    document.querySelectorAll(".globo").forEach((g) => g.classList.remove("ver"));
+    telefono.classList.remove("ver"); cursor.style.opacity = 0;
+    torreCifra.textContent = "";
+    campaniaPausada(false);
+    colocarGlobos();
+  }
+  function moverCursorAlBoton() {
+    const s = escenario.getBoundingClientRect(), b = pausar.getBoundingClientRect();
+    const x0 = s.width * 0.5, y0 = s.height * 0.95;
+    cursor.style.left = x0 + "px"; cursor.style.top = y0 + "px"; cursor.style.transform = "translate(0,0)"; cursor.style.opacity = 1;
+    const x1 = b.left - s.left + b.width / 2, y1 = b.top - s.top + b.height / 2;
+    requestAnimationFrame(() => requestAnimationFrame(() => (cursor.style.transform = `translate(${x1 - x0}px, ${y1 - y0}px)`)));
+  }
+
+  function reproducir(bucle = true) {
+    if (reduce) { estadoFinal(); return; }
+    reiniciar();
+    (C.fuentes || [2.4, 4.0, 5.2, 6.8]).forEach((t, i) => at(t, () => { OBJ[ORDEN[i]].g.classList.remove("off"); globo("g-" + i, true); }));
+    at(C.retraso ?? C.cab - 4.2, () => globo("g-retraso", true));
+    at(C.cab - 0.9, () => {
+      ["g-0", "g-1", "g-2", "g-3", "g-retraso"].forEach((g) => globo(g, false));
+      torre.classList.remove("abajo"); mundo.classList.add("vivo");
+    });
+    at(C.cab, () => mostrar("cab"));
+    at(C.movil - 0.6, () => telefono.classList.add("ver"));
+    at(C.kpis + 1.2, () => telefono.classList.remove("ver"));
+    at(C.kpis, () => { mostrar("kpis"); contar($("#k-ventas"), 2840, " €"); contar($("#k-margen"), 31, " %"); contar($("#k-pedidos"), 64, ""); contar(torreCifra, 2840, " €"); });
+    at(C.campanas, () => { mostrar("campanas"); setTimeout(() => barras.forEach((b) => (b.style.width = b.dataset.w)), 150); });
+    at(C.balanza, () => { mostrar("balanza"); globo("g-balanza", true); });
+    at(C.pregunta - 0.3, () => globo("g-duenio", true));
+    at(C.pregunta, () => mostrar("pregunta"));
+    at(C.pregunta + 2.0, () => { mostrar("respuesta"); globo("g-duenio", false); });
+    at(C.grafico - 1.0, () => columnas.forEach((c, i) => setTimeout(() => alturaColumna(c), i * 110)));
+    at(C.alerta, () => { mostrar("alerta"); globo("g-balanza", false); globo("g-valla", true); });
+    at(C.decision - 1.3, moverCursorAlBoton);
+    at(C.decision + 0.3, () => { campaniaPausada(true); globo("g-valla", false); });
+    at(C.decision + 1.0, () => { cursor.style.opacity = 0; mostrar("cierre"); $("#pista").style.opacity = 1; });
+    if (bucle) at(C.duracion + 8, () => reproducir(true));
+  }
+
+  estadoFinal();
+  // Suelta, arranca sola; incrustada (?embebido), espera a que la página que la contiene llame a iniciarGemelo()
+  let iniciado = false;
+  window.iniciarGemelo = () => { if (iniciado || reduce) return; iniciado = true; reproducir(true); };
+  if (!document.documentElement.classList.contains("embebido")) setTimeout(window.iniciarGemelo, 1800);
+  // Incrustada: la página que la contiene ordena empezar por postMessage y recibe la altura,
+  // sin tocar el documento del iframe (así funciona también abriendo el archivo sin servidor).
+  addEventListener("message", (e) => { if (e.data && e.data.tipo === "gemelo-iniciar") window.iniciarGemelo(); });
+  if (parent !== window) {
+    const avisarAltura = () => parent.postMessage({ tipo: "gemelo-altura", altura: document.documentElement.scrollHeight }, "*");
+    new ResizeObserver(avisarAltura).observe(document.body); avisarAltura();
+  }
+
+  // ── Voz y pantalla completa ──
+  const btn = $("#escuchar"), estado = $("#estado"), voz = $("#voz");
+  voz.addEventListener("playing", () => { if (voz.currentTime < 0.3) reproducir(false); });
+  voz.addEventListener("ended", () => (btn.textContent = "Reproducir con voz"));
+  voz.addEventListener("error", () => (estado.textContent = "No se encontró el audio (voz.mp3)."));
+  btn.addEventListener("click", () => {
+    if (!voz.paused) { voz.pause(); voz.currentTime = 0; btn.textContent = "Reproducir con voz"; estadoFinal(); return; }
+    timers.forEach(clearTimeout); timers = [];
+    voz.currentTime = 0; btn.textContent = "Detener";
+    voz.play().catch(() => { btn.textContent = "Reproducir con voz"; estado.textContent = "El navegador no dejó reproducir el audio."; });
+  });
+  const completa = $("#completa");
+  if (!escenario.requestFullscreen) completa.hidden = true;
+  completa.addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else escenario.requestFullscreen().catch(() => (estado.textContent = "Este navegador no permite pantalla completa."));
+  });
+  document.addEventListener("fullscreenchange", () => {
+    completa.textContent = document.fullscreenElement ? "Salir de pantalla completa" : "Pantalla completa";
+    setTimeout(colocarGlobos, 60);
+  });
+})();
+</script>
+</html>

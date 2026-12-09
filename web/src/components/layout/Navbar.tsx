@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { LINEAS } from '@/lib/como-te-ayudamos';
 import { useLanguage } from '@/context/LanguageContext';
 
 // Bandera circular del país que representa cada idioma (ES → Colombia, PT → Brasil)
@@ -66,6 +67,18 @@ const Navbar = () => {
         document.addEventListener('click', close);
         return () => document.removeEventListener('click', close);
     }, [solOpen]);
+
+    // Desplegable «¿Cómo te ayudamos?»: mismo patrón que SOLUTIONS
+    const [helpOpen, setHelpOpen] = useState(false);
+    const helpRef = React.useRef<HTMLDivElement>(null);
+    useEffect(() => {
+        if (!helpOpen) return;
+        const close = (e: MouseEvent | TouchEvent) => {
+            if (helpRef.current && !helpRef.current.contains(e.target as Node)) setHelpOpen(false);
+        };
+        document.addEventListener('click', close);
+        return () => document.removeEventListener('click', close);
+    }, [helpOpen]);
     const [scrolled, setScrolled] = useState(false);
     const { lang, toggleLang, t } = useLanguage();
     const pathname = usePathname();
@@ -114,7 +127,11 @@ const Navbar = () => {
                 { name: t('nav.sol.ils'), href: '/legal-solutions#innovative-legal' },
             ],
         },
+        // Propuesta de Lina Díaz (Estrategia 2027, 2026-12-04): tercer pilar sin sub-áreas
+        { name: t('nav.automations'), href: '/automatizaciones', children: [] as { name: string; href: string }[] },
     ];
+    // «¿Cómo te ayudamos?»: líneas de servicio (lib/como-te-ayudamos.ts)
+    const helpLines = LINEAS.map((l) => ({ name: l.menu[lang] ?? l.menu.es, href: `/como-te-ayudamos/${l.slug}`, icon: l.icon }));
     const linksAfter = [
         { name: t('nav.projects'), href: '/projects' },
         { name: t('nav.blog'), href: '/blog' },
@@ -166,18 +183,18 @@ const Navbar = () => {
         <nav className="sticky top-0 z-50 w-full border-b border-surface-border/50 bg-background-dark/80 backdrop-blur-xl supports-[backdrop-filter]:bg-background-dark/60">
             <div className="flex h-20 items-center justify-between px-4 md:px-10 max-w-[1440px] mx-auto w-full">
                 {/* Logo */}
-                <Link href="/" className="flex items-center">
-                    <Image src="/brand/Logo_PCP_Business_Engineering.png" alt="PRO CORP" width={160} height={28} className="h-10 w-auto object-contain" priority />
+                <Link href="/" className="flex shrink-0 items-center">
+                    <Image src="/brand/Logo_PCP_Business_Engineering.png" alt="PRO CORP" width={160} height={28} className="h-8 2xl:h-10 w-auto object-contain" priority />
                 </Link>
 
                 {/* Desktop Nav */}
-                <div className="hidden lg:flex items-center gap-8">
+                <div className="hidden xl:flex items-center gap-5 2xl:gap-8">
                     {linksBefore.map((link) => (
                         <Link
                             key={link.href}
                             href={link.href}
                             onClick={scrollTopAfterNav}
-                            className={`text-sm font-semibold uppercase tracking-wide transition-colors ${isActive(link.href)
+                            className={`whitespace-nowrap text-[13px] 2xl:text-sm font-semibold uppercase tracking-wide transition-colors ${isActive(link.href)
                                     ? 'text-white text-shadow-sm'
                                     : 'text-gray-400 hover:text-white'
                                 }`}
@@ -191,7 +208,7 @@ const Navbar = () => {
                             type="button"
                             aria-expanded={solOpen}
                             onClick={() => setSolOpen((v) => !v)}
-                            className={`flex items-center gap-1 text-sm font-semibold uppercase tracking-wide transition-colors ${solutionGroups.some((g) => isActive(g.href))
+                            className={`flex items-center gap-1 whitespace-nowrap text-[13px] 2xl:text-sm font-semibold uppercase tracking-wide transition-colors ${solutionGroups.some((g) => isActive(g.href))
                                     ? 'text-white text-shadow-sm'
                                     : 'text-gray-400 group-hover:text-white'
                                 }`}
@@ -231,12 +248,45 @@ const Navbar = () => {
                             </div>
                         </div>
                     </div>
+                    {/* ¿CÓMO TE AYUDAMOS?: desplegable con las líneas de servicio */}
+                    <div ref={helpRef} className="relative group">
+                        <button
+                            type="button"
+                            aria-expanded={helpOpen}
+                            onClick={() => setHelpOpen((v) => !v)}
+                            className={`flex items-center gap-1 whitespace-nowrap text-[13px] 2xl:text-sm font-semibold uppercase tracking-wide transition-colors ${isActive('/como-te-ayudamos')
+                                    ? 'text-white text-shadow-sm'
+                                    : 'text-gray-400 group-hover:text-white'
+                                }`}
+                        >
+                            {t('nav.help')}
+                            <span className={`material-symbols-outlined text-base leading-none transition-transform group-hover:rotate-180 ${helpOpen ? 'rotate-180' : ''}`}>expand_more</span>
+                        </button>
+                        <div className={`absolute left-1/2 top-full -translate-x-1/2 pt-4 transition-all duration-200 ${helpOpen
+                                ? 'visible opacity-100'
+                                : 'invisible opacity-0 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100'
+                            }`}>
+                            <div className="min-w-[300px] rounded-xl border border-surface-border bg-background-dark/95 p-2 shadow-2xl backdrop-blur-xl">
+                                {helpLines.map((l) => (
+                                    <Link
+                                        key={l.href}
+                                        href={l.href}
+                                        onClick={() => { setHelpOpen(false); scrollTopAfterNav(); }}
+                                        className={`flex items-center gap-3 rounded-lg px-4 py-2.5 text-sm font-bold tracking-wide text-white transition-colors hover:bg-surface-dark ${isActive(l.href) ? 'bg-surface-dark' : ''}`}
+                                    >
+                                        <span className="material-symbols-outlined text-[20px] text-primary-light">{l.icon}</span>
+                                        {l.name}
+                                    </Link>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
                     {linksAfter.map((link) => (
                         <Link
                             key={link.href}
                             href={link.href}
                             onClick={scrollTopAfterNav}
-                            className={`text-sm font-semibold uppercase tracking-wide transition-colors ${isActive(link.href)
+                            className={`whitespace-nowrap text-[13px] 2xl:text-sm font-semibold uppercase tracking-wide transition-colors ${isActive(link.href)
                                     ? 'text-white text-shadow-sm'
                                     : 'text-gray-400 hover:text-white'
                                 }`}
@@ -247,7 +297,7 @@ const Navbar = () => {
                 </div>
 
                 {/* Right side: CTA + Lang + Mobile */}
-                <div className="flex items-center gap-4">
+                <div className="flex items-center gap-3 2xl:gap-4">
                     <button
                         onClick={toggleLang}
                         className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.2em] border border-surface-border rounded-lg px-3 py-1.5 text-gray-400 hover:text-white hover:border-primary/50 hover:bg-surface-dark transition-all"
@@ -264,7 +314,7 @@ const Navbar = () => {
                         <span className="truncate">{t('nav.login')}</span>
                     </a>
                     <button
-                        className="lg:hidden text-white p-1 rounded-md focus-visible:ring-2 focus-visible:ring-primary"
+                        className="xl:hidden text-white p-1 rounded-md focus-visible:ring-2 focus-visible:ring-primary"
                         onClick={() => setIsOpen(!isOpen)}
                         aria-expanded={isOpen}
                         aria-label={isOpen ? 'Close menu' : 'Open menu'}
@@ -281,7 +331,7 @@ const Navbar = () => {
                         initial={{ opacity: 0, y: -20 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: -20 }}
-                        className="fixed inset-0 top-20 z-40 bg-background-dark h-screen flex flex-col p-8 lg:hidden"
+                        className="fixed inset-0 top-20 z-40 bg-background-dark h-screen flex flex-col p-8 xl:hidden"
                     >
                         <div className="flex flex-col space-y-4 mt-8">
                             {linksBefore.map((link) => (
@@ -309,7 +359,7 @@ const Navbar = () => {
                                             >
                                                 {group.name}
                                             </Link>
-                                            <div className="mt-2 flex flex-col space-y-2 border-l border-surface-border/60 pl-4">
+                                            {group.children.length > 0 && <div className="mt-2 flex flex-col space-y-2 border-l border-surface-border/60 pl-4">
                                                 {group.children.map((child) => (
                                                     <Link
                                                         key={child.href}
@@ -320,8 +370,24 @@ const Navbar = () => {
                                                         {child.name}
                                                     </Link>
                                                 ))}
-                                            </div>
+                                            </div>}
                                         </div>
+                                    ))}
+                                </div>
+                            </div>
+                            {/* ¿CÓMO TE AYUDAMOS?: grupo con las líneas de servicio */}
+                            <div>
+                                <p className="font-condensed text-lg font-semibold uppercase tracking-wide text-gray-500">{t('nav.help')}</p>
+                                <div className="mt-3 flex flex-col space-y-3 border-l border-surface-border pl-4">
+                                    {helpLines.map((l) => (
+                                        <Link
+                                            key={l.href}
+                                            href={l.href}
+                                            onClick={() => { setIsOpen(false); scrollTopAfterNav(); }}
+                                            className={`font-condensed text-lg font-semibold tracking-wide transition-colors ${isActive(l.href) ? 'text-primary' : 'text-white hover:text-primary'}`}
+                                        >
+                                            {l.name}
+                                        </Link>
                                     ))}
                                 </div>
                             </div>

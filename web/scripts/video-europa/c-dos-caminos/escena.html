@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Video · Dos amigos, dos caminos (PRO CORP Europa 2027)</title>
+<!--
+  Escena del video «Dos amigos, dos caminos» (línea Estudia y reside en España).
+  Pantalla dividida: Andrés improvisa (izquierda) y Camila planifica con PRO CORP (derecha).
+  Todo es SVG dibujado a mano en el estilo isométrico de la web. render(t) dibuja el segundo t
+  (determinista). Abrir en Chrome = vista en vivo sin audio. MP4: node render.mjs (ver README.md).
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Outfit:wght@500;700;800;900&display=block" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#0B1522;overflow:hidden}
+  svg{display:block;width:1920px;height:1080px;font-family:Inter,system-ui,sans-serif}
+</style>
+<script src="timeline.js"></script>
+</head>
+<body>
+<svg id="v" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// ───────────────────────── utilidades ─────────────────────────
+const TLX = window.TL;
+const SC = id => TLX.escenas.find(e => e.id === id);
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, p) => a + (b - a) * p;
+const prog = (t, a, d) => clamp((t - a) / d);
+const eo = p => 1 - Math.pow(1 - p, 3);
+const eio = p => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+const back = p => { const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); };
+const f = n => Math.round(n * 10) / 10;
+const hash = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+// Momento (s) en que la voz dice el fragmento `frag` de la escena `id`.
+const wt = (id, frag) => { const s = SC(id); const i = s.texto.indexOf(frag); return s.voz + (s.vozFin - s.voz) * Math.max(0, i) / s.texto.length; };
+// Aparece/desaparece con fundido
+const vis = (t, a, b = 1e9, fi = .5, fo = .5) => Math.min(prog(t, a, fi), 1 - prog(t, b, fo));
+
+// ───────────────────────── isométrico (igual que el local de la web) ─────────────────────────
+const U = 40, OX = 0, OY = 0;
+const P = (x, y, z) => [OX + (x - y) * U * .866, OY + (x + y) * U * .5 - z * U];
+const pt = p => f(p[0]) + ',' + f(p[1]);
+const T = (t, l, r, s) => ({ t, l, r, s });
+const ROJO = T('#E04555', '#9E0C1D', '#6b0a15', '#fda4af');
+const GRIS = T('#334155', '#1f2937', '#111827', '#475569');
+const CLARO = T('#e2e8f0', '#94a3b8', '#64748b', '#f8fafc');
+const OSCURO = T('#1e293b', '#0f172a', '#0b1220', '#334155');
+const MADERA = T('#a16207', '#713f12', '#5a320e', '#ca8a04');
+const BARRA = T('#57351c', '#3b2412', '#2c1a0d', '#7c4a24');
+const SILLA = T('#7c2d12', '#5a1f0b', '#431407', '#9a3412');
+const PARED = T('#334155', '#1a2436', '#141d2d', '#2b3a52');
+const ACERO = T('#94a3b8', '#64748b', '#475569', '#cbd5e1');
+const MACETA = T('#57534e', '#44403c', '#292524', '#78716c');
+const BEIGE = T('#d6d3d1', '#a8a29e', '#78716c', '#e7e5e4');
+const PANT = T('#334155', '#1e293b', '#0f172a', '#475569');
+
+function caja(x, y, z, w, d, h, t, op = 1) {
+  return `<g opacity="${op}" stroke="${t.s}" stroke-width=".8" stroke-linejoin="round">
+<polygon points="${pt(P(x, y + d, z + h))} ${pt(P(x + w, y + d, z + h))} ${pt(P(x + w, y + d, z))} ${pt(P(x, y + d, z))}" fill="${t.l}"/>
+<polygon points="${pt(P(x + w, y, z + h))} ${pt(P(x + w, y + d, z + h))} ${pt(P(x + w, y + d, z))} ${pt(P(x + w, y, z))}" fill="${t.r}"/>
+<polygon points="${pt(P(x, y, z + h))} ${pt(P(x + w, y, z + h))} ${pt(P(x + w, y + d, z + h))} ${pt(P(x, y + d, z + h))}" fill="${t.t}"/></g>`;
+}
+const caraY = (x, y, z, w, h, fill, op = 1, ex = '') => `<polygon points="${pt(P(x, y, z + h))} ${pt(P(x + w, y, z + h))} ${pt(P(x + w, y, z))} ${pt(P(x, y, z))}" fill="${fill}" opacity="${op}" ${ex}/>`;
+const caraX = (x, y, z, w, h, fill, op = 1, ex = '') => `<polygon points="${pt(P(x, y, z + h))} ${pt(P(x, y + w, z + h))} ${pt(P(x, y + w, z))} ${pt(P(x, y, z))}" fill="${fill}" opacity="${op}" ${ex}/>`;
+const suelo = (x, y, z, w, d, fill, op = 1) => `<polygon points="${pt(P(x, y, z))} ${pt(P(x + w, y, z))} ${pt(P(x + w, y + d, z))} ${pt(P(x, y + d, z))}" fill="${fill}" opacity="${op}"/>`;
+function textoY(x, y, z, txt, size, fill, weight = 800, ls = 2) {
+  const p = P(x, y, z);
+  return `<text transform="matrix(.866 .5 0 1 ${f(p[0])} ${f(p[1])})" font-size="${size}" fill="${fill}" font-weight="${weight}" letter-spacing="${ls}" font-family="Outfit">${txt}</text>`;
+}
+// Cae desde arriba con muelle (dz en unidades iso)
+function cae(svg, t, at, alto = 3) {
+  if (t < at) return '';
+  const p = prog(t, at, .75);
+  const dz = (1 - back(p)) * alto;
+  return `<g transform="translate(0 ${f(-dz * U)})" opacity="${f(clamp(p * 5))}">${svg}</g>`;
+}
+function polvo(t, at, x, y) {
+  const p = prog(t, at + .45, .7); if (p <= 0 || p >= 1) return '';
+  const c = P(x, y, .3);
+  return `<ellipse cx="${f(c[0])}" cy="${f(c[1])}" rx="${f(20 + 50 * eo(p))}" ry="${f(8 + 20 * eo(p))}" fill="none" stroke="#fff" stroke-width="2" opacity="${f(.5 * (1 - p))}"/>`;
+}
+// punto sobre una curva cuadrática (para pedidos y monedas)
+function curva(a, b, alto, p) {
+  const c = [(a[0] + b[0]) / 2, Math.min(a[1], b[1]) - alto];
+  const q = 1 - p;
+  return [q * q * a[0] + 2 * q * p * c[0] + p * p * b[0], q * q * a[1] + 2 * q * p * c[1] + p * p * b[1]];
+}
+function chip(x, y, txt, color, op = 1, sc = 1) {
+  const w = txt.length * 8.6 + 30;
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})" opacity="${f(op)}"><rect x="${f(-w / 2)}" y="-17" width="${f(w)}" height="30" rx="15" fill="#0B1522" stroke="${color}" stroke-width="2"/><circle cx="${f(-w / 2 + 14)}" cy="-2" r="4.5" fill="${color}"/><text x="${f(7)}" y="4" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">${txt}</text></g>`;
+}
+function burbuja(x, y, txt, color, op = 1, sc = 1) {
+  return `<g transform="translate(${f(x)} ${f(y)}) scale(${f(sc)})" opacity="${f(op)}"><path d="M-22 -50 h44 a10 10 0 0 1 10 10 v24 a10 10 0 0 1 -10 10 h-14 l-8 10 l-8 -10 h-14 a10 10 0 0 1 -10 -10 v-24 a10 10 0 0 1 10 -10z" fill="#fff" stroke="${color}" stroke-width="2.5"/><text y="-21" text-anchor="middle" font-size="26" font-weight="900" fill="${color}" font-family="Outfit">${txt}</text></g>`;
+}
+
+
+// ───────────────────────── paletas propias ─────────────────────────
+const CALI = T('#3f8a4c', '#24572f', '#183d20', '#56a463');
+const ESP = T('#b7794a', '#7c4a26', '#5a3519', '#cf9465');
+const AGUA = '#0c4a6e';
+const ANDRES_C = '#f59e0b', CAMILA_C = '#E04555', VERDE = '#22c55e';
+
+// ───────────────────────── mini personajes ─────────────────────────
+function mini(x, y, cfg, t, extra = {}) {
+  const z0 = .02 + (extra.salto || 0);
+  const bob = Math.sin(t * 3 + cfg.fase) * .015;
+  let s = `<ellipse cx="${f(P(x, y, 0)[0])}" cy="${f(P(x, y, 0)[1])}" rx="15" ry="7" fill="#000" opacity=".35"/>`;
+  if (cfg.mochila) s += caja(x - .32, y - .12, z0 + .55 + bob, .14, .24, .42, T('#475569', '#334155', '#1e293b', '#64748b'));
+  s += caja(x - .14, y - .08, z0, .11, .16, .5, PANT);
+  s += caja(x + .03, y - .08, z0, .11, .16, .5, PANT);
+  s += caja(x - .2, y - .13, z0 + .5 + bob, .4, .26, .55, cfg.torso);
+  const h = P(x, y, z0 + 1.32 + bob);
+  const hom = P(x + .2, y, z0 + .98 + bob), homI = P(x - .2, y, z0 + .98 + bob);
+  const arriba = extra.brazo || 0;
+  const mano = [hom[0] + 10 + 6 * arriba, hom[1] + lerp(24, -34, arriba)];
+  s += `<line x1="${f(homI[0])}" y1="${f(homI[1])}" x2="${f(homI[0] - 8)}" y2="${f(homI[1] + 24)}" stroke="${cfg.torso.l}" stroke-width="7" stroke-linecap="round"/>`;
+  s += `<line x1="${f(hom[0])}" y1="${f(hom[1])}" x2="${f(mano[0])}" y2="${f(mano[1])}" stroke="${cfg.torso.r}" stroke-width="7" stroke-linecap="round"/><circle cx="${f(mano[0])}" cy="${f(mano[1])}" r="4.5" fill="${cfg.piel}"/>`;
+  if (cfg.larga) s += `<path d="M${f(h[0] - 13)} ${f(h[1] - 2)} q-3 22 2 30 h22 q5 -8 2 -30z" fill="${cfg.pelo}"/>`;
+  s += `<circle cx="${f(h[0])}" cy="${f(h[1])}" r="12" fill="${cfg.piel}"/>`;
+  if (cfg.rizos) for (let i = 0; i < 6; i++) { const a = Math.PI * (1.05 + i * .18); s += `<circle cx="${f(h[0] + Math.cos(a) * 10)}" cy="${f(h[1] - 2 + Math.sin(a) * 10)}" r="5.5" fill="${cfg.pelo}"/>`; }
+  else s += `<path d="M${f(h[0] - 13)} ${f(h[1] + 1)} a13 13 0 0 1 26 0 q-8 -9 -26 0z" fill="${cfg.pelo}"/>`;
+  return s;
+}
+const MINI_A = { torso: T('#0d9488', '#0f766e', '#115e59', '#2dd4bf'), piel: '#c68c5a', pelo: '#1c1410', rizos: true, mochila: true, fase: 0 };
+const MINI_C = { torso: T('#E04555', '#b91c33', '#8f1428', '#fda4af'), piel: '#e0a77c', pelo: '#3b1d10', larga: true, fase: 1.3 };
+
+// ───────────────────────── bustos (personajes grandes) ─────────────────────────
+// (0,0) = base del busto. mood: neutral | feliz | preocupado | sorpresa | pensativo
+function busto(cfg, t, mood, acc = {}) {
+  const resp = Math.sin(t * 2.1 + cfg.fase) * 3;
+  const tilt = mood === 'feliz' ? Math.sin(t * 2.4 + cfg.fase) * 3 : mood === 'preocupado' ? -2 + Math.sin(t * 1.1) * 1 : Math.sin(t * 1.2 + cfg.fase) * 1.5;
+  const bp = (t + cfg.fase) % 3.8; const parp = bp < .14 ? Math.abs(bp - .07) / .07 : 1;
+  let abre = { sorpresa: 1.3, pensativo: .8 }[mood] ?? 1; abre *= parp;
+  const mira = acc.mira ?? 0;
+  let s = `<ellipse cx="0" cy="4" rx="250" ry="26" fill="#000" opacity=".35"/>`;
+  // pelo largo por detrás (Camila)
+  let tras = '';
+  if (cfg.estilo === 'larga') tras = `<path d="M-128 -400 Q-140 -530 0 -528 Q140 -530 128 -400 L150 -250 Q120 -205 80 -232 L-80 -232 Q-120 -205 -150 -250Z" fill="${cfg.pelo}"/>`;
+  // cuerpo
+  s += `<g transform="translate(0 ${f(resp)}) rotate(${f(tilt * .3)} 0 -300)">${tras}</g>`;
+  s += `<path d="M-235 0 Q-235 -205 -80 -252 L80 -252 Q235 -205 235 0Z" fill="${cfg.ropa}"/>`;
+  if (cfg.capucha) {
+    s += `<path d="M-120 -240 Q0 -200 120 -240 Q110 -280 0 -282 Q-110 -280 -120 -240Z" fill="${cfg.ropa2}"/>`;
+    s += `<path d="M-34 -222 l-6 92 M34 -222 l6 92" stroke="#e2e8f0" stroke-width="7" stroke-linecap="round"/><circle cx="-40" cy="-126" r="7" fill="#e2e8f0"/><circle cx="40" cy="-126" r="7" fill="#e2e8f0"/>`;
+    s += `<path d="M-120 -96 h240" stroke="${cfg.ropa2}" stroke-width="5" opacity=".6"/>`;
+    s += `<path d="M-196 -150 Q-170 -232 -112 -246 L-96 -230 Q-150 -210 -168 -120Z M196 -150 Q170 -232 112 -246 L96 -230 Q150 -210 168 -120Z" fill="#334155"/>`;
+  }
+  if (cfg.blazer) {
+    s += `<path d="M-70 -250 L0 -120 L70 -250Z" fill="#fff"/>`;
+    s += `<path d="M-80 -252 L-8 -130 L-50 -60 L-112 -240Z M80 -252 L8 -130 L50 -60 L112 -240Z" fill="${cfg.ropa2}"/>`;
+    s += `<circle cx="0" cy="-84" r="8" fill="${cfg.ropa2}"/><circle cx="0" cy="-44" r="8" fill="${cfg.ropa2}"/>`;
+    s += `<path d="M-40 -238 Q0 -206 40 -238" fill="none" stroke="#fbbf24" stroke-width="4"/><circle cx="0" cy="-214" r="7" fill="#fbbf24"/>`;
+  }
+  const nx = cfg.etiquetaDer ? 120 : -120;
+  if (!(acc.papeles || acc.carpeta || acc.tie)) s += `<rect x="${nx - 52}" y="-205" width="104" height="30" rx="6" fill="#fff"/><text x="${nx}" y="-184" text-anchor="middle" font-size="16" font-weight="800" fill="${cfg.colEtq}" letter-spacing="1.5">${cfg.nombre}</text>`;
+  // cabeza
+  let c = `<rect x="-40" y="-300" width="80" height="62" rx="20" fill="${cfg.pielS}"/>`;
+  c += `<circle cx="-100" cy="-372" r="22" fill="${cfg.pielS}"/><circle cx="100" cy="-372" r="22" fill="${cfg.pielS}"/>`;
+  if (cfg.aretes) c += `<circle cx="-104" cy="-344" r="8" fill="#fbbf24"/><circle cx="104" cy="-344" r="8" fill="#fbbf24"/>`;
+  c += `<ellipse cx="0" cy="-380" rx="100" ry="116" fill="${cfg.piel}"/>`;
+  if (cfg.estilo === 'rizos') {
+    c += `<path d="M-104 -380 Q-110 -470 0 -478 Q110 -470 104 -380 Q96 -430 0 -440 Q-96 -430 -104 -380Z" fill="${cfg.pelo}"/>`;
+    const rz = [[-96, -420, 30], [-74, -462, 34], [-36, -488, 36], [6, -496, 36], [46, -484, 35], [80, -456, 32], [100, -418, 28], [-50, -446, 30], [-6, -458, 30], [38, -452, 30], [-108, -392, 20], [110, -390, 20]];
+    for (const [x, y, r] of rz) c += `<circle cx="${x}" cy="${y}" r="${r}" fill="${cfg.pelo}"/>`;
+    for (const [x, y, r] of rz.slice(0, 7)) c += `<circle cx="${x - 6}" cy="${y - 8}" r="${f(r * .35)}" fill="#3a2a20" opacity=".6"/>`;
+  } else {
+    c += `<path d="M-106 -380 Q-114 -512 4 -512 Q116 -508 108 -384 Q96 -452 40 -470 Q-20 -420 -106 -380Z" fill="${cfg.pelo}"/>`;
+    c += `<path d="M-30 -478 Q-60 -440 -98 -410" stroke="#5b2d17" stroke-width="5" fill="none" opacity=".6"/>`;
+  }
+  // cejas
+  const ceja = { neutral: [-432, -436, -440], feliz: [-434, -438, -452], preocupado: [-424, -452, -444], sorpresa: [-450, -456, -462], pensativo: [-430, -440, -446] }[mood];
+  for (const sg of [-1, 1]) c += `<path d="M${sg * 64} ${ceja[0]} Q${sg * 42} ${ceja[2]} ${sg * 18} ${ceja[1]}" fill="none" stroke="${cfg.ceja}" stroke-width="${cfg.estilo === 'larga' ? 7 : 9}" stroke-linecap="round"/>`;
+  // ojos
+  const mY = mood === 'pensativo' ? -4 : 0;
+  for (const sg of [-1, 1]) {
+    c += `<ellipse cx="${sg * 40}" cy="-396" rx="19" ry="${f(15 * abre + .5)}" fill="#fff"/>`;
+    if (abre > .2) c += `<circle cx="${f(sg * 40 + mira * 7)}" cy="${-395 + mY}" r="${f(Math.min(9, 9 * abre + 1))}" fill="#1c1917"/><circle cx="${f(sg * 40 + mira * 7 + 3)}" cy="${-399 + mY}" r="2.5" fill="#fff" opacity="${abre > .6 ? 1 : 0}"/>`;
+    if (cfg.pestanas && abre > .3) c += `<path d="M${sg * 58} -404 l${sg * 9} -7 M${sg * 54} -409 l${sg * 6} -9" stroke="#1c1917" stroke-width="3.5" stroke-linecap="round"/>`;
+  }
+  c += `<path d="M0 -388 Q-14 -352 -4 -346 Q4 -342 12 -348" fill="none" stroke="${cfg.pielS}" stroke-width="6" stroke-linecap="round"/>`;
+  const lab = cfg.labios || '#7f1d1d';
+  const bocas = {
+    neutral: `<path d="M-30 -318 Q0 -304 30 -318" fill="none" stroke="${lab}" stroke-width="7" stroke-linecap="round"/>`,
+    pensativo: `<path d="M-22 -314 Q6 -318 26 -322" fill="none" stroke="${lab}" stroke-width="7" stroke-linecap="round"/>`,
+    preocupado: `<path d="M-26 -308 Q0 -320 26 -308" fill="none" stroke="${lab}" stroke-width="7" stroke-linecap="round"/>`,
+    sorpresa: `<ellipse cx="0" cy="-312" rx="16" ry="${f(20 + Math.sin(t * 6) * 2)}" fill="#7f1d1d"/>`,
+    feliz: `<path d="M-42 -324 Q0 -270 42 -324 Q0 -306 -42 -324Z" fill="#7f1d1d"/><path d="M-34 -320 Q0 -310 34 -320 L30 -312 Q0 -304 -30 -312Z" fill="#fff"/>`,
+  };
+  c += bocas[mood];
+  if (mood === 'feliz' || cfg.rubor) c += `<ellipse cx="-70" cy="-345" rx="18" ry="10" fill="#f87171" opacity="${mood === 'feliz' ? .35 : .18}"/><ellipse cx="70" cy="-345" rx="18" ry="10" fill="#f87171" opacity="${mood === 'feliz' ? .35 : .18}"/>`;
+  if (mood === 'pensativo') c += `<g transform="translate(${cfg.etiquetaDer ? -150 : 150} -500)">${[0, 1, 2].map(i => `<circle cx="${i * 18 * (cfg.etiquetaDer ? -1 : 1)}" cy="${-i * 16}" r="${5 + i * 3}" fill="#e2e8f0" opacity="${f(.5 + .5 * Math.sin(t * 3 - i))}"/>`).join('')}</g>`;
+  s += `<g transform="translate(0 ${f(resp)}) rotate(${f(tilt)} 0 -300)">${c}</g>`;
+  // brazos y manos
+  const brazos = (hx, hy) => `<path d="M-200 -40 Q-190 -120 ${-hx} ${hy}" stroke="${cfg.ropa}" stroke-width="44" fill="none" stroke-linecap="round"/><path d="M200 -40 Q190 -120 ${hx} ${hy}" stroke="${cfg.ropa}" stroke-width="44" fill="none" stroke-linecap="round"/>`;
+  const manos = (hx, hy) => `<circle cx="${-hx}" cy="${hy}" r="28" fill="${cfg.piel}"/><circle cx="${hx}" cy="${hy}" r="28" fill="${cfg.piel}"/>`;
+  if (acc.saluda) {
+    const a = Math.sin(t * 7) * 16, sx = cfg.etiquetaDer ? 1 : -1;
+    s += `<g transform="scale(${sx} 1) rotate(${f(a)} 170 -210)"><path d="M170 -210 Q250 -260 262 -400" stroke="${cfg.ropa}" stroke-width="46" fill="none" stroke-linecap="round"/><circle cx="262" cy="-420" r="32" fill="${cfg.piel}"/><rect x="236" y="-470" width="16" height="40" rx="8" fill="${cfg.piel}"/><rect x="256" y="-478" width="16" height="44" rx="8" fill="${cfg.piel}"/><rect x="276" y="-470" width="16" height="40" rx="8" fill="${cfg.piel}"/></g>`;
+  }
+  if (acc.papeles) {
+    s += brazos(118, -150);
+    const cae2 = acc.papeles;
+    for (let i = 0; i < 3; i++) {
+      const r = -14 + i * 13 + Math.sin(t * 2 + i) * 3;
+      s += `<g transform="rotate(${f(r)} 0 -150)"><rect x="-84" y="-250" width="150" height="190" rx="6" fill="${['#fff7ed', '#f8fafc', '#fefce8'][i]}" stroke="#cbd5e1" stroke-width="3"/>${[0, 1, 2, 3].map(k => `<line x1="-64" x2="${f(40 - hash(i * 4 + k) * 50)}" y1="${-220 + k * 26}" y2="${-220 + k * 26}" stroke="#94a3b8" stroke-width="5"/>`).join('')}</g>`;
+    }
+    if (cae2 > 0) { const q = (t * .9) % 1; s += `<g transform="translate(${f(150 + q * 170)} ${f(-250 + q * 140)}) rotate(${f(q * 200)})" opacity="${f(1 - q)}"><rect x="-34" y="-44" width="68" height="88" rx="5" fill="#fff" stroke="#cbd5e1" stroke-width="3"/><line x1="-20" x2="18" y1="-20" y2="-20" stroke="#94a3b8" stroke-width="4"/><line x1="-20" x2="10" y1="0" y2="0" stroke="#94a3b8" stroke-width="4"/></g>`; }
+    s += manos(118, -150);
+  }
+  if (acc.carpeta) {
+    s += brazos(122, -140);
+    s += `<g transform="rotate(-4 0 -160)"><rect x="-128" y="-250" width="256" height="176" rx="14" fill="#CE1026"/><rect x="-128" y="-250" width="256" height="40" rx="14" fill="#9E0C1D"/><text x="0" y="-222" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="22" fill="#fff" letter-spacing="3">PRO CORP</text><text x="0" y="-178" text-anchor="middle" font-size="17" font-weight="700" fill="#fecdd3">PLAN EUROPA 2027</text>${[0, 1, 2].map(k => `<circle cx="-92" cy="${-146 + k * 26}" r="9" fill="#fff"/><path d="M-97 ${-146 + k * 26} l4 4 l7 -8" stroke="#16a34a" stroke-width="3" fill="none"/><rect x="-74" y="${-151 + k * 26}" width="${150 - k * 22}" height="10" rx="5" fill="#fecdd3"/>`).join('')}</g>`;
+    s += manos(122, -140);
+  }
+  if (acc.tie) {
+    s += brazos(126, -150);
+    s += `<g transform="rotate(-5 0 -160)"><rect x="-134" y="-246" width="268" height="168" rx="16" fill="#f8fafc" stroke="#94a3b8" stroke-width="4"/><rect x="-134" y="-246" width="268" height="38" rx="16" fill="#1d4ed8"/><text x="-116" y="-220" font-size="16" font-weight="900" fill="#fff" letter-spacing="1.5">TIE · RESIDENCIA</text><rect x="-112" y="-194" width="74" height="92" rx="8" fill="#fde68a"/><circle cx="-75" cy="-162" r="20" fill="${cfg.piel}"/><path d="M-100 -110 q25 -34 50 0z" fill="${cfg.ropa}"/>${[0, 1, 2].map(k => `<rect x="-20" y="${-186 + k * 26}" width="${126 - k * 20}" height="11" rx="5" fill="#cbd5e1"/>`).join('')}</g>`;
+    s += manos(126, -150);
+  }
+  return s;
+}
+const ANDRES = { nombre: 'ANDRÉS', colEtq: '#b45309', ropa: '#0f766e', ropa2: '#115e59', piel: '#c68c5a', pielS: '#ab7343', pelo: '#1c1410', ceja: '#1c1410', estilo: 'rizos', capucha: true, fase: 0 };
+const CAMILA = { nombre: 'CAMILA', colEtq: '#9E0C1D', ropa: '#CE1026', ropa2: '#9E0C1D', piel: '#e0a77c', pielS: '#c98d60', pelo: '#3b1d10', ceja: '#3b1d10', estilo: 'larga', blazer: true, aretes: true, pestanas: true, labios: '#9f1239', rubor: true, etiquetaDer: true, fase: 1.9 };
+
+// ───────────────────────── el tablero de cada camino ─────────────────────────
+// Cali (delante, abajo-izquierda) → océano → España (detrás, arriba-derecha)
+const PCALI = [2, 9.6], PESP = [2, 2.3];
+function bandera(x, y, z, t, sc = 1) {
+  const b = P(x, y, 0), a = P(x, y, z);
+  let s = `<line x1="${f(b[0])}" y1="${f(b[1])}" x2="${f(a[0])}" y2="${f(a[1])}" stroke="#e2e8f0" stroke-width="3"/>`;
+  const w = 46 * sc, h = 30 * sc; let pts = [], pts2 = [];
+  for (let i = 0; i <= 8; i++) { const u = i / 8; const dy = Math.sin(t * 5 - u * 4) * 3 * u * sc; pts.push([a[0] + u * w, a[1] + dy]); pts2.push([a[0] + u * w, a[1] + h + dy]); }
+  const fr = (k0, k1, col) => { const top = pts.map(p => [p[0], p[1] + h * k0]), bot = pts.map(p => [p[0], p[1] + h * k1]); return `<polygon points="${top.map(pt).join(' ')} ${bot.reverse().map(pt).join(' ')}" fill="${col}"/>`; };
+  return s + fr(0, .25, '#c60b1e') + fr(.25, .75, '#ffc400') + fr(.75, 1, '#c60b1e');
+}
+function palmera(x, y, t) {
+  const b = P(x, y, 0), a = P(x, y, 2);
+  let s = `<path d="M${f(b[0])} ${f(b[1])} Q${f(b[0] + 10)} ${f((a[1] + b[1]) / 2)} ${f(a[0])} ${f(a[1])}" stroke="#7c4a26" stroke-width="6" fill="none"/>`;
+  for (let i = 0; i < 5; i++) { const ang = -2.6 + i * .9 + Math.sin(t * 1.6 + i) * .06; s += `<path d="M${f(a[0])} ${f(a[1])} q${f(Math.cos(ang) * 30)} ${f(Math.sin(ang) * 30 - 8)} ${f(Math.cos(ang) * 46)} ${f(Math.sin(ang) * 46 + 10)}" stroke="#16a34a" stroke-width="7" fill="none" stroke-linecap="round"/>`; }
+  return s;
+}
+function islaEsp(t) {
+  let s = caja(0, 0, -.5, 4, 3.6, .5, ESP);
+  s += suelo(1.62, 1.8, .001, .76, 1.8, '#e7d3b0', .85);
+  s += textoY(.25, 3.6, -.42, 'ESPAÑA', 13, '#fde68a', 900, 3);
+  // universidad
+  s += caja(.3, .25, 0, 2.4, 1.3, 1.45, BEIGE);
+  for (let i = 0; i < 5; i++) s += caraY(.45 + i * .45, 1.551, .05, .16, 1.2, '#fafaf9', .95);
+  s += caja(.2, .15, 1.45, 2.6, 1.5, .16, ROJO);
+  const ap = P(1.5, 1.6, 1.61), al = P(.25, 1.6, 1.61), ar = P(2.75, 1.6, 1.61), tp = P(1.5, 1.6, 2.2);
+  s += `<polygon points="${pt(al)} ${pt(ar)} ${pt(tp)}" fill="#9E0C1D" stroke="#fda4af" stroke-width=".8"/>`;
+  s += caraY(1.25, 1.552, 0, .5, .75, '#57351c');
+  s += bandera(3.4, .7, 2.9, t, .9);
+  return s;
+}
+function islaCali(t) {
+  let s = caja(0, 7.4, -.5, 4, 3.6, .5, CALI);
+  s += suelo(1.62, 7.4, .001, .76, 2.6, '#d9c9a0', .8);
+  s += textoY(.25, 11, -.42, 'CALI', 13, '#bbf7d0', 900, 3);
+  // casa
+  s += caja(.3, 7.7, 0, 1.3, 1.1, .95, CLARO);
+  s += caja(.22, 7.62, .95, 1.46, 1.26, .14, T('#ea580c', '#c2410c', '#9a3412', '#fdba74'));
+  s += caraY(.75, 8.801, 0, .32, .58, '#7c2d12');
+  s += caraY(.38, 8.802, .45, .28, .28, '#7dd3fc', .8);
+  s += palmera(3.5, 7.9, t);
+  // mesa de trabajo
+  s += caja(2.75, 9.0, 0, .85, .55, .55, MADERA);
+  s += palmera(.45, 10.5, t + 1);
+  return s;
+}
+function oceano(t) {
+  let s = suelo(-.6, 3.0, -.45, 5.2, 4.9, AGUA, .95);
+  for (let i = 0; i < 7; i++) {
+    const y = 3.4 + i * .65, q = (t * .25 + i * .3) % 1;
+    const a = P(-.2 + q * .8, y, -.44), b = P(1.6 + q * .8, y, -.44), c2 = P(2.4 + q * .5, y, -.44), d = P(4.2, y, -.44);
+    s += `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="#38bdf8" stroke-width="2" opacity=".35"/><line x1="${f(c2[0])}" y1="${f(c2[1])}" x2="${f(d[0])}" y2="${f(d[1])}" stroke="#38bdf8" stroke-width="2" opacity=".2"/>`;
+  }
+  return s;
+}
+function avion(t, a, b, t0, col) {
+  const p = prog(t, t0, 2.4); if (p <= 0 || p >= 1) return '';
+  const e = eio(p), c = curva(a, b, 150, e), c2 = curva(a, b, 150, Math.min(1, e + .01));
+  const ang = Math.atan2(c2[1] - c[1], c2[0] - c[0]) * 180 / Math.PI;
+  let s = '';
+  for (let k = 1; k < 14; k++) { const q = e - k * .02; if (q < 0) break; const cc = curva(a, b, 150, q); s += `<circle cx="${f(cc[0])}" cy="${f(cc[1])}" r="${f(3.2 - k * .2)}" fill="#fff" opacity="${f(.5 - k * .035)}"/>`; }
+  const sc = 1 + Math.sin(p * Math.PI) * .5;
+  s += `<g transform="translate(${f(c[0])} ${f(c[1])}) rotate(${f(ang)}) scale(${f(sc)})"><path d="M-24 -3 L16 -4 Q28 0 16 4 L-24 3Z" fill="#fff"/><path d="M-2 -3 L-12 -22 L-4 -22 L10 -3Z M-2 3 L-12 22 L-4 22 L10 3Z" fill="#e2e8f0"/><path d="M-22 -2 L-28 -11 L-23 -11 L-15 -2Z" fill="${col}"/></g>`;
+  return s;
+}
+// Anillo de progreso alrededor de la isla de España (Camila)
+function anilloIsla(p, col) {
+  const pts = [P(-.15, -.15, 0), P(4.15, -.15, 0), P(4.15, 3.75, 0), P(-.15, 3.75, 0)];
+  const L = [0, 1, 2, 3].reduce((a, i) => a + Math.hypot(pts[(i + 1) % 4][0] - pts[i][0], pts[(i + 1) % 4][1] - pts[i][1]), 0);
+  return `<polygon points="${pts.map(pt).join(' ')}" fill="none" stroke="${col}" stroke-width="2" opacity=".2"/><polygon points="${pts.map(pt).join(' ')}" fill="none" stroke="${col}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${f(L * p)} ${f(L)}"/>`;
+}
+function papelesVolando(t, at, origen, n, alcance) {
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const a0 = at + i * .18; if (t < a0) continue;
+    const ciclo = ((t - a0) / 2.2) % 1;
+    const ini = origen, fin = [origen[0] + (hash(i) - .5) * alcance, origen[1] + 40 + hash(i + 9) * 50];
+    const c = curva(ini, fin, 70 + hash(i + 3) * 50, eo(ciclo));
+    const rot = ciclo * (200 + hash(i) * 300) * (i % 2 ? 1 : -1);
+    s += `<g transform="translate(${f(c[0])} ${f(c[1])}) rotate(${f(rot)})" opacity="${f(Math.min(1, (1 - ciclo) * 3))}"><rect x="-9" y="-12" width="18" height="24" fill="#fff" stroke="#cbd5e1"/><line x1="-5" x2="5" y1="-5" y2="-5" stroke="#94a3b8" stroke-width="2"/><line x1="-5" x2="3" y1="1" y2="1" stroke="#94a3b8" stroke-width="2"/></g>`;
+  }
+  return s;
+}
+
+// ───────────────────────── render ─────────────────────────
+function render(t) {
+  const S = {}; for (const e of TLX.escenas) S[e.id] = e;
+  const { s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s11 } = S;
+  const tSplit = s2.start + .2;               // empieza la pantalla dividida
+  const tUne = s10.start;                     // se une de nuevo
+  const tVuelo = s6.voz + .3;                 // despegan los dos aviones
+  const tAterr = tVuelo + 2.4;
+  const mIni = tAterr + .4, mFin = s9.voz + .9; // el reloj de meses corre 0 → 24
+  const meses = Math.floor(24 * prog(t, mIni, mFin - mIni));
+  const split = eio(prog(t, tSplit, 1.5)) * (1 - eio(prog(t, tUne, 1.4)));
+
+  let out = `<defs><radialGradient id="bg" cx="50%" cy="40%" r="85%"><stop offset="0" stop-color="#16243a"/><stop offset=".6" stop-color="#0B1522"/><stop offset="1" stop-color="#070d16"/></radialGradient>
+<radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#CE1026" stop-opacity=".55"/><stop offset="1" stop-color="#CE1026" stop-opacity="0"/></radialGradient>
+<radialGradient id="haloA" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f59e0b" stop-opacity=".35"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+<radialGradient id="haloV" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#22c55e" stop-opacity=".35"/><stop offset="1" stop-color="#22c55e" stop-opacity="0"/></radialGradient>
+<clipPath id="cpA"><rect x="0" y="196" width="958" height="884"/></clipPath><clipPath id="cpC"><rect x="962" y="196" width="958" height="884"/></clipPath>
+<linearGradient id="div" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".15" stop-color="#fff" stop-opacity=".9"/><stop offset=".85" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>`;
+  out += `<rect width="1920" height="1080" fill="url(#bg)"/>`;
+  for (let i = 0; i < 46; i++) { const x = hash(i) * 1920, y = ((hash(i + 50) * 1080 - t * (8 + hash(i + 7) * 14)) % 1080 + 1080) % 1080; out += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(1 + hash(i + 3) * 1.6)}" fill="#fff" opacity="${f(.06 + hash(i + 4) * .12)}"/>`; }
+  // tintes de cada mitad
+  if (split > 0) {
+    out += `<rect x="0" width="960" height="1080" fill="#f59e0b" opacity="${f(.035 * split)}"/><rect x="960" width="960" height="1080" fill="#E04555" opacity="${f(.045 * split)}"/>`;
+    out += `<ellipse cx="480" cy="470" rx="440" ry="300" fill="url(#haloA)" opacity="${f(split * .7)}"/><ellipse cx="1440" cy="470" rx="440" ry="300" fill="url(#halo)" opacity="${f(split * .45)}"/>`;
+  }
+
+  // ── s1: el sueño compartido ──
+  const oIntro = Math.min(prog(t, .6, .8), 1 - prog(t, tSplit - .1, .7));
+  if (oIntro > 0) {
+    const u = t;
+    const p = eo(prog(u, 2.2, .9));
+    out += `<g opacity="${f(oIntro)}">`;
+    // burbujas de pensamiento que salen de las cabezas
+    for (let i = 0; i < 3; i++) { const q = eo(prog(u, 2 + i * .15, .4)); out += `<circle cx="${1240 + i * 46}" cy="${520 - i * 40}" r="${f((8 + i * 7) * q)}" fill="#e2e8f0" opacity=".85"/>`; }
+    out += `<g transform="translate(1530 420) scale(${f(.4 + .6 * back(p))})" opacity="${f(clamp(p * 3))}">`;
+    out += `<ellipse cx="0" cy="0" rx="330" ry="250" fill="#0f1b2d" stroke="#e2e8f0" stroke-width="4"/>`;
+    for (let i = 0; i < 12; i++) { const a = i / 12 * 6.283; out += `<circle cx="${f(Math.cos(a) * 318)}" cy="${f(Math.sin(a) * 238)}" r="${f(38 + hash(i) * 14)}" fill="#0f1b2d" stroke="#e2e8f0" stroke-width="4"/>`; }
+    out += `<ellipse cx="0" cy="0" rx="326" ry="246" fill="#0f1b2d"/>`;
+    out += `<g transform="translate(-20 -70) scale(1.2)">${islaEsp(t)}</g>`;
+    // birrete que flota
+    const by = Math.sin(t * 2) * 8;
+    out += `<g transform="translate(170 ${f(-130 + by)}) rotate(-10)"><polygon points="-46,0 0,-22 46,0 0,22" fill="#0B1522" stroke="#fbbf24" stroke-width="3"/><rect x="-24" y="4" width="48" height="22" rx="4" fill="#0B1522"/><path d="M30 2 q8 20 2 34" stroke="#fbbf24" stroke-width="3" fill="none"/><circle cx="32" cy="38" r="5" fill="#fbbf24"/></g>`;
+    out += `<text x="0" y="150" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="32" fill="#fff">Estudiar en España… y quedarse</text>`;
+    out += `</g>`;
+    // titular
+    const dy = (1 - eo(prog(u, .8, .7))) * 24;
+    out += `<g transform="translate(110 ${f(200 + dy)})" opacity="${f(eo(prog(u, .8, .7)))}"><rect x="0" y="-30" width="356" height="40" rx="20" fill="#f59e0b" opacity=".16"/><rect x="0" y="-30" width="356" height="40" rx="20" fill="none" stroke="#f59e0b" stroke-width="2"/><text x="22" y="-3" font-size="18" font-weight="800" letter-spacing="3" fill="#f59e0b">DOS AMIGOS, UN SUEÑO</text>
+<text x="0" y="66" font-family="Outfit" font-weight="800" font-size="56" fill="#fff">Camila y Andrés</text><text x="0" y="122" font-family="Outfit" font-weight="700" font-size="34" fill="#94a3b8">Amigos desde el colegio · Cali</text></g>`;
+    out += `</g>`;
+  }
+
+  // ── las dos mitades ──
+  const CAM = {
+    s2: [2, 6.0, 1.4], s3: [2.2, 9.1, 1.6], s4: [2.2, 9.1, 1.6], s5: [2.2, 9.1, 1.6], s6: [2, 6.0, 1.4],
+    s7: [2.2, 1.9, 1.6], s8: [2.2, 1.9, 1.6], s9: [2, 6.0, 1.2], s10: [2, 6.0, 1.2],
+  };
+  let cam = CAM.s2;
+  const orden = ['s2', 's3', 's4', 's5', 's6', 's7', 's8', 's9', 's10'];
+  for (let i = 1; i < orden.length; i++) {
+    const e = S[orden[i]]; const st = orden[i] === 's6' ? tVuelo - .4 : e.start - .2;
+    if (t < st) break;
+    const prev = CAM[orden[i - 1]], cur = CAM[orden[i]]; const p = eio(prog(t, st, orden[i] === 's6' ? 1.2 : 1.3));
+    cam = prev.map((v, j) => lerp(v, cur[j], p));
+  }
+  // en s6 la cámara se abre para ver el vuelo y después se acerca a España con s7
+  const activa = t < s3.start - .2 ? 'ambas' : t < s4.start - .2 ? 'A' : t < s6.start - .2 ? 'C' : t < s7.start - .2 ? 'ambas' : t < s8.start - .2 ? 'A' : t < s9.start - .2 ? 'C' : 'ambas';
+  const dimA = (t > s3.start - .2) ? vis(t, s4.start - .2, s6.start - .2, .5, .5) + vis(t, s8.start - .2, s9.start - .2, .5, .5) : 0;
+  const dimC = vis(t, s3.start - .2, s4.start - .2, .5, .5) + vis(t, s7.start - .2, s8.start - .2, .5, .5);
+
+  const mitad = (who) => {
+    const hx = who === 'A' ? 480 : 1440, hy = 470;
+    const [fx, fy, fs] = cam; const F = P(fx, fy, 0);
+    const rise = (1 - split) * 80;
+    let g = '';
+    g += oceano(t) + islaEsp(t);
+    // extras en España
+    if (who === 'C' && t > mIni - .2) g += anilloIsla(meses / 24, VERDE);
+    if (who === 'A' && t > s7.start) {
+      // calendario que pasa hojas y alarma
+      const c0 = P(PESP[0], PESP[1], 1); const c = [c0[0] + 74, c0[1] - 10]; const hoja = Math.floor((t - s7.start) * 2.5) % 12;
+      g += `<g transform="translate(${f(c[0])} ${f(c[1])})"><rect x="-26" y="-30" width="52" height="56" rx="6" fill="#fff" stroke="#94a3b8" stroke-width="2"/><rect x="-26" y="-30" width="52" height="16" rx="6" fill="#f59e0b"/><text y="16" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="22" fill="#0f172a">${['ENE', 'FEB', 'MAR', 'ABR', 'MAY', 'JUN', 'JUL', 'AGO', 'SEP', 'OCT', 'NOV', 'DIC'][hoja]}</text></g>`;
+    }
+    g += islaCali(t);
+    // mesa de Cali: papeles (Andrés) o carpeta PRO CORP (Camila)
+    if (who === 'A') {
+      g += caja(2.95, 9.1, .55, .4, .32, .12, T('#fff', '#e2e8f0', '#cbd5e1', '#fff'));
+      if (t > wt('s3', 'los papeles') - .3 && t < s6.start + .5) g += papelesVolando(t, wt('s3', 'los papeles') - .3, P(3.15, 9.25, .8), 7, 170);
+    } else {
+      const atF = wt('s5', 'solicitó') - .2;
+      if (t > atF) { g += cae(caja(2.9, 9.1, .55, .55, .38, .1, ROJO) + caraY(2.95, 9.481, .56, .45, .08, '#fff', .9), t, atF, 2.5); g += polvo(t, atF, 3.2, 9.3); }
+      if (t > s4.voz && t < s6.start) {
+        const o = vis(t, wt('s4', 'analizó'), s6.start - .3, .4, .4); const c = P(3.8, 8.6, 2.4);
+        for (let k = 0; k < 3; k++) { const r = ((t * .8 + k / 3) % 1); g += `<ellipse cx="${f(c[0])}" cy="${f(c[1] + 70)}" rx="${f(30 + r * 60)}" ry="${f(14 + r * 28)}" fill="none" stroke="#E04555" stroke-width="2" opacity="${f(o * (1 - r) * .8)}"/>`; }
+        g += `<g opacity="${f(o)}" transform="translate(${f(c[0])} ${f(c[1] + Math.sin(t * 2) * 4)})"><rect x="-58" y="-18" width="116" height="34" rx="17" fill="#0B1522" stroke="#E04555" stroke-width="2.5"/><text y="6" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="15" fill="#fff" letter-spacing="2">PRO CORP</text></g>`;
+      }
+    }
+    // la persona: en Cali hasta el vuelo, en España después
+    const cfg = who === 'A' ? MINI_A : MINI_C;
+    const enCali = t < tVuelo, enEsp = t > tAterr - .1;
+    const happy = who === 'C' ? (t > s8.start) : (t > tAterr && t < s7.voz + 2);
+    const salto = (who === 'C' && t > s9.voz && t < s9.end) ? Math.max(0, Math.sin((t - s9.voz) * 6)) * .2 : 0;
+    if (enCali) g += `<g opacity="${f(1 - prog(t, tVuelo - .3, .3))}">${mini(PCALI[0], PCALI[1], cfg, t)}</g>`;
+    if (enEsp) g += `<g opacity="${f(prog(t, tAterr - .1, .4))}">${mini(PESP[0], PESP[1], cfg, t, { brazo: happy ? .5 + .5 * Math.sin(t * 6) : 0, salto })}</g>`;
+    g += avion(t, P(PCALI[0], PCALI[1], 1.2), P(PESP[0], PESP[1], 1.2), tVuelo, who === 'A' ? ANDRES_C : CAMILA_C);
+    // burbujas sobre la persona
+    const bp = enCali ? P(PCALI[0], PCALI[1], 2) : P(PESP[0], PESP[1], 2);
+    if (who === 'A') {
+      if (t > wt('s3', 'los papeles') && t < s4.start) g += burbuja(bp[0], bp[1] + Math.sin(t * 4) * 3, '?', '#f59e0b', vis(t, wt('s3', 'los papeles'), s4.start - .3, .3, .3), .8);
+      if (t > s7.voz && t < s8.start) g += burbuja(bp[0], bp[1] + Math.sin(t * 5) * 3, wt('s7', 'Pero') > t ? '⏰' : '!', '#f59e0b', vis(t, s7.voz, s8.start - .3, .3, .3), .8);
+    } else {
+      if (t > wt('s4', 'analizó') && t < s6.start) g += burbuja(bp[0], bp[1] + Math.sin(t * 3) * 3, '✓', '#16a34a', vis(t, wt('s4', 'analizó'), s6.start - .3, .3, .3), .8);
+      if (t > s8.voz && t < s9.end) g += burbuja(bp[0], bp[1] + Math.sin(t * 3) * 3, '✓', '#16a34a', vis(t, s8.voz, s9.end - .3, .3, .3), .8);
+    }
+    const tr = `translate(${hx} ${f(hy + rise)}) scale(${f(fs)}) translate(${f(-F[0])} ${f(-F[1])})`;
+    const dim = who === 'A' ? dimA : dimC;
+    const fade9 = 1 - .85 * vis(t, s9.start, 1e9, .6, .5);
+    let s = `<g clip-path="url(#cp${who})" opacity="${f(split * fade9)}"><g transform="${tr}">${g}</g>`;
+    if (dim > 0) s += `<rect x="${who === 'A' ? 0 : 962}" width="958" height="1080" fill="#050a12" opacity="${f(clamp(dim) * .55)}"/>`;
+    s += `</g>`;
+    return s;
+  };
+  if (split > 0) out += mitad('A') + mitad('C');
+
+  // divisor
+  if (split > 0) {
+    const grow = eo(prog(t, tSplit, 1.2)) * (1 - eo(prog(t, tUne, 1.1)));
+    const y0 = 200, y1 = 200 + 880 * grow;
+    out += `<rect x="958" y="${y0}" width="4" height="${f(y1 - y0)}" fill="url(#div)"/>`;
+    for (let k = 0; k < 4; k++) { const q = (t * .35 + k / 4) % 1; out += `<circle cx="960" cy="${f(y0 + q * (y1 - y0))}" r="4" fill="#fff" opacity="${f(Math.sin(q * 3.14) * .8 * grow)}"/>`; }
+  }
+  // cabeceras de cada mitad
+  {
+    const o = Math.min(prog(t, wt('s2', 'dos caminos') - .2, .5), 1 - prog(t, tUne, .5));
+    if (o > 0) {
+      const hd = (x, anchor, col, a, b, dx) => { const w = (a.length + b.length + 5) * 12.6 + 50; const x0 = anchor === 'end' ? x - w : x; return `<g opacity="${f(o)}" transform="translate(${f(x0 + dx)} 0)"><rect x="0" y="130" width="${f(w)}" height="46" rx="23" fill="${col}" opacity=".16"/><rect x="0" y="130" width="${f(w)}" height="46" rx="23" fill="none" stroke="${col}" stroke-width="2"/><text x="24" y="161" font-size="20" font-weight="900" letter-spacing="2" fill="#fff">${a}<tspan fill="${col}" font-weight="800">  ·  ${b}</tspan></text></g>`; };
+      const ent = (1 - eo(o)) * 30;
+      out += hd(60, 'start', ANDRES_C, 'ANDRÉS', 'POR SU CUENTA', -ent) + hd(1860, 'end', CAMILA_C, 'CAMILA', 'CON UN PLAN', ent);
+    }
+  }
+  // pastilla central: «antes de viajar» y después el reloj de meses
+  {
+    const oP = Math.min(prog(t, wt('s2', 'dos caminos'), .5), 1 - prog(t, tVuelo + .6, .4));
+    if (oP > 0) out += `<g opacity="${f(oP)}" transform="translate(960 153)"><rect x="-118" y="-24" width="236" height="48" rx="24" fill="#0B1522" stroke="#475569" stroke-width="2"/><text y="8" text-anchor="middle" font-size="18" font-weight="800" fill="#cbd5e1" letter-spacing="3">ANTES DE VIAJAR</text></g>`;
+    const oV = Math.min(prog(t, tVuelo + .4, .4), 1 - prog(t, mIni - .3, .3));
+    if (oV > 0) out += `<g opacity="${f(oV)}" transform="translate(960 153)"><rect x="-140" y="-24" width="280" height="48" rx="24" fill="#0B1522" stroke="#38bdf8" stroke-width="2"/><text y="8" text-anchor="middle" font-size="18" font-weight="800" fill="#7dd3fc" letter-spacing="3">✈  RUMBO A ESPAÑA</text></g>`;
+    const oM = Math.min(prog(t, mIni - .3, .5), 1 - prog(t, tUne, .5));
+    if (oM > 0) {
+      const p = meses / 24, R = 46;
+      const arco = (pp) => { const a = -Math.PI / 2 + pp * 2 * Math.PI; return `M0 ${-R} A${R} ${R} 0 ${pp > .5 ? 1 : 0} 1 ${f(Math.cos(a) * R)} ${f(Math.sin(a) * R)}`; };
+      out += `<g opacity="${f(oM)}" transform="translate(960 150)"><rect x="-170" y="-60" width="340" height="120" rx="30" fill="#0B1522" stroke="#475569" stroke-width="2"/>`;
+      out += `<g transform="translate(-102 0)"><circle r="${R}" fill="none" stroke="#1e293b" stroke-width="10"/>${p > 0 ? `<path d="${p >= 1 ? `M0 ${-R} A${R} ${R} 0 1 1 -.01 ${-R}` : arco(p)}" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>` : ''}<text y="12" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="34" fill="#fff">${meses}</text></g>`;
+      out += `<text x="-36" y="-8" font-size="16" font-weight="800" fill="#94a3b8" letter-spacing="2">EN ESPAÑA</text><text x="-36" y="30" font-family="Outfit" font-weight="900" font-size="36" fill="#fff">${meses === 24 ? '2 años' : meses === 1 ? '1 mes' : meses + ' meses'}</text></g>`;
+    }
+  }
+
+  // ── insertos 2D de cada mitad ──
+  const panel = (x, y, w, h, o, titulo, col, cont) => o <= 0 ? '' : `<g opacity="${f(o)}" transform="translate(${x} ${f(y + (1 - eo(o)) * 40)})"><rect width="${w}" height="${h}" rx="22" fill="#0B1522" stroke="${col}" stroke-width="3"/><rect width="${w}" height="48" rx="22" fill="${col}" opacity=".18"/><circle cx="26" cy="24" r="6" fill="${col}"/><text x="42" y="31" font-size="18" font-weight="800" fill="#fff" letter-spacing="1">${titulo}</text>${cont}</g>`;
+  const fila = (y, txt, tipo, a, extra = '') => {
+    const p = back(prog(t, a, .45)), o = clamp((t - a) * 4); if (o <= 0) return '';
+    const col = tipo === 'ok' ? '#22c55e' : '#f59e0b';
+    const ic = tipo === 'ok' ? `<path d="M-7 0 l5 5 l9 -10" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round"/>` : `<text y="7" text-anchor="middle" font-size="20" font-weight="900" fill="#fff">!</text>`;
+    return `<g opacity="${f(o)}" transform="translate(0 ${y})"><g transform="translate(40 0) scale(${f(p)})"><circle r="16" fill="${col}"/>${ic}</g><text x="70" y="7" font-size="21" font-weight="700" fill="#e2e8f0">${txt}</text>${extra}</g>`;
+  };
+  // s3 · Andrés
+  out += panel(380, 650, 540, 290, vis(t, s3.voz + .3, s4.start - .1, .5, .4), 'EL CAMINO DE ANDRÉS', ANDRES_C,
+    fila(96, 'Un curso en España', 'ok', wt('s3', 'un curso')) + fila(150, 'Estancia por estudios', 'ok', wt('s3', 'una estancia')) + fila(204, 'Papeles… como pudo', 'warn', wt('s3', 'los papeles')) +
+    `<text x="30" y="262" font-size="17" fill="#94a3b8" opacity="${f(prog(t, wt('s3', 'los papeles') + .6, .5))}">Con ilusión… pero sin revisar su meta de quedarse.</text>`);
+  // s4 · Camila evalúa su perfil
+  out += panel(1000, 650, 540, 290, vis(t, wt('s4', 'analizó') - .2, s5.start + .1, .5, .4), 'EVALUACIÓN DE PERFIL · PRO CORP', CAMILA_C,
+    fila(96, 'Programa académico', 'ok', wt('s4', 'su programa')) + fila(150, 'Medios económicos', 'ok', wt('s4', 'sus medios')) + fila(204, 'Meta: quedarse en España', 'ok', wt('s4', 'su meta')) +
+    `<text x="30" y="262" font-size="17" fill="#94a3b8" opacity="${f(prog(t, wt('s4', 'su meta') + .5, .5))}">Primero el perfil. Después, la vía.</text>`);
+  // s5 · su vía
+  {
+    const o = vis(t, s5.voz, s6.start + .2, .5, .4);
+    if (o > 0) {
+      const pS = prog(t, wt('s5', 'solicitó') + .9, .35);
+      let c = fila(96, 'Medios propios o de su familia', 'ok', wt('s5', 'respaldo'));
+      c += fila(146, 'No necesita trabajar en España', 'ok', wt('s5', 'no necesitaba'));
+      const oV = prog(t, wt('s5', 'solicitó') - .3, .4);
+      c += `<g opacity="${f(oV)}"><line x1="30" x2="510" y1="180" y2="180" stroke="#334155" stroke-width="2"/><text x="30" y="212" font-size="15" font-weight="800" fill="#94a3b8" letter-spacing="2">SU VÍA</text><text x="30" y="258" font-family="Outfit" font-weight="900" font-size="36" fill="#fff">Residencia no lucrativa</text></g>`;
+      if (pS > 0) c += `<g transform="translate(462 112) rotate(-10) scale(${f(lerp(1.6, .85, eo(pS)))})" opacity="${f(clamp(pS * 3))}"><rect x="-66" y="-26" width="132" height="52" rx="10" fill="#0B1522" stroke="#22c55e" stroke-width="4"/><text y="9" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="22" fill="#22c55e" letter-spacing="1">PLAN CLARO</text></g>`;
+      out += panel(1000, 650, 540, 290, o, 'UN PLAN CON PRO CORP', CAMILA_C, c);
+    }
+  }
+  // s7 · Andrés: su tiempo no cuenta
+  {
+    const o = vis(t, s7.voz + .2, s8.start - .1, .5, .4);
+    if (o > 0) {
+      const pN = prog(t, wt('s7', 'ese tiempo') - .2, .5);
+      let c = `<g opacity="${f(prog(t, s7.voz + .2, .4))}" transform="translate(30 96)"><rect width="250" height="40" rx="20" fill="#422006" stroke="#f59e0b" stroke-width="2"/><text x="125" y="27" text-anchor="middle" font-size="18" font-weight="800" fill="#fbbf24">⏰ Trámites de última hora</text></g>`;
+      c += `<g opacity="${f(pN)}"><text x="30" y="178" font-size="16" font-weight="800" fill="#94a3b8" letter-spacing="2">TIEMPO QUE CUENTA PARA LA NACIONALIDAD</text>`;
+      for (let k = 0; k < 24; k++) c += `<rect x="${30 + k * 20}" y="194" width="15" height="26" rx="4" fill="#1e293b" stroke="#334155"/>`;
+      c += `<text x="30" y="262" font-family="Outfit" font-weight="900" font-size="30" fill="#fbbf24">0 meses</text><text x="168" y="260" font-size="16" fill="#cbd5e1">La estancia por estudios no computa.</text></g>`;
+      out += panel(380, 650, 540, 290, o, 'LO QUE NADIE LE EXPLICÓ', ANDRES_C, c);
+    }
+  }
+  // s8 · Camila suma meses
+  {
+    const o = vis(t, s8.voz, s9.start + .1, .5, .4);
+    if (o > 0) {
+      let c = `<text x="30" y="92" font-size="16" font-weight="800" fill="#94a3b8" letter-spacing="2">RESIDENCIA LEGAL Y CONTINUADA</text>`;
+      for (let k = 0; k < 24; k++) c += `<rect x="${30 + k * 20}" y="108" width="15" height="26" rx="4" fill="${k < meses ? '#22c55e' : '#1e293b'}" stroke="${k < meses ? '#4ade80' : '#334155'}"/>`;
+      c += `<text x="30" y="178" font-family="Outfit" font-weight="900" font-size="30" fill="#4ade80">${meses} ${meses === 1 ? 'mes' : 'meses'}</text>`;
+      [['Fechas', 'fechas'], ['Renovaciones', 'renovaciones'], ['Ausencias', 'ausencias']].forEach(([n, k], i) => {
+        const a = wt('s8', k); const pp = back(prog(t, a, .45)); if (t < a) return;
+        c += `<g transform="translate(${30 + i * 166} 230) scale(${f(pp)})"><rect width="152" height="40" rx="20" fill="#052e16" stroke="#22c55e" stroke-width="2"/><text x="76" y="27" text-anchor="middle" font-size="18" font-weight="800" fill="#4ade80">✓ ${n}</text></g>`;
+      });
+      out += panel(1000, 650, 540, 290, o, 'MES A MES, CON PRO CORP', CAMILA_C, c);
+    }
+  }
+  // s9 · el momento clave: 0 vs 24
+  {
+    const o = vis(t, s9.start + .1, tUne + .2, .5, .5);
+    if (o > 0) {
+      const tarjeta = (x, col, num, l1, l2, halo) => `<g transform="translate(${x} ${f(350 + (1 - eo(o)) * 40)})"><ellipse cx="0" cy="110" rx="300" ry="180" fill="url(#${halo})" opacity=".8"/><rect x="-250" y="0" width="500" height="250" rx="26" fill="#0B1522" stroke="${col}" stroke-width="4"/><text x="0" y="44" text-anchor="middle" font-size="16" font-weight="800" fill="#94a3b8" letter-spacing="2">TIEMPO PARA LA NACIONALIDAD</text><text x="0" y="148" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="104" fill="${col}">${num}</text><text x="0" y="190" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="26" fill="#fff">${l1}</text><text x="0" y="224" text-anchor="middle" font-size="18" fill="#cbd5e1">${l2}</text></g>`;
+      const pC = eo(prog(t, s9.voz, 1.4));
+      out += `<g opacity="${f(o)}">`;
+      out += tarjeta(480, '#fbbf24', '0', 'meses que cuenten', 'Su estancia por estudios no computa', 'haloA');
+      out += tarjeta(1440, '#4ade80', String(Math.round(24 * pC)), 'meses de residencia', wt('s9', 'podía') < t ? 'Puede preparar su solicitud' : 'Legal y continuada', 'haloV');
+      const oN = prog(t, wt('s9', 'No es') - .1, .5);
+      out += `<g opacity="${f(oN)}" transform="translate(960 715)"><rect x="-470" y="-30" width="940" height="60" rx="30" fill="#0f172a" stroke="#475569" stroke-width="2"/><text y="9" text-anchor="middle" font-size="22" font-weight="700" fill="#e2e8f0">La nacionalidad no es automática: se solicita, y decide la autoridad.</text></g>`;
+      out += `</g>`;
+    }
+  }
+
+  // ── personajes grandes ──
+  {
+    const oB = Math.min(prog(t, .5, .8), 1 - prog(t, s11.start, .6));
+    if (oB > 0) {
+      // posiciones: juntos (s1) → esquinas (pantalla dividida) → juntos (reencuentro)
+      const pS = eio(prog(t, tSplit, 1.5)), pU = eio(prog(t, tUne + .2, 1.6));
+      const pos = (a, b, c) => [lerp(lerp(a[0], b[0], pS), c[0], pU), lerp(lerp(a[1], b[1], pS), c[1], pU), lerp(lerp(a[2], b[2], pS), c[2], pU)];
+      const ent = (1 - eo(prog(t, .5, 1))) * 220;
+      const pa = pos([600, 1010 + ent, .92], [200, 1030, .6], [660, 1030, .95]);
+      const pc = pos([1030, 1010 + ent, .92], [1720, 1030, .6], [1260, 1030, .95]);
+      const mA = t < s2.start ? 'feliz' : t < s3.voz ? 'neutral' : t < wt('s3', 'los papeles') ? 'feliz' : t < s4.start ? 'preocupado' : t < s6.start ? 'neutral' : t < s7.voz ? 'feliz' : t < wt('s7', 'Pero') ? 'preocupado' : t < wt('s7', 'ese tiempo') ? 'sorpresa' : t < tUne ? 'preocupado' : t < wt('s10', 'Y Camila') ? 'pensativo' : 'feliz';
+      const mC = t < s2.start ? 'feliz' : t < s4.start ? 'neutral' : t < wt('s4', 'analizó') + 1.2 ? 'pensativo' : 'feliz';
+      const accA = { saluda: t > 1.2 && t < 4, papeles: t > s3.voz && t < s4.start ? (t > wt('s3', 'los papeles') ? 1 : 0) : 0, mira: t > tUne + 1 && t < s11.start ? .9 : 0 };
+      const accC = { saluda: t > 2 && t < 4.6, carpeta: t > wt('s4', 'analizó') && t < s6.start, tie: t > s8.voz && t < s9.start, mira: t > tUne + 1 && t < s11.start ? -.9 : 0 };
+      out += `<g opacity="${f(oB)}"><g transform="translate(${f(pa[0])} ${f(pa[1])}) scale(${f(pa[2])})">${busto(ANDRES, t, mA, accA)}</g>`;
+      out += `<g transform="translate(${f(pc[0])} ${f(pc[1])}) scale(${f(pc[2])})">${busto(CAMILA, t, mC, accC)}</g></g>`;
+      // reencuentro: diálogo
+      const globo = (x, y, txt, col, o2, dir) => o2 <= 0 ? '' : `<g opacity="${f(o2)}" transform="translate(${x} ${f(y + (1 - eo(o2)) * 20)})"><rect x="${f(-txt.length * 7.4 - 30)}" y="-36" width="${f(txt.length * 14.8 + 60)}" height="64" rx="24" fill="#fff"/><path d="M${dir * 20} 26 l${dir * 26} 30 l${dir * 6} -30z" fill="#fff"/><text y="7" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="27" fill="${col}">${txt}</text></g>`;
+      out += globo(480, 430, '¿Cómo lo hiciste?', '#b45309', vis(t, s10.voz - .1, wt('s10', 'Y Camila') + .2, .4, .3), 1);
+      out += globo(1420, 430, 'Cada camino sirve para algo distinto', '#9E0C1D', vis(t, wt('s10', 'Y Camila'), s11.start, .4, .4), -1);
+      // titular del reencuentro
+      const oK = vis(t, tUne + .6, s11.start, .5, .4), oT = vis(t, wt('s10', 'Si quieres') - .2, s11.start, .5, .4);
+      if (oK > 0) out += `<g opacity="${f(oK)}" transform="translate(960 ${f(190 + (1 - eo(oK)) * 20)})"><rect x="-150" y="-30" width="300" height="44" rx="22" fill="#E04555" opacity=".16"/><rect x="-150" y="-30" width="300" height="44" rx="22" fill="none" stroke="#E04555" stroke-width="2"/><text y="0" text-anchor="middle" font-size="18" font-weight="800" letter-spacing="3" fill="#E04555">EL REENCUENTRO</text></g>`;
+      if (oT > 0) out += `<g opacity="${f(oT)}" transform="translate(960 ${f(290 + (1 - eo(oT)) * 20)})"><text text-anchor="middle" font-family="Outfit" font-weight="900" font-size="66" fill="#fff">Si quieres quedarte, <tspan fill="#E04555">tú decides</tspan></text><text y="64" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="40" fill="#cbd5e1">cómo empezar</text></g>`;
+    }
+  }
+
+  // ── cabecera ──
+  out += `<g opacity="${f(Math.min(prog(t, .3, .8), 1 - prog(t, s11.start, .5)))}"><image href="logo-business-engineering.png" x="60" y="44" width="226" height="40"/><rect x="306" y="44" width="1" height="38" fill="#475569"/><text x="326" y="71" font-size="20" font-weight="700" fill="#cbd5e1" letter-spacing="1">Estudia y reside en España</text></g>`;
+  out += `<text x="1860" y="72" text-anchor="end" font-size="15" fill="#64748b" opacity="${f(1 - prog(t, s11.start, .5))}">Historia ilustrativa · personajes ficticios</text>`;
+
+  // ── cierre ──
+  const oC = prog(t, s11.start, .8);
+  if (oC > 0) {
+    out += `<rect width="1920" height="1080" fill="#070d16" opacity="${f(oC * .94)}"/>`;
+    const u = t - s11.start;
+    const ap = (a) => `opacity="${f(eo(prog(u, a, .6)))}" transform="translate(0 ${f((1 - eo(prog(u, a, .6))) * 30)})"`;
+    out += `<ellipse cx="960" cy="470" rx="700" ry="300" fill="url(#halo)" opacity="${f(oC * (.45 + .1 * Math.sin(t * 2)))}"/>`;
+    out += `<g ${ap(.2)}><image href="logo-business-engineering.png" x="680" y="136" width="560" height="99"/><text x="960" y="292" text-anchor="middle" font-size="24" font-weight="800" fill="#E04555" letter-spacing="6">EUROPA 2027</text></g>`;
+    out += `<g ${ap(.9)}><text x="960" y="440" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="80" fill="#fff">Elige bien</text><text x="960" y="524" text-anchor="middle" font-family="Outfit" font-weight="900" font-size="80" fill="#E04555">desde el principio</text></g>`;
+    out += `<g ${ap(1.6)}><text x="960" y="604" text-anchor="middle" font-size="29" fill="#cbd5e1" font-weight="600">Estudia en España · Residencia no lucrativa · Planifica tu nacionalidad</text></g>`;
+    const pul = 1 + .04 * Math.sin(u * 5);
+    out += `<g ${ap(2.3)}><g transform="translate(960 720) scale(${f(pul * 100) / 100})"><rect x="-230" y="-46" width="460" height="92" rx="46" fill="#CE1026"/><text y="14" text-anchor="middle" font-family="Outfit" font-weight="800" font-size="40" fill="#fff">Evalúa tu perfil  →</text></g><text x="960" y="830" text-anchor="middle" font-size="26" fill="#94a3b8" font-weight="600">pro-corp.net</text></g>`;
+    out += `<g opacity="${f(eo(prog(u, 2.6, .6)))}"><text x="960" y="905" text-anchor="middle" font-size="18" fill="#64748b">Historia ilustrativa con personajes ficticios. Cada perfil se evalúa de forma individual;</text><text x="960" y="932" text-anchor="middle" font-size="18" fill="#64748b">la concesión de visados, residencias y nacionalidad corresponde a las autoridades.</text></g>`;
+  }
+
+  // ── subtítulos ──
+  for (const e of TLX.escenas) {
+    if (t < e.voz - .1 || t > e.vozFin + .35) continue;
+    const trozos = e.texto.match(/[^.:…!?]+[.:…!?]*/g).map(x => x.trim()).filter(Boolean);
+    const total = e.texto.length; let acc2 = 0;
+    for (const tr2 of trozos) {
+      const a = e.voz + (e.vozFin - e.voz) * acc2 / total; acc2 += tr2.length + 1;
+      const b = e.voz + (e.vozFin - e.voz) * Math.min(1, acc2 / total);
+      if (t >= a - .1 && t < b + .1) {
+        const w = Math.min(1700, tr2.length * 17.5 + 70);
+        out += `<g opacity="${f(Math.min(prog(t, a - .1, .15), 1 - prog(t, b, .12)))}"><rect x="${f(960 - w / 2)}" y="986" width="${f(w)}" height="58" rx="29" fill="#000" opacity=".72"/><text x="960" y="1024" text-anchor="middle" font-size="31" font-weight="600" fill="#fff">${tr2}</text></g>`;
+      }
+    }
+  }
+  document.getElementById('v').innerHTML = out;
+}
+window.render = render;
+
+// Vista en vivo cuando se abre el archivo directamente (sin ?render)
+if (!location.search.includes('render')) {
+  const t0 = performance.now();
+  const loop = () => { render(((performance.now() - t0) / 1000) % TLX.total); requestAnimationFrame(loop); };
+  document.fonts.ready.then(loop);
+}
+</script>
+</body>
+</html>
