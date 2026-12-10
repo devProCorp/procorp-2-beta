@@ -855,7 +855,7 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
     'contact.info2.line2': { en: '28001 Barrio Salamanca, Madrid', es: '28001 Barrio Salamanca, Madrid', pt: '28001 Barrio Salamanca, Madrid' },
     'contact.info2.link': { en: 'View on map', es: 'Ver en mapa', pt: 'Ver no mapa' },
     'contact.info3.title': { en: 'Direct Contact', es: 'Contacto Directo', pt: 'Contato Direto' },
-    'contact.info3.line1': { en: 'extranjeria@pro-corp.net', es: 'extranjeria@pro-corp.net', pt: 'extranjeria@pro-corp.net' },
+    'contact.info3.line1': { en: 'info@pro-corp.net', es: 'info@pro-corp.net', pt: 'info@pro-corp.net' },
     'contact.info3.line2': { en: '+57 300 929 2911 · +34 665 325 994', es: '+57 300 929 2911 · +34 665 325 994', pt: '+57 300 929 2911 · +34 665 325 994' },
     'contact.info3.link': { en: 'Chat on WhatsApp', es: 'Chatear por WhatsApp', pt: 'Conversar no WhatsApp' },
     'contact.map': { en: 'Business Development Office — Operational', es: 'Oficina de Desarrollo de Negocios — Operativa', pt: 'Escritório de Desenvolvimento de Negócios — Operacional' },
@@ -895,8 +895,8 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
     },
     'privacy.s2.title': { en: 'Data Controller', es: 'Responsable del Tratamiento', pt: 'Responsável pelo Tratamento' },
     'privacy.s2.text': {
-        en: 'PRO CORP S.A.S.\nCalle 127A #7-19, Office 301B\nCentro Empresarial Acces, Bogotá, Colombia\nEmail: extranjeria@pro-corp.net\nPhone: +57 300 929 2911',
-        es: 'PRO CORP S.A.S.\nCalle 127A #7-19, Oficina 301B\nCentro Empresarial Acces, Bogotá, Colombia\nCorreo: extranjeria@pro-corp.net\nTeléfono: +57 300 929 2911', pt: 'PRO CORP S.A.S.\nCalle 127A #7-19, Escritório 301B\nCentro Empresarial Acces, Bogotá, Colômbia\nE-mail: extranjeria@pro-corp.net\nTelefone: +57 300 929 2911'
+        en: 'PRO CORP S.A.S.\nCalle 127A #7-19, Office 301B\nCentro Empresarial Acces, Bogotá, Colombia\nEmail: info@pro-corp.net\nPhone: +57 300 929 2911',
+        es: 'PRO CORP S.A.S.\nCalle 127A #7-19, Oficina 301B\nCentro Empresarial Acces, Bogotá, Colombia\nCorreo: info@pro-corp.net\nTeléfono: +57 300 929 2911', pt: 'PRO CORP S.A.S.\nCalle 127A #7-19, Escritório 301B\nCentro Empresarial Acces, Bogotá, Colômbia\nE-mail: info@pro-corp.net\nTelefone: +57 300 929 2911'
     },
     'privacy.s3.title': { en: 'Data We Collect', es: 'Datos que Recopilamos', pt: 'Dados que Coletamos' },
     'privacy.s3.text': {
@@ -925,13 +925,13 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
     },
     'privacy.s8.title': { en: 'Your Rights', es: 'Sus Derechos', pt: 'Seus Direitos' },
     'privacy.s8.text': {
-        en: 'You have the right to:\n• Access your personal data\n• Rectify inaccurate or incomplete data\n• Request deletion of your data\n• Object to or restrict processing\n• Data portability\n• Withdraw consent at any time\n\nTo exercise these rights, contact us at extranjeria@pro-corp.net. We will respond within 15 business days (Colombia) or 30 calendar days (EU).',
-        es: 'Usted tiene derecho a:\n• Acceder a sus datos personales\n• Rectificar datos inexactos o incompletos\n• Solicitar la supresión de sus datos\n• Oponerse o limitar el tratamiento\n• Portabilidad de datos\n• Retirar su consentimiento en cualquier momento\n\nPara ejercer estos derechos, contáctenos a extranjeria@pro-corp.net. Responderemos en un plazo de 15 días hábiles (Colombia) o 30 días naturales (UE).', pt: 'Você tem direito a:\n• Acessar seus dados pessoais\n• Retificar dados inexatos ou incompletos\n• Solicitar a exclusão dos seus dados\n• Opor-se ao tratamento ou restringi-lo\n• Portabilidade dos dados\n• Retirar o consentimento a qualquer momento\n\nPara exercer esses direitos, contate-nos em extranjeria@pro-corp.net. Responderemos em até 15 dias úteis (Colômbia) ou 30 dias corridos (UE).'
+        en: 'You have the right to:\n• Access your personal data\n• Rectify inaccurate or incomplete data\n• Request deletion of your data\n• Object to or restrict processing\n• Data portability\n• Withdraw consent at any time\n\nTo exercise these rights, contact us at info@pro-corp.net. We will respond within 15 business days (Colombia) or 30 calendar days (EU).',
+        es: 'Usted tiene derecho a:\n• Acceder a sus datos personales\n• Rectificar datos inexactos o incompletos\n• Solicitar la supresión de sus datos\n• Oponerse o limitar el tratamiento\n• Portabilidad de datos\n• Retirar su consentimiento en cualquier momento\n\nPara ejercer estos derechos, contáctenos a info@pro-corp.net. Responderemos en un plazo de 15 días hábiles (Colombia) o 30 días naturales (UE).', pt: 'Você tem direito a:\n• Acessar seus dados pessoais\n• Retificar dados inexatos ou incompletos\n• Solicitar a exclusão dos seus dados\n• Opor-se ao tratamento ou restringi-lo\n• Portabilidade dos dados\n• Retirar o consentimento a qualquer momento\n\nPara exercer esses direitos, contate-nos em info@pro-corp.net. Responderemos em até 15 dias úteis (Colômbia) ou 30 dias corridos (UE).'
     },
     'privacy.s9.title': { en: 'Contact & Complaints', es: 'Contacto y Reclamaciones', pt: 'Contato e Reclamações' },
     'privacy.s9.text': {
-        en: 'For inquiries about data processing: extranjeria@pro-corp.net\n\nYou also have the right to file a complaint with the competent supervisory authority:\n• Colombia: Superintendencia de Industria y Comercio (SIC)\n• Spain: Agencia Española de Protección de Datos (AEPD)',
-        es: 'Para consultas sobre tratamiento de datos: extranjeria@pro-corp.net\n\nTambién tiene derecho a presentar una reclamación ante la autoridad de control competente:\n• Colombia: Superintendencia de Industria y Comercio (SIC)\n• España: Agencia Española de Protección de Datos (AEPD)', pt: 'Para consultas sobre o tratamento de dados: extranjeria@pro-corp.net\n\nVocê também tem o direito de apresentar uma reclamação à autoridade de controle competente:\n• Colômbia: Superintendencia de Industria y Comercio (SIC)\n• Espanha: Agencia Española de Protección de Datos (AEPD)'
+        en: 'For inquiries about data processing: info@pro-corp.net\n\nYou also have the right to file a complaint with the competent supervisory authority:\n• Colombia: Superintendencia de Industria y Comercio (SIC)\n• Spain: Agencia Española de Protección de Datos (AEPD)',
+        es: 'Para consultas sobre tratamiento de datos: info@pro-corp.net\n\nTambién tiene derecho a presentar una reclamación ante la autoridad de control competente:\n• Colombia: Superintendencia de Industria y Comercio (SIC)\n• España: Agencia Española de Protección de Datos (AEPD)', pt: 'Para consultas sobre o tratamento de dados: info@pro-corp.net\n\nVocê também tem o direito de apresentar uma reclamação à autoridade de controle competente:\n• Colômbia: Superintendencia de Industria y Comercio (SIC)\n• Espanha: Agencia Española de Protección de Datos (AEPD)'
     },
 
     // ── Cookie Policy Page ──
@@ -988,8 +988,8 @@ const translations: Record<string, Partial<Record<Language, string>>> = {
     },
     'cookies.s6.title': { en: 'Contact', es: 'Contacto', pt: 'Contato' },
     'cookies.s6.text': {
-        en: 'For questions about our use of cookies, contact us at extranjeria@pro-corp.net.',
-        es: 'Para preguntas sobre nuestro uso de cookies, contáctenos a extranjeria@pro-corp.net.', pt: 'Para dúvidas sobre nosso uso de cookies, contate-nos em extranjeria@pro-corp.net.'
+        en: 'For questions about our use of cookies, contact us at info@pro-corp.net.',
+        es: 'Para preguntas sobre nuestro uso de cookies, contáctenos a info@pro-corp.net.', pt: 'Para dúvidas sobre nosso uso de cookies, contate-nos em info@pro-corp.net.'
     },
 };
 

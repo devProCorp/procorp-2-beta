@@ -27,7 +27,7 @@ export function organizationJsonLd() {
         description:
           "Firma de ingeniería de negocios con oficinas en Houston, Bogotá y Madrid: soluciones legales (nacionalidad española por origen sefardí, extranjería y ciudadanía europea), automatización de procesos e inversión.",
         foundingDate: "2008",
-        email: "extranjeria@pro-corp.net",
+        email: "info@pro-corp.net",
         knowsAbout: [
           "Nacionalidad española por origen sefardí",
           "Ley 12/2015",
