@@ -101,7 +101,8 @@ done
 
 echo "→ Indexación"
 robots=$(fetch "https://$HOST/robots.txt")
-if grep -q 'Disallow: /$' <<<"$robots"; then
+# Solo el grupo general: los de entrenamiento llevan «Disallow: /» a propósito.
+if awk 'BEGIN{RS=""} /(^|\n)User-Agent: \*(\n|$)/ && /(^|\n)Disallow: \/(\n|$)/ {f=1} END{exit !f}' <<<"$robots"; then
   fail "robots.txt bloquea todo el sitio — ¿se desplegó un build de beta?"
 else
   ok "robots.txt permite indexación"

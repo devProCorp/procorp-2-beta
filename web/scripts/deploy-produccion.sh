@@ -73,7 +73,9 @@ step "Comprobando el build…"
 [[ -d out/_next ]]       || abort "falta out/_next: el build está incompleto."
 [[ -s out/robots.txt ]]  || abort "falta out/robots.txt."
 
-grep -q '^Disallow: /$' out/robots.txt &&
+# Solo cuenta el grupo general (User-Agent: *): los rastreadores de entrenamiento
+# llevan su propio «Disallow: /» a propósito (2026-12-11).
+awk 'BEGIN{RS=""} /(^|\n)User-Agent: \*(\n|$)/ && /(^|\n)Disallow: \/(\n|$)/ {f=1} END{exit !f}' out/robots.txt &&
   abort "robots.txt bloquea todo el sitio — es un build de beta. Recompila sin NEXT_PUBLIC_NOINDEX."
 
 grep -rq 'beta\.pro-corp\.net' out/sitemap.xml &&
