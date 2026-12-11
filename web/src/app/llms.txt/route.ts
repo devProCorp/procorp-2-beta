@@ -10,7 +10,7 @@ export const dynamic = "force-static";
 export function GET() {
   const site = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.pro-corp.net";
   const lineas = lineasVigentes(site)
-    .map((l) => `- [${l.nombre}](${l.url}): ${l.descripcion}`)
+    .map((l) => `- [${l.nombre}](${l.url})${l.descripcion ? `: ${l.descripcion}` : ""}`)
     .join("\n");
 
   const texto = `# ${NOMBRE}

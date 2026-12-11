@@ -77,7 +77,7 @@ export function organizationJsonLd() {
           name: "Líneas de negocio",
           itemListElement: lineasVigentes(SITE_URL).map((l) => ({
             "@type": "Offer",
-            itemOffered: { "@type": "Service", name: l.nombre, description: l.descripcion, url: l.url },
+            itemOffered: { "@type": "Service", name: l.nombre, ...(l.descripcion && { description: l.descripcion }), url: l.url },
           })),
         },
         sameAs: [

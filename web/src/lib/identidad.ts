@@ -21,7 +21,7 @@ export const TITULO_PORTADA =
 
 /** Meta description de la portada (≈160 caracteres: Google corta más allá). */
 export const DESCRIPCION_CORTA =
-  "Ingeniería de negocios (Business Engineering): gestión empresarial con IA, automatización de procesos, soluciones legales e inversión. Madrid, Bogotá y Houston desde 2008.";
+  "Ingeniería de negocios (Business Engineering): gestión empresarial con IA, automatización, soluciones legales e inversión. Madrid, Bogotá y Houston desde 2008.";
 
 /** Descripción larga: schema Organization y cabecera de llms.txt. */
 export const DESCRIPCION_LARGA =
