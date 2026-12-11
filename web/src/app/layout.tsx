@@ -5,6 +5,7 @@ import ClientProviders from "@/components/layout/ClientProviders";
 import MarcoSitio from "@/components/layout/MarcoSitio";
 import { OG_IMAGE_SIZE, ogImagePath } from "@/lib/og/paths";
 import { jsonLdScript, organizationJsonLd } from "@/lib/schema-organizacion";
+import { DESCRIPCION_CORTA, TITULO_PORTADA } from "@/lib/identidad";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,9 +26,8 @@ const outfit = Outfit({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.pro-corp.net";
 
-const TITULO = "PRO CORP | Ingeniería de negocios (Business Engineering): IA, automatización, legal e inversión";
-const DESCRIPCION =
-  "Ingeniería de negocios (Business Engineering): gestión empresarial con IA, automatización de procesos, soluciones legales e inversión. Madrid, Bogotá y Houston desde 2008.";
+const TITULO = TITULO_PORTADA;
+const DESCRIPCION = DESCRIPCION_CORTA;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
