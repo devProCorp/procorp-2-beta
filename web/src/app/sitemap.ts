@@ -2,6 +2,26 @@ import type { MetadataRoute } from "next";
 import { getAllPostIds } from "@/lib/wordpress";
 import { getPaginasWp } from "@/lib/paginas-wp";
 import { LINEAS } from "@/lib/como-te-ayudamos";
+import { execFileSync } from "node:child_process";
+
+/**
+ * Fecha del último commit que tocó estas rutas (en src/). Con `new Date()` todas
+ * las páginas decían «cambiada hoy» en cada despliegue y Google deja de fiarse
+ * de lastmod; con la fecha real, buscadores e IA saben qué revisar primero y
+ * scripts/indexnow.mjs avisa solo de lo que cambió (2026-12-10).
+ * Sin git (o sin historia) vuelve a la fecha del build.
+ */
+function fechaGit(...rutas: string[]): Date {
+  try {
+    const iso = execFileSync("git", ["log", "-1", "--format=%cI", "--", ...rutas.map((r) => `src/${r}`)], {
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return iso ? new Date(iso) : new Date();
+  } catch {
+    return new Date();
+  }
+}
 
 // Required by `output: "export"`: metadata routes must be resolved at build time.
 export const dynamic = "force-static";
@@ -13,7 +33,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     {
       url: siteUrl,
-      lastModified: now,
+      lastModified: fechaGit("app/page.tsx", "app/layout.tsx", "components/home", "lib/identidad.ts", "lib/como-te-ayudamos.ts"),
       changeFrequency: "weekly",
       priority: 1,
     },
@@ -25,13 +45,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${siteUrl}/legal-solutions/`,
-      lastModified: now,
+      lastModified: fechaGit("app/legal-solutions"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${siteUrl}/sustainable-growth/`,
-      lastModified: now,
+      lastModified: fechaGit("app/sustainable-growth"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
@@ -49,19 +69,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     {
       url: `${siteUrl}/como-te-ayudamos/`,
-      lastModified: now,
+      lastModified: fechaGit("app/como-te-ayudamos", "lib/como-te-ayudamos.ts"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${siteUrl}/about/`,
-      lastModified: now,
+      lastModified: fechaGit("app/about"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
       url: `${siteUrl}/contact/`,
-      lastModified: now,
+      lastModified: fechaGit("app/contact"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
@@ -83,13 +103,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
 
   // Líneas de «¿Cómo te ayudamos?» y la página de automatizaciones.
+  const fechaLineas = fechaGit("app/como-te-ayudamos", "lib/como-te-ayudamos.ts");
   const ayudamosRoutes: MetadataRoute.Sitemap = LINEAS.map((l) => ({
     url: `${siteUrl}/como-te-ayudamos/${l.slug}/`,
-    lastModified: now,
+    lastModified: fechaLineas,
     changeFrequency: "monthly",
     priority: 0.8,
   }));
-  ayudamosRoutes.push({ url: `${siteUrl}/automatizaciones/`, lastModified: now, changeFrequency: "monthly", priority: 0.8 });
+  ayudamosRoutes.push({ url: `${siteUrl}/automatizaciones/`, lastModified: fechaGit("app/automatizaciones"), changeFrequency: "monthly", priority: 0.8 });
 
   // Páginas heredadas de WordPress, ya servidas por el sitio nuevo.
   const paginasWp: MetadataRoute.Sitemap = getPaginasWp().map((p) => ({

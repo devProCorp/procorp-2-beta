@@ -98,6 +98,12 @@ done
   abort "${#sin_articulo[@]} artículos salieron como 404 en el build (${sin_articulo[*]:0:3}…). Repite el build."
 echo "  Ningún artículo del blog salió como 404."
 
+# Coherencia para buscadores e IA (2026-12-10): portada, schema, llms.txt y
+# sitemap deben nombrar la identidad y todas las líneas de «¿Cómo te ayudamos?».
+step "Comprobando coherencia para buscadores e IA…"
+node scripts/check-coherencia.mjs out ||
+  abort "portada, schema, llms.txt o sitemap no son coherentes (ver arriba). Corrige src/lib/identidad.ts o LINEAS."
+
 # ── 4. Sync ─────────────────────────────────────────────────────────────────
 # --checksum: every build rewrites out/ with new timestamps, so without it rsync
 #   resends the whole ~1 GB each time.
@@ -213,7 +219,11 @@ cat <<'EOF'
 
 Publicado.
 
-Falta un paso manual: purgar la caché de Sucuri desde su panel. Hasta entonces
-los visitantes pueden seguir viendo la versión anterior — y tú también, así que
-no confundas la caché con un despliegue fallido.
+Faltan dos pasos, en este orden:
+  1. Purgar la caché de Sucuri desde su panel. Hasta entonces los visitantes (y
+     los buscadores) pueden seguir viendo la versión anterior.
+  2. Después de purgar, avisar a Bing/ChatGPT Search/Copilot de lo que cambió:
+       node scripts/indexnow.mjs
+     (antes de purgar leerían la copia vieja de Sucuri). Para Google: Search
+     Console → Sitemaps → reenviar https://www.pro-corp.net/sitemap.xml.
 EOF

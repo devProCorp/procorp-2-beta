@@ -7,6 +7,8 @@
  * redes del pie). No añadir datos que no se muestren: Google exige que el
  * schema refleje el contenido visible.
  */
+import { DESCRIPCION_LARGA, lineasVigentes } from "@/lib/identidad";
+
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.pro-corp.net";
 
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
@@ -20,15 +22,19 @@ export function organizationJsonLd() {
         "@type": ["Organization", "LegalService"],
         "@id": ORGANIZATION_ID,
         name: "PRO CORP",
-        alternateName: ["Pro Corp", "Pro Corp Corporate Development"],
+        alternateName: ["Pro Corp", "PRO CORP Business Engineering", "Pro Corp Corporate Development"],
         url: `${SITE_URL}/`,
         logo: `${SITE_URL}/brand/Logo_PCP_Business_Engineering.png`,
         image: `${SITE_URL}/brand/Logo_PCP_Business_Engineering.png`,
-        description:
-          "Firma de ingeniería de negocios con oficinas en Houston, Bogotá y Madrid: soluciones legales (nacionalidad española por origen sefardí, extranjería y ciudadanía europea), automatización de procesos e inversión.",
+        description: DESCRIPCION_LARGA,
         foundingDate: "2008",
         email: "info@pro-corp.net",
         knowsAbout: [
+          "Ingeniería de negocios",
+          "Gestión empresarial con inteligencia artificial",
+          "Auditoría agéntica",
+          "Plataformas de gestión para restaurantes",
+          "Conexión comercial B2B",
           "Nacionalidad española por origen sefardí",
           "Ley 12/2015",
           "Extranjería en España",
@@ -65,6 +71,15 @@ export function organizationJsonLd() {
             addressCountry: "US",
           },
         ],
+        // Las líneas de «¿Cómo te ayudamos?»: cada una tiene página visible en el sitio.
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "Líneas de negocio",
+          itemListElement: lineasVigentes(SITE_URL).map((l) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: l.nombre, ...(l.descripcion && { description: l.descripcion }), url: l.url },
+          })),
+        },
         sameAs: [
           "https://www.linkedin.com/company/procorp-corporate-development",
           "https://www.instagram.com/pro.corp",

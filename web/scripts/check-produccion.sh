@@ -21,7 +21,7 @@ SSH_ALIAS="procorp-portal"
 ORIGIN_IP="160.153.72.70"
 HOST="www.pro-corp.net"
 # 166 artículos de WordPress + 5 de slugs renombrados (deploy/paginas-migradas.conf).
-EXPECTED_REDIRECTS=224  # 171 + 53 del apagado de WordPress (2026-12-02)
+EXPECTED_REDIRECTS=225  # 171 + 53 del apagado de WordPress (2026-12-02) + /portugal/ (b3f3dec)
 
 fallos=0
 ok()   { printf '  \033[32m✓\033[0m %s\n' "$1"; }
