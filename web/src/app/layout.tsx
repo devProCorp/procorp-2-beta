@@ -25,9 +25,9 @@ const outfit = Outfit({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.pro-corp.net";
 
-const TITULO = "PRO CORP | Ingeniería de negocios: soluciones legales, automatización e inversión";
+const TITULO = "PRO CORP | Ingeniería de negocios (Business Engineering): IA, automatización, legal e inversión";
 const DESCRIPCION =
-  "Nacionalidad española por origen sefardí, extranjería y ciudadanía europea, automatización de procesos e inversión. Oficinas en Madrid, Bogotá y Houston desde 2008.";
+  "Ingeniería de negocios (Business Engineering): gestión empresarial con IA, automatización de procesos, soluciones legales e inversión. Madrid, Bogotá y Houston desde 2008.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -38,6 +38,9 @@ export const metadata: Metadata = {
   description: DESCRIPCION,
   keywords: [
     "PRO CORP",
+    "ingeniería de negocios",
+    "Business Engineering",
+    "gestión empresarial con IA",
     "nacionalidad española por origen sefardí",
     "Ley 12/2015",
     "extranjería",
