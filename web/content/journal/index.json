@@ -1,5 +1,111 @@
 [
   {
+    "id": 900000062,
+    "slug": "transformacion-empresarial-con-ia-y-automatizacion",
+    "date": "2026-12-14T22:47:26.436+00:00",
+    "modified": "2026-12-15T09:31:06.191+00:00",
+    "title": {
+      "rendered": "Pro Corp: Hacemos de la inteligencia artificial tu ventaja competitiva"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000062,
+    "categories": [
+      157
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/transformacion-empresarial-con-ia-y-automatizacion.mp4",
+    "seo_title": "Transformación Empresarial con IA y Automatización",
+    "seo_description": "Descripción SEO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000062,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/transformacion-empresarial-con-ia-y-automatizacion.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 157,
+            "name": "Ingeniería de Negocios",
+            "slug": "ingenieria-de-negocios"
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "id": 900000061,
+    "slug": "pro-corp-lanza-nueva-linea-de-gestion-empresarial",
+    "date": "2026-12-09T16:02:30.675+00:00",
+    "modified": "2026-12-09T16:04:21.01+00:00",
+    "title": {
+      "rendered": "Pro Corp presenta: Gestión Empresarial, el futuro de tu negocio"
+    },
+    "excerpt": {
+      "rendered": ""
+    },
+    "featured_media": 900000061,
+    "categories": [
+      157
+    ],
+    "tags": [],
+    "author": 0,
+    "audio_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/audio/pro-corp-lanza-nueva-linea-de-gestion-empresarial.mp4",
+    "seo_title": "Pro Corp lanza nueva línea de Gestión Empresarial",
+    "seo_description": "Descripción SEO",
+    "_embedded": {
+      "author": [
+        {
+          "id": 0,
+          "name": "Humberto Calderón",
+          "description": "",
+          "slug": "",
+          "avatar_urls": {}
+        }
+      ],
+      "wp:featuredmedia": [
+        {
+          "id": 900000061,
+          "source_url": "https://cpojgmwfpbuvtutnbtam.supabase.co/storage/v1/object/public/blog-assets/images/pro-corp-lanza-nueva-linea-de-gestion-empresarial.jpg",
+          "alt_text": "",
+          "media_details": {
+            "width": 0,
+            "height": 0,
+            "sizes": {}
+          }
+        }
+      ],
+      "wp:term": [
+        [
+          {
+            "id": 157,
+            "name": "Ingeniería de Negocios",
+            "slug": "ingenieria-de-negocios"
+          }
+        ]
+      ]
+    }
+  },
+  {
     "id": 900000060,
     "slug": "espana-tras-las-elecciones-de-2026-nuevo-escenario-politico",
     "date": "2026-11-30T22:39:57.235+00:00",
