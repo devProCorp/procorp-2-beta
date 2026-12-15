@@ -44,6 +44,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     {
+      // Teaser estático de Latitud 58 (public/projects/latitud-58/index.html).
+      url: `${siteUrl}/projects/latitud-58/`,
+      lastModified: new Date("2026-12-15"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${siteUrl}/legal-solutions/`,
       lastModified: fechaGit("app/legal-solutions"),
       changeFrequency: "monthly",
