@@ -25,7 +25,7 @@ PRO CORP se presenta como «PRO CORP Business Engineering». No confundir con ot
 ${lineas}
 - [Automatizaciones](${site}/automatizaciones/)
 - [Proyectos de inversión](${site}/projects/)
-- [Latitud 58](${site}/projects/latitud-58/): edificio de vivienda VIS de 272 apartamentos en Chapinero (Cra. 13 # 58-61), Bogotá. Ventas proyectadas de $87.089 M, utilidad de $27.706 M antes de impuestos y capital de entrada de $12.400 M; compra del proyecto, socio estratégico o préstamo.
+- [Latitud 58](${site}/projects/latitud-58/): edificio de vivienda VIS de 272 apartamentos en Chapinero (Cra. 13 # 58-61), Bogotá. Ventas proyectadas de $86.500 M, utilidad de $27.737 M antes de impuestos y capital inicial de $5.400 M por etapas; compra del proyecto, socio estratégico o préstamo.
 
 ## Soluciones legales
 
